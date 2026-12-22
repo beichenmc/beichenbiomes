@@ -1338,20 +1338,6 @@ impl BeichenBiomesApp {
         self.matches_config = None;
     }
 
-    fn set_profile(&mut self, profile: WorldgenProfile) {
-        if self.worldgen_config.profile == profile {
-            return;
-        }
-        self.worldgen_config.profile = profile;
-        self.cancel_search_on_config_change();
-        self.rebuild_world_handle();
-        let msg = match profile {
-            WorldgenProfile::Vanilla => "Switched to Exact Vanilla 26.4 profile",
-            WorldgenProfile::Turbo => "Switched to Turbo (Experimental — non-vanilla approximation)",
-        };
-        self.show_toast(msg);
-    }
-
     fn apply_salt_input(&mut self) {
         // When an env salt is active and the input box is untouched/empty, require explicit
         // Clear rather than silently wiping BEICHEN_WORLDGEN_SALT on accidental Enter/Apply.
@@ -1704,66 +1690,26 @@ impl BeichenBiomesApp {
 
                     ui.add_space(6.0);
 
-                    // Visibly distinguished worldgen profile switch: Exact Vanilla 26.4 (default) vs Turbo (Experimental)
-                    let is_turbo = self.worldgen_config.profile.is_turbo();
+                    // Exact Vanilla 26.4 badge (matches stock Minecraft 26.4 worldgen)
                     egui::Frame::NONE
-                        .fill(if is_turbo {
-                            Color32::from_rgba_unmultiplied(239, 108, 42, 26)
-                        } else {
-                            Color32::from_rgba_unmultiplied(217, 169, 59, 18)
-                        })
+                        .fill(Color32::from_rgba_unmultiplied(217, 169, 59, 18))
                         .stroke(Stroke::new(
                             1.0_f32,
-                            if is_turbo {
-                                Color32::from_rgba_unmultiplied(239, 108, 42, 165)
-                            } else {
-                                Color32::from_rgba_unmultiplied(217, 169, 59, 110)
-                            },
+                            Color32::from_rgba_unmultiplied(217, 169, 59, 110),
                         ))
                         .corner_radius(CornerRadius::same(14))
-                        .inner_margin(Margin::same(2))
+                        .inner_margin(Margin::symmetric(10, 3))
                         .show(ui, |ui| {
-                            ui.spacing_mut().item_spacing.x = 2.0;
-                            if seg_pill(
-                                ui,
-                                !is_turbo,
-                                lang.t("Vanilla 26.4", "Vanilla 26.4"),
+                            ui.label(
+                                RichText::new("Vanilla 26.4")
+                                    .size(11.5)
+                                    .strong()
+                                    .color(GOLD_BRIGHT),
                             )
                             .on_hover_text(lang.t(
-                                "Default 100% exact Vanilla 26.4 worldgen (matches server & vanilla seeds)",
-                                "Generación Vanilla 26.4 100% exacta por defecto (coincide con servidor y Minecraft vanilla)",
-                            ))
-                            .clicked()
-                            {
-                                self.set_profile(WorldgenProfile::Vanilla);
-                            }
-                            let turbo_btn = egui::Button::new(
-                                RichText::new("Turbo · Exp")
-                                    .size(12.0)
-                                    .strong()
-                                    .color(if is_turbo { Color32::WHITE } else { TEXT_MUTED }),
-                            )
-                            .fill(if is_turbo {
-                                Color32::from_rgb(198, 72, 36)
-                            } else {
-                                Color32::TRANSPARENT
-                            })
-                            .stroke(if is_turbo {
-                                Stroke::new(1.0_f32, Color32::from_rgb(255, 160, 96))
-                            } else {
-                                Stroke::NONE
-                            })
-                            .corner_radius(CornerRadius::same(12));
-                            if ui
-                                .add(turbo_btn)
-                                .on_hover_text(lang.t(
-                                    "Experimental fast approximation. Not vanilla-exact.",
-                                    "Aproximación rápida experimental. No coincide con semillas vanilla.",
-                                ))
-                                .clicked()
-                            {
-                                self.set_profile(WorldgenProfile::Turbo);
-                            }
+                                "100% exact Vanilla 26.4 worldgen (matches server & vanilla Minecraft seeds)",
+                                "Generación Vanilla 26.4 100% exacta (coincide con servidor y semillas vanilla)",
+                            ));
                         });
 
                     if self.worldgen_config.is_salted() {
@@ -3152,41 +3098,12 @@ impl BeichenBiomesApp {
                         });
 
                         ui.add_space(6.0);
-                        // Worldgen Profile & Decoupled Seed Salt Section
+                        // Decoupled Private Seed Salt Section
                         section_label(
                             ui,
-                            lang.t(
-                                "Worldgen Profile & Private Salt",
-                                "Perfil de Generación y Salt Privado",
-                            ),
+                            lang.t("Private Seed Salt", "Salt Privado de Semilla"),
                         );
                         inner_card_frame().show(ui, |ui| {
-                            let is_turbo = self.worldgen_config.profile.is_turbo();
-                            ui.horizontal(|ui| {
-                                if chip_toggle(
-                                    ui,
-                                    !is_turbo,
-                                    lang.t("Vanilla 26.4 · Exact", "Vanilla 26.4 · Exacto"),
-                                )
-                                .clicked()
-                                {
-                                    self.set_profile(WorldgenProfile::Vanilla);
-                                }
-                                if chip_toggle(ui, is_turbo, "Turbo · Experimental").clicked() {
-                                    self.set_profile(WorldgenProfile::Turbo);
-                                }
-                            });
-                            if is_turbo {
-                                ui.label(
-                                    RichText::new(lang.t(
-                                        "Experimental mode: faster approximation; does not match vanilla seeds.",
-                                        "Modo experimental: aproximación rápida; no coincide con semillas vanilla.",
-                                    ))
-                                    .size(10.5)
-                                    .color(Color32::from_rgb(255, 168, 96)),
-                                );
-                            }
-                            ui.add_space(4.0);
                             let hint = if self.salt_source == SaltSource::Env {
                                 lang.t(
                                     "(active from BEICHEN_WORLDGEN_SALT)",
@@ -3224,22 +3141,39 @@ impl BeichenBiomesApp {
                             };
                             let (salt_status, salt_col) = if pending_edit {
                                 (
-                                    "Unapplied salt edit — press Enter or click Apply".to_string(),
+                                    lang.t(
+                                        "Unapplied salt edit — press Enter or click Apply",
+                                        "Cambio sin aplicar — pulsa Enter o Aplicar",
+                                    )
+                                    .to_string(),
                                     GOLD_BRIGHT,
                                 )
                             } else if self.worldgen_config.is_salted() {
                                 let fp = self.worldgen_config.salt_fingerprint();
                                 let short_fp = &fp[..fp.len().min(8)];
                                 let src = match self.salt_source {
-                                    SaltSource::Env => "from BEICHEN_WORLDGEN_SALT",
-                                    _ => "explicit",
+                                    SaltSource::Env => lang.t(
+                                        "from BEICHEN_WORLDGEN_SALT",
+                                        "desde BEICHEN_WORLDGEN_SALT",
+                                    ),
+                                    _ => lang.t("explicit", "explícito"),
                                 };
                                 (
-                                    format!("Salted ({src}, fp:{short_fp}) — works with both profiles"),
+                                    format!(
+                                        "{} ({src}, fp:{short_fp})",
+                                        lang.t("Salted", "Con salt")
+                                    ),
                                     CYAN,
                                 )
                             } else {
-                                ("Unsalted: standard public seed mapping".to_string(), TEXT_DIM)
+                                (
+                                    lang.t(
+                                        "Unsalted: standard public Vanilla 26.4 seed mapping",
+                                        "Sin salt: semillas públicas estándar de Vanilla 26.4",
+                                    )
+                                    .to_string(),
+                                    TEXT_DIM,
+                                )
                             };
                             ui.label(RichText::new(salt_status).size(10.5).color(salt_col));
                         });
