@@ -8,10 +8,12 @@
 )]
 
 mod gl3d;
+mod i18n;
 mod minimap;
 mod stream;
 mod textures;
 mod theme;
+mod updater;
 
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicU64, Ordering};
@@ -51,6 +53,7 @@ use gl3d::{
     Camera3D, CameraMode3D, Frame3DParams, Gl3DState, SharedGl3D, build_camera_vp,
     build_overlay_verts,
 };
+use i18n::Lang;
 use minimap::Minimap3D;
 use stream::ChunkStreamer3D;
 use textures::{LoadedAtlas, find_local_minecraft_264_jar, load_official_atlas};
@@ -58,6 +61,10 @@ use theme::{
     BG_OBSIDIAN, CHROME_BG, CRIMSON, CYAN, EMERALD, GLASS_BORDER, GLASS_PANEL, GOLD, GOLD_BRIGHT,
     TEXT_DIM, TEXT_MUTED, TEXT_PRIMARY, apply_beichen_theme, chip_toggle, glass_card_frame,
     glass_pill_frame, gold_button, inner_card_frame, section_label, seg_pill,
+};
+use updater::{
+    CURRENT_VERSION, FIRST_CHECK_DELAY, InstallProgress, RECHECK_INTERVAL, UpdateInfo,
+    check_for_update, cleanup_old_update_binary, download_and_install, is_auto_check_disabled,
 };
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -292,6 +299,20 @@ struct BeichenBiomesApp {
     setup_status: String,
     setup_error: Option<String>,
     setup_rx: Option<Receiver<Result<PathBuf, String>>>,
+
+    // Localization & built-in auto-updater
+    lang: Lang,
+    update_available: Option<UpdateInfo>,
+    update_checking: bool,
+    update_manual_check: bool,
+    update_check_rx: Option<Receiver<Result<Option<UpdateInfo>, String>>>,
+    update_next_check_at: Option<Instant>,
+    update_installing: bool,
+    update_progress: Option<f32>,
+    update_stage: String,
+    update_error: Option<String>,
+    update_install_rx: Option<Receiver<InstallProgress>>,
+    update_popover_open: bool,
 
     // Toast notification
     toast_msg: String,
@@ -596,6 +617,20 @@ impl BeichenBiomesApp {
             setup_error: None,
             setup_rx: None,
 
+            lang: Lang::load_or_detect(),
+            update_available: None,
+            update_checking: false,
+            update_manual_check: false,
+            update_check_rx: None,
+            update_next_check_at: (!is_auto_check_disabled())
+                .then(|| Instant::now() + FIRST_CHECK_DELAY),
+            update_installing: false,
+            update_progress: None,
+            update_stage: String::new(),
+            update_error: None,
+            update_install_rx: None,
+            update_popover_open: false,
+
             toast_msg: String::new(),
             toast_until: None,
         };
@@ -614,6 +649,184 @@ impl BeichenBiomesApp {
             }
         }
         app
+    }
+
+    #[inline]
+    fn t<'a>(&self, en: &'a str, es: &'a str) -> &'a str {
+        self.lang.t(en, es)
+    }
+
+    fn set_lang(&mut self, lang: Lang) {
+        if self.lang == lang {
+            return;
+        }
+        self.lang = lang;
+        lang.save();
+        self.show_toast(self.t("Language: English", "Idioma: Español").to_string());
+    }
+
+    fn start_update_check(&mut self, manual: bool) {
+        if self.update_checking || self.update_installing {
+            return;
+        }
+        let (tx, rx) = mpsc::channel();
+        self.update_check_rx = Some(rx);
+        self.update_checking = true;
+        self.update_manual_check = manual;
+        if manual {
+            self.update_error = None;
+        }
+        let spawned = std::thread::Builder::new()
+            .name("beichen-update-check".into())
+            .spawn(move || {
+                let res = std::panic::catch_unwind(check_for_update)
+                    .unwrap_or_else(|_| Err("update checker panicked".to_string()));
+                let _ = tx.send(res);
+            });
+        if spawned.is_err() {
+            self.update_checking = false;
+            self.update_check_rx = None;
+        }
+    }
+
+    fn start_update_install(&mut self) {
+        if self.update_installing {
+            return;
+        }
+        let Some(info) = self.update_available.clone() else {
+            return;
+        };
+        let (tx, rx) = mpsc::channel();
+        self.update_install_rx = Some(rx);
+        self.update_installing = true;
+        self.update_progress = Some(0.0);
+        self.update_error = None;
+        self.update_stage = self
+            .t("Downloading update…", "Descargando actualización…")
+            .to_string();
+        let spawned = std::thread::Builder::new()
+            .name("beichen-update-install".into())
+            .spawn(move || {
+                let res = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                    download_and_install(&info, &tx);
+                }));
+                if res.is_err() {
+                    let _ = tx.send(InstallProgress::Failed(
+                        "Updater thread panicked unexpectedly".to_string(),
+                    ));
+                }
+            });
+        if let Err(e) = spawned {
+            self.update_installing = false;
+            self.update_install_rx = None;
+            self.update_error = Some(format!("Failed to start updater: {e}"));
+        }
+    }
+
+    fn draw_update_popover(&mut self, ctx: &egui::Context, stage_rect: Rect) {
+        if !self.update_popover_open {
+            return;
+        }
+        let Some(info) = self.update_available.clone() else {
+            self.update_popover_open = false;
+            return;
+        };
+        let pop_w = 340.0_f32;
+        let anchor_x = (stage_rect.right() - pop_w - 14.0).max(stage_rect.left() + 14.0);
+        let anchor_y = stage_rect.top() + 14.0;
+        let lang = self.lang;
+
+        egui::Area::new(egui::Id::new("beichen_update_popover"))
+            .fixed_pos(Pos2::new(anchor_x, anchor_y))
+            .order(egui::Order::Tooltip)
+            .show(ctx, |ui| {
+                glass_card_frame()
+                    .stroke(Stroke::new(1.5_f32, EMERALD))
+                    .show(ui, |ui| {
+                        ui.set_width(pop_w);
+                        ui.horizontal(|ui| {
+                            ui.label(
+                                RichText::new(lang.t("Update Available", "Actualización Disponible"))
+                                    .size(13.5)
+                                    .strong()
+                                    .color(EMERALD),
+                            );
+                            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                                if !self.update_installing
+                                    && ui
+                                        .add(
+                                            egui::Button::new(RichText::new("×").color(TEXT_MUTED))
+                                                .frame(false),
+                                        )
+                                        .clicked()
+                                {
+                                    self.update_popover_open = false;
+                                }
+                            });
+                        });
+                        ui.add_space(4.0);
+                        ui.label(
+                            RichText::new(format!("v{CURRENT_VERSION}  →  v{}", info.version))
+                                .font(FontId::monospace(12.5))
+                                .strong()
+                                .color(GOLD_BRIGHT),
+                        );
+                        if !info.notes.trim().is_empty() {
+                            ui.add_space(4.0);
+                            inner_card_frame().show(ui, |ui| {
+                                let preview: String = info.notes.chars().take(280).collect();
+                                ui.label(RichText::new(preview).size(11.0).color(TEXT_MUTED));
+                            });
+                        }
+                        ui.add_space(8.0);
+                        if self.update_installing {
+                            ui.horizontal(|ui| {
+                                ui.spinner();
+                                ui.label(
+                                    RichText::new(&self.update_stage)
+                                        .size(11.5)
+                                        .color(GOLD_BRIGHT),
+                                );
+                            });
+                            if let Some(frac) = self.update_progress {
+                                ui.add(
+                                    egui::ProgressBar::new(frac.clamp(0.0, 1.0))
+                                        .fill(EMERALD)
+                                        .text(format!("{:.0}%", frac * 100.0)),
+                                );
+                            }
+                        } else {
+                            ui.horizontal(|ui| {
+                                if gold_button(
+                                    ui,
+                                    lang.t("Update & Restart", "Actualizar y reiniciar"),
+                                )
+                                .clicked()
+                                {
+                                    self.start_update_install();
+                                }
+                                if chip_toggle(ui, false, lang.t("Release Notes ↗", "Notas ↗"))
+                                    .clicked()
+                                {
+                                    ctx.open_url(egui::OpenUrl::new_tab(info.release_url.clone()));
+                                }
+                            });
+                            ui.add_space(3.0);
+                            ui.label(
+                                RichText::new(lang.t(
+                                    "Downloads & verifies SHA-256 before replacing the executable.",
+                                    "Descarga y verifica SHA-256 antes de reemplazar el ejecutable.",
+                                ))
+                                .size(10.0)
+                                .color(TEXT_DIM),
+                            );
+                        }
+                        if let Some(err) = &self.update_error {
+                            ui.add_space(4.0);
+                            ui.label(RichText::new(err).size(10.5).color(CRIMSON));
+                        }
+                    });
+            });
     }
 
     fn show_toast(&mut self, msg: impl Into<String>) {
@@ -760,6 +973,7 @@ impl BeichenBiomesApp {
             (stage_rect.center().y - 185.0).max(stage_rect.top() + 56.0),
         );
 
+        let lang = self.lang;
         egui::Area::new(egui::Id::new("beichen_vanilla_setup_card"))
             .fixed_pos(pos)
             .order(egui::Order::Middle)
@@ -767,28 +981,43 @@ impl BeichenBiomesApp {
                 glass_card_frame().show(ui, |ui| {
                     ui.set_width(card_w);
                     ui.label(
-                        RichText::new("Minecraft 26.4 Runtime Data Setup")
-                            .size(16.0)
-                            .strong()
-                            .color(GOLD_BRIGHT),
+                        RichText::new(lang.t(
+                            "Minecraft 26.4 Runtime Data Setup",
+                            "Configuración de Datos de Minecraft 26.4",
+                        ))
+                        .size(16.0)
+                        .strong()
+                        .color(GOLD_BRIGHT),
                     );
                     ui.add_space(4.0);
                     ui.label(
-                        RichText::new(
+                        RichText::new(lang.t(
                             "BeichenBiomes ships with zero Mojang assets to comply with the Minecraft EULA. \
                              Extract official 26.4.1 data once into your local profile — after that, the app \
                              launches from any folder.",
-                        )
+                            "BeichenBiomes no incluye archivos de Mojang para cumplir el EULA de Minecraft. \
+                             Extrae los datos oficiales 26.4.1 una sola vez en tu perfil local; después la app \
+                             se abrirá desde cualquier carpeta.",
+                        ))
                         .size(11.5)
                         .color(TEXT_MUTED),
                     );
                     ui.add_space(8.0);
 
                     // Option 1: Automatic EULA-gated extraction
-                    section_label(ui, "Option 1 — Extract Official MC 26.4.1 Data (Once)");
+                    section_label(
+                        ui,
+                        lang.t(
+                            "Option 1 — Extract Official MC 26.4.1 Data (Once)",
+                            "Opción 1 — Extraer Datos Oficiales MC 26.4.1 (Una vez)",
+                        ),
+                    );
                     inner_card_frame().show(ui, |ui| {
                         ui.horizontal_wrapped(|ui| {
-                            ui.checkbox(&mut self.setup_eula_accepted, "I accept the Minecraft EULA");
+                            ui.checkbox(
+                                &mut self.setup_eula_accepted,
+                                lang.t("I accept the Minecraft EULA", "Acepto el EULA de Minecraft"),
+                            );
                             ui.hyperlink_to(
                                 RichText::new("aka.ms/MinecraftEULA").size(11.0).color(CYAN),
                                 "https://aka.ms/MinecraftEULA",
@@ -798,21 +1027,35 @@ impl BeichenBiomesApp {
                         ui.horizontal_wrapped(|ui| {
                             if self.setup_jdk_available {
                                 ui.label(
-                                    RichText::new("● JDK compiler (java + javac) detected")
-                                        .size(11.0)
-                                        .color(EMERALD),
+                                    RichText::new(lang.t(
+                                        "● JDK compiler (java + javac) detected",
+                                        "● Compilador JDK (java + javac) detectado",
+                                    ))
+                                    .size(11.0)
+                                    .color(EMERALD),
                                 );
                             } else {
                                 ui.label(
-                                    RichText::new("▲ JDK 25 (javac) not found — required for auto-extract.")
-                                        .size(11.0)
-                                        .color(GOLD_BRIGHT),
+                                    RichText::new(lang.t(
+                                        "▲ JDK 25 (javac) not found — required for auto-extract.",
+                                        "▲ No se encontró JDK 25 (javac) — necesario para extraer.",
+                                    ))
+                                    .size(11.0)
+                                    .color(GOLD_BRIGHT),
                                 );
                                 ui.hyperlink_to(
-                                    RichText::new("Download Temurin JDK 25").size(11.0).color(CYAN),
+                                    RichText::new(lang.t(
+                                        "Download Temurin JDK 25",
+                                        "Descargar Temurin JDK 25",
+                                    ))
+                                    .size(11.0)
+                                    .color(CYAN),
                                     "https://adoptium.net/temurin/releases/?version=25",
                                 );
-                                if ui.small_button("Recheck").clicked() {
+                                if ui
+                                    .small_button(lang.t("Recheck", "Reintentar"))
+                                    .clicked()
+                                {
                                     self.setup_jdk_available = has_jdk_compiler();
                                 }
                             }
@@ -830,7 +1073,15 @@ impl BeichenBiomesApp {
                         } else {
                             let can_extract = self.setup_eula_accepted;
                             ui.add_enabled_ui(can_extract, |ui| {
-                                if gold_button(ui, "Download & Extract MC 26.4.1 Data").clicked() {
+                                if gold_button(
+                                    ui,
+                                    lang.t(
+                                        "Download & Extract MC 26.4.1 Data",
+                                        "Descargar y Extraer Datos MC 26.4.1",
+                                    ),
+                                )
+                                .clicked()
+                                {
                                     self.start_vanilla_extract();
                                 }
                             });
@@ -840,13 +1091,21 @@ impl BeichenBiomesApp {
                     ui.add_space(8.0);
 
                     // Option 2: Drop or paste an existing vanilla-data folder
-                    section_label(ui, "Option 2 — Already Have a vanilla-data Folder?");
+                    section_label(
+                        ui,
+                        lang.t(
+                            "Option 2 — Already Have a vanilla-data Folder?",
+                            "Opción 2 — ¿Ya tienes una carpeta vanilla-data?",
+                        ),
+                    );
                     inner_card_frame().show(ui, |ui| {
                         ui.label(
-                            RichText::new(
+                            RichText::new(lang.t(
                                 "Drag & drop a vanilla-data folder directly onto this window, \
-                                 place vanilla-data/ next to BeichenBiomes.exe, or enter its path below:",
-                            )
+                                 place vanilla-data/ next to BeichenBiomes, or enter its path below:",
+                                "Arrastra una carpeta vanilla-data directamente a esta ventana, \
+                                 coloca vanilla-data/ junto a BeichenBiomes o pega su ruta abajo:",
+                            ))
                             .size(11.0)
                             .color(TEXT_MUTED),
                         );
@@ -856,11 +1115,14 @@ impl BeichenBiomesApp {
                                 egui::TextEdit::singleline(&mut self.setup_folder_input)
                                     .hint_text(r"C:\path\to\vanilla-data")
                                     .font(FontId::monospace(11.0))
-                                    .desired_width(card_w - 115.0),
+                                    .desired_width(card_w - 130.0),
                             );
                             let enter = resp.lost_focus()
                                 && ui.input(|i| i.key_pressed(egui::Key::Enter));
-                            if (ui.small_button("Load Folder").clicked() || enter)
+                            if (ui
+                                .small_button(lang.t("Load Folder", "Cargar carpeta"))
+                                .clicked()
+                                || enter)
                                 && !self.setup_folder_input.trim().is_empty()
                             {
                                 let cleaned = self
@@ -881,7 +1143,8 @@ impl BeichenBiomesApp {
                     ui.add_space(6.0);
                     ui.label(
                         RichText::new(format!(
-                            "Install location: {}",
+                            "{}: {}",
+                            lang.t("Install location", "Ubicación"),
                             default_user_vanilla_data_dir().display()
                         ))
                         .font(FontId::monospace(10.0))
@@ -1345,6 +1608,7 @@ impl BeichenBiomesApp {
     }
 
     fn draw_titlebar(&mut self, ctx: &egui::Context) {
+        let lang = self.lang;
         egui::TopBottomPanel::top("beichen_titlebar")
             .exact_height(48.0)
             .frame(
@@ -1372,7 +1636,7 @@ impl BeichenBiomesApp {
                         );
                     });
 
-                    ui.add_space(10.0);
+                    ui.add_space(8.0);
 
                     // Compact Seed pill
                     egui::Frame::NONE
@@ -1382,39 +1646,59 @@ impl BeichenBiomesApp {
                         .inner_margin(Margin::symmetric(8, 2))
                         .show(ui, |ui| {
                             ui.spacing_mut().item_spacing.x = 5.0;
-                            ui.label(RichText::new("Seed").size(11.0).color(TEXT_DIM));
+                            ui.label(
+                                RichText::new(lang.t("Seed", "Semilla"))
+                                    .size(11.0)
+                                    .color(TEXT_DIM),
+                            );
                             let resp = ui.add(
                                 egui::TextEdit::singleline(&mut self.seed_input)
                                     .font(FontId::monospace(12.0))
                                     .frame(false)
-                                    .desired_width(118.0),
+                                    .desired_width(110.0),
                             );
                             if resp.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter)) {
                                 self.parse_seed_input();
                             }
-                            if ui.small_button("Go").on_hover_text("Load seed").clicked() {
+                            if ui
+                                .small_button(lang.t("Go", "Ir"))
+                                .on_hover_text(lang.t("Load seed", "Cargar semilla"))
+                                .clicked()
+                            {
                                 self.parse_seed_input();
                             }
                             if ui
-                                .small_button("Roll")
-                                .on_hover_text("Random 64-bit seed")
+                                .small_button(lang.t("Roll", "Azar"))
+                                .on_hover_text(lang.t("Random 64-bit seed", "Semilla aleatoria de 64 bits"))
                                 .clicked()
                             {
                                 self.randomize_seed();
                             }
                             if ui
                                 .small_button("−")
-                                .on_hover_text("Previous seed")
+                                .on_hover_text(lang.t("Previous seed", "Semilla anterior"))
                                 .clicked()
                             {
                                 self.set_seed(self.seed.wrapping_sub(1));
                             }
-                            if ui.small_button("+").on_hover_text("Next seed").clicked() {
+                            if ui
+                                .small_button("+")
+                                .on_hover_text(lang.t("Next seed", "Siguiente semilla"))
+                                .clicked()
+                            {
                                 self.set_seed(self.seed.wrapping_add(1));
                             }
-                            if ui.small_button("Copy").on_hover_text("Copy seed").clicked() {
+                            if ui
+                                .small_button(lang.t("Copy", "Copiar"))
+                                .on_hover_text(lang.t("Copy seed", "Copiar semilla"))
+                                .clicked()
+                            {
                                 ctx.copy_text(self.seed.to_string());
-                                self.show_toast(format!("Copied seed {}", self.seed));
+                                let seed = self.seed;
+                                self.show_toast(format!(
+                                    "{} {seed}",
+                                    lang.t("Copied seed", "Semilla copiada:")
+                                ));
                             }
                         });
 
@@ -1440,11 +1724,16 @@ impl BeichenBiomesApp {
                         .inner_margin(Margin::same(2))
                         .show(ui, |ui| {
                             ui.spacing_mut().item_spacing.x = 2.0;
-                            if seg_pill(ui, !is_turbo, "Vanilla 26.4 · Exact")
-                                .on_hover_text(
-                                    "Default 100% exact Vanilla 26.4 worldgen (matches server & vanilla seeds)",
-                                )
-                                .clicked()
+                            if seg_pill(
+                                ui,
+                                !is_turbo,
+                                lang.t("Vanilla 26.4", "Vanilla 26.4"),
+                            )
+                            .on_hover_text(lang.t(
+                                "Default 100% exact Vanilla 26.4 worldgen (matches server & vanilla seeds)",
+                                "Generación Vanilla 26.4 100% exacta por defecto (coincide con servidor y Minecraft vanilla)",
+                            ))
+                            .clicked()
                             {
                                 self.set_profile(WorldgenProfile::Vanilla);
                             }
@@ -1467,9 +1756,10 @@ impl BeichenBiomesApp {
                             .corner_radius(CornerRadius::same(12));
                             if ui
                                 .add(turbo_btn)
-                                .on_hover_text(
-                                    "Experimental fast approximation (SIMD hash noise, canyon-only carving, capsule rock blobs). Not vanilla-exact.",
-                                )
+                                .on_hover_text(lang.t(
+                                    "Experimental fast approximation. Not vanilla-exact.",
+                                    "Aproximación rápida experimental. No coincide con semillas vanilla.",
+                                ))
                                 .clicked()
                             {
                                 self.set_profile(WorldgenProfile::Turbo);
@@ -1479,7 +1769,10 @@ impl BeichenBiomesApp {
                     if self.worldgen_config.is_salted() {
                         ui.add_space(4.0);
                         let salt_pill = egui::Button::new(
-                            RichText::new("Salted").size(11.5).strong().color(CYAN),
+                            RichText::new(lang.t("Salted", "Con Salt"))
+                                .size(11.5)
+                                .strong()
+                                .color(CYAN),
                         )
                         .fill(Color32::from_rgba_unmultiplied(92, 200, 220, 32))
                         .stroke(Stroke::new(
@@ -1489,41 +1782,103 @@ impl BeichenBiomesApp {
                         .corner_radius(CornerRadius::same(12));
                         if ui
                             .add(salt_pill)
-                            .on_hover_text("Private seed salt active (click to configure in Options)")
+                            .on_hover_text(lang.t(
+                                "Private seed salt active (click to configure in Options)",
+                                "Salt privado activo (clic para configurar en Opciones)",
+                            ))
                             .clicked()
                         {
                             self.options_open = true;
                         }
                     }
 
-                    // Center prominent [ 3D World | 2D Map ] segmented pill switch
+                    // Right utility pills + [ 3D World | 2D Map ] switch
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        // Right utility pills
+                        // Compact EN / ES language toggle pill
                         if ui
                             .add(
                                 egui::Button::new(
-                                    RichText::new("PNG").size(13.0).color(TEXT_PRIMARY),
+                                    RichText::new(lang.code())
+                                        .size(11.5)
+                                        .strong()
+                                        .color(GOLD_BRIGHT),
                                 )
                                 .fill(Color32::from_rgba_unmultiplied(255, 255, 255, 10))
                                 .stroke(Stroke::new(1.0_f32, GLASS_BORDER))
                                 .corner_radius(CornerRadius::same(14)),
                             )
-                            .on_hover_text("Export PNG screenshot")
+                            .on_hover_text(lang.t(
+                                "Switch language to Español (ES)",
+                                "Cambiar idioma a English (EN)",
+                            ))
+                            .clicked()
+                        {
+                            self.set_lang(lang.toggled());
+                        }
+
+                        // Glowing auto-update CTA pill whenever a newer version is available
+                        if let Some(info) = self.update_available.clone() {
+                            let pill_text = if self.update_installing {
+                                if let Some(p) = self.update_progress {
+                                    format!("⬇ {:.0}%", p * 100.0)
+                                } else {
+                                    "⬇ …".to_string()
+                                }
+                            } else {
+                                format!("⬆ v{}", info.version)
+                            };
+                            let up_btn = egui::Button::new(
+                                RichText::new(pill_text)
+                                    .size(11.5)
+                                    .strong()
+                                    .color(Color32::from_rgb(10, 22, 16)),
+                            )
+                            .fill(EMERALD)
+                            .stroke(Stroke::new(1.0_f32, Color32::from_rgb(160, 255, 205)))
+                            .corner_radius(CornerRadius::same(14));
+                            if ui
+                                .add(up_btn)
+                                .on_hover_text(lang.t(
+                                    "New BeichenBiomes update available — click to install & restart",
+                                    "Nueva actualización de BeichenBiomes disponible — clic para instalar y reiniciar",
+                                ))
+                                .clicked()
+                            {
+                                self.update_popover_open = !self.update_popover_open;
+                            }
+                        }
+
+                        if ui
+                            .add(
+                                egui::Button::new(
+                                    RichText::new("PNG").size(12.5).color(TEXT_PRIMARY),
+                                )
+                                .fill(Color32::from_rgba_unmultiplied(255, 255, 255, 10))
+                                .stroke(Stroke::new(1.0_f32, GLASS_BORDER))
+                                .corner_radius(CornerRadius::same(14)),
+                            )
+                            .on_hover_text(lang.t("Export PNG screenshot", "Exportar captura PNG"))
                             .clicked()
                         {
                             self.export_png();
                         }
 
                         if self.view_mode == ViewMode::World3D
-                            && chip_toggle(ui, self.minimap.visible, "Minimap")
-                                .on_hover_text("Toggle 3D minimap (M)")
+                            && chip_toggle(ui, self.minimap.visible, lang.t("Minimap", "Minimapa"))
+                                .on_hover_text(lang.t(
+                                    "Toggle 3D minimap (M)",
+                                    "Mostrar/ocultar minimapa 3D (M)",
+                                ))
                                 .clicked()
                         {
                             self.minimap.visible = !self.minimap.visible;
                         }
 
-                        if chip_toggle(ui, self.options_open, "⚙ Options")
-                            .on_hover_text("3D settings, Y-Cut, Official Textures, Border & Pins")
+                        if chip_toggle(ui, self.options_open, lang.t("⚙ Options", "⚙ Opciones"))
+                            .on_hover_text(lang.t(
+                                "Language, updates, 3D settings, Y-Cut, textures & pins",
+                                "Idioma, actualizaciones, ajustes 3D, corte Y, texturas y pines",
+                            ))
                             .clicked()
                         {
                             self.options_open = !self.options_open;
@@ -1532,9 +1887,12 @@ impl BeichenBiomesApp {
                         if chip_toggle(
                             ui,
                             self.finder_open && self.drawer_tab == DrawerTab::Bank,
-                            "Seed Bank",
+                            lang.t("Seed Bank", "Banco"),
                         )
-                        .on_hover_text("Browse pre-vetted tagged seeds from a remote Seed Bank")
+                        .on_hover_text(lang.t(
+                            "Browse curated tagged seeds from a remote Seed Bank",
+                            "Explorar semillas curadas de un Banco de Seeds remoto",
+                        ))
                         .clicked()
                         {
                             if self.finder_open && self.drawer_tab == DrawerTab::Bank {
@@ -1554,9 +1912,12 @@ impl BeichenBiomesApp {
                         if chip_toggle(
                             ui,
                             self.finder_open && self.drawer_tab != DrawerTab::Bank,
-                            "Seed Finder",
+                            lang.t("Seed Finder", "Buscador"),
                         )
-                        .on_hover_text("Open Cubiomes-style Seed Finder & Inspector")
+                        .on_hover_text(lang.t(
+                            "Open Cubiomes-style Seed Finder & Inspector",
+                            "Abrir buscador de semillas e inspector",
+                        ))
                         .clicked()
                         {
                             if self.finder_open && self.drawer_tab != DrawerTab::Bank {
@@ -1567,7 +1928,7 @@ impl BeichenBiomesApp {
                             }
                         }
 
-                        ui.add_space(14.0);
+                        ui.add_space(10.0);
 
                         // Prominent Segmented [ 3D World | 2D Map ] pill
                         egui::Frame::NONE
@@ -1577,15 +1938,29 @@ impl BeichenBiomesApp {
                             .inner_margin(Margin::same(2))
                             .show(ui, |ui| {
                                 ui.spacing_mut().item_spacing.x = 2.0;
-                                if seg_pill(ui, self.view_mode == ViewMode::Map2D, "2D Map")
-                                    .on_hover_text("Infinite 2D biome map (2 or F3)")
-                                    .clicked()
+                                if seg_pill(
+                                    ui,
+                                    self.view_mode == ViewMode::Map2D,
+                                    lang.t("2D Map", "Mapa 2D"),
+                                )
+                                .on_hover_text(lang.t(
+                                    "Infinite 2D biome map (2 or F3)",
+                                    "Mapa 2D infinito de biomas (2 o F3)",
+                                ))
+                                .clicked()
                                 {
                                     self.set_view_mode(ViewMode::Map2D);
                                 }
-                                if seg_pill(ui, self.view_mode == ViewMode::World3D, "3D World")
-                                    .on_hover_text("Native OpenGL 3D voxel world (2 or F3)")
-                                    .clicked()
+                                if seg_pill(
+                                    ui,
+                                    self.view_mode == ViewMode::World3D,
+                                    lang.t("3D World", "Mundo 3D"),
+                                )
+                                .on_hover_text(lang.t(
+                                    "Native OpenGL 3D voxel world (2 or F3)",
+                                    "Mundo 3D voxel nativo OpenGL (2 o F3)",
+                                ))
+                                .clicked()
                                 {
                                     self.set_view_mode(ViewMode::World3D);
                                 }
@@ -1612,11 +1987,24 @@ impl BeichenBiomesApp {
                     ui.set_max_height(drawer_h);
 
                     // Header + tab pill switch + close
+                    let lang = self.lang;
                     ui.horizontal(|ui| {
-                        if seg_pill(ui, self.drawer_tab == DrawerTab::Search, "Finder").clicked() {
+                        if seg_pill(
+                            ui,
+                            self.drawer_tab == DrawerTab::Search,
+                            lang.t("Finder", "Buscador"),
+                        )
+                        .clicked()
+                        {
                             self.drawer_tab = DrawerTab::Search;
                         }
-                        if seg_pill(ui, self.drawer_tab == DrawerTab::Bank, "Seed Bank").clicked() {
+                        if seg_pill(
+                            ui,
+                            self.drawer_tab == DrawerTab::Bank,
+                            lang.t("Seed Bank", "Banco"),
+                        )
+                        .clicked()
+                        {
                             self.drawer_tab = DrawerTab::Bank;
                             if self.bank_cfg.is_signed_in()
                                 && self.bank_results.is_empty()
@@ -1652,8 +2040,9 @@ impl BeichenBiomesApp {
     }
 
     fn draw_search_drawer_body(&mut self, ui: &mut egui::Ui) {
+        let lang = self.lang;
         egui::ScrollArea::vertical().show(ui, |ui| {
-            section_label(ui, "Preset & Radius");
+            section_label(ui, lang.t("Preset & Radius", "Preajuste y Radio"));
             ui.horizontal_wrapped(|ui| {
                 for p in FilterPreset::ALL {
                     if chip_toggle(ui, self.preset == p, p.display_name()).clicked() {
@@ -1666,7 +2055,11 @@ impl BeichenBiomesApp {
 
             inner_card_frame().show(ui, |ui| {
                 ui.horizontal(|ui| {
-                    ui.label(RichText::new("Radius ±").size(11.5).color(TEXT_MUTED));
+                    ui.label(
+                        RichText::new(lang.t("Radius ±", "Radio ±"))
+                            .size(11.5)
+                            .color(TEXT_MUTED),
+                    );
                     if ui
                         .add(
                             egui::DragValue::new(&mut self.filter.radius)
@@ -1681,13 +2074,20 @@ impl BeichenBiomesApp {
                         self.metrics_dirty = true;
                         self.needs_frame = true;
                     }
-                    ui.label(RichText::new("Start:").size(11.5).color(TEXT_MUTED));
+                    ui.label(
+                        RichText::new(lang.t("Start:", "Inicio:"))
+                            .size(11.5)
+                            .color(TEXT_MUTED),
+                    );
                     ui.add(
                         egui::TextEdit::singleline(&mut self.start_seed_input).desired_width(72.0),
                     );
                     if ui
-                        .small_button("Roll")
-                        .on_hover_text("Random 64-bit search start")
+                        .small_button(lang.t("Roll", "Azar"))
+                        .on_hover_text(lang.t(
+                            "Random 64-bit search start",
+                            "Inicio aleatorio de 64 bits",
+                        ))
                         .clicked()
                     {
                         let now = std::time::SystemTime::now()
@@ -1699,9 +2099,17 @@ impl BeichenBiomesApp {
                     }
                 });
                 ui.horizontal(|ui| {
-                    ui.label(RichText::new("Want:").size(11.5).color(TEXT_MUTED));
+                    ui.label(
+                        RichText::new(lang.t("Want:", "Buscar:"))
+                            .size(11.5)
+                            .color(TEXT_MUTED),
+                    );
                     ui.add(egui::DragValue::new(&mut self.target_matches).range(1..=5_000));
-                    ui.label(RichText::new("Scan max:").size(11.5).color(TEXT_MUTED));
+                    ui.label(
+                        RichText::new(lang.t("Scan max:", "Máx:"))
+                            .size(11.5)
+                            .color(TEXT_MUTED),
+                    );
                     ui.add(
                         egui::DragValue::new(&mut self.max_candidates)
                             .range(1000..=100_000_000)
@@ -1710,7 +2118,11 @@ impl BeichenBiomesApp {
                 });
                 ui.add_space(4.0);
                 ui.horizontal(|ui| {
-                    ui.label(RichText::new("Compute:").size(11.5).color(TEXT_MUTED));
+                    ui.label(
+                        RichText::new(lang.t("Compute:", "Motor:"))
+                            .size(11.5)
+                            .color(TEXT_MUTED),
+                    );
                     for b in SearchBackend::ALL {
                         let enabled =
                             b != SearchBackend::Gpu || self.detected_gpu.is_some();
@@ -1723,11 +2135,17 @@ impl BeichenBiomesApp {
                     }
                 });
                 let gpu_line = if self.gpu_probing {
-                    "Detecting Vulkan GPU…".to_string()
+                    lang.t("Detecting Vulkan GPU…", "Detectando GPU Vulkan…")
+                        .to_string()
                 } else {
                     match &self.detected_gpu {
                         Some(g) => format!("Vulkan GPU: {} ({})", g.name, g.device_type),
-                        None => "No hardware Vulkan GPU detected — using CPU".to_string(),
+                        None => lang
+                            .t(
+                                "No hardware Vulkan GPU detected — using CPU",
+                                "Sin GPU Vulkan dedicada — usando CPU",
+                            )
+                            .to_string(),
                     }
                 };
                 let gpu_color = if self.detected_gpu.is_some()
@@ -1948,14 +2366,18 @@ impl BeichenBiomesApp {
             // Search CTA + Live progress
             ui.horizontal(|ui| {
                 if !self.searching {
-                    if gold_button(ui, "▶ Search Seeds").clicked() {
+                    if gold_button(ui, lang.t("▶ Search Seeds", "▶ Buscar Semillas")).clicked() {
                         self.start_search();
                     }
                 } else if ui
                     .add(
-                        egui::Button::new(RichText::new("⏹ Stop").strong().color(Color32::WHITE))
-                            .fill(CRIMSON)
-                            .corner_radius(CornerRadius::same(9)),
+                        egui::Button::new(
+                            RichText::new(lang.t("⏹ Stop", "⏹ Detener"))
+                                .strong()
+                                .color(Color32::WHITE),
+                        )
+                        .fill(CRIMSON)
+                        .corner_radius(CornerRadius::same(9)),
                     )
                     .clicked()
                 {
@@ -2133,11 +2555,22 @@ impl BeichenBiomesApp {
     }
 
     fn draw_bank_drawer_body(&mut self, ctx: &egui::Context, ui: &mut egui::Ui) {
+        let lang = self.lang;
         egui::ScrollArea::vertical().show(ui, |ui| {
-            section_label(ui, "Remote Seed Bank (Discord OAuth)");
+            section_label(
+                ui,
+                lang.t(
+                    "Remote Seed Bank (Discord OAuth)",
+                    "Banco de Seeds Remoto (Discord OAuth)",
+                ),
+            );
             inner_card_frame().show(ui, |ui| {
                 ui.horizontal(|ui| {
-                    ui.label(RichText::new("Server").size(11.0).color(TEXT_MUTED));
+                    ui.label(
+                        RichText::new(lang.t("Server", "Servidor"))
+                            .size(11.0)
+                            .color(TEXT_MUTED),
+                    );
                     let resp = ui.add(
                         egui::TextEdit::singleline(&mut self.bank_cfg.bank_url)
                             .hint_text("https://your-server/api/seedbank")
@@ -2152,7 +2585,7 @@ impl BeichenBiomesApp {
                 if self.bank_cfg.is_signed_in() {
                     ui.horizontal(|ui| {
                         let who = if self.bank_cfg.username.is_empty() {
-                            "Authenticated".to_string()
+                            lang.t("Authenticated", "Autenticado").to_string()
                         } else if self.bank_cfg.role_label.is_empty() {
                             self.bank_cfg.username.clone()
                         } else {
@@ -2160,7 +2593,10 @@ impl BeichenBiomesApp {
                         };
                         ui.label(RichText::new(format!("● {who}")).size(11.0).strong().color(EMERALD));
                         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                            if ui.small_button("Sign out").clicked() {
+                            if ui
+                                .small_button(lang.t("Sign out", "Salir"))
+                                .clicked()
+                            {
                                 self.bank_cfg.token.clear();
                                 self.bank_cfg.username.clear();
                                 self.bank_cfg.role_label.clear();
@@ -2169,7 +2605,10 @@ impl BeichenBiomesApp {
                                 self.bank_total = 0;
                                 let _ = self.bank_cfg.save();
                             }
-                            if ui.small_button("Refresh").clicked() {
+                            if ui
+                                .small_button(lang.t("Refresh", "Recargar"))
+                                .clicked()
+                            {
                                 self.start_bank_refresh();
                             }
                         });
@@ -2177,8 +2616,11 @@ impl BeichenBiomesApp {
                     if let Some(st) = &self.bank_stats {
                         ui.label(
                             RichText::new(format!(
-                                "Bank total: {} seeds ({} unused)",
-                                st.total_seeds, st.total_unused
+                                "{}: {} ({} {})",
+                                lang.t("Bank total", "Total en banco"),
+                                st.total_seeds,
+                                st.total_unused,
+                                lang.t("unused", "sin usar"),
                             ))
                             .size(10.5)
                             .color(TEXT_DIM),
@@ -2188,13 +2630,21 @@ impl BeichenBiomesApp {
                     ui.horizontal(|ui| {
                         ui.spinner();
                         ui.label(
-                            RichText::new("Waiting for Discord login in browser…")
-                                .size(11.0)
-                                .color(GOLD_BRIGHT),
+                            RichText::new(lang.t(
+                                "Waiting for Discord login in browser…",
+                                "Esperando inicio de sesión de Discord en el navegador…",
+                            ))
+                            .size(11.0)
+                            .color(GOLD_BRIGHT),
                         );
                     });
                 } else {
-                    if gold_button(ui, "Sign in with Discord").clicked() {
+                    if gold_button(
+                        ui,
+                        lang.t("Sign in with Discord", "Iniciar sesión con Discord"),
+                    )
+                    .clicked()
+                    {
                         let _ = self.bank_cfg.save();
                         match start_desktop_oauth(
                             &self.bank_cfg.bank_url,
@@ -2209,9 +2659,12 @@ impl BeichenBiomesApp {
                         }
                     }
                     ui.label(
-                        RichText::new("Staff/hosts only. Opens browser Discord OAuth once.")
-                            .size(10.0)
-                            .color(TEXT_DIM),
+                        RichText::new(lang.t(
+                            "Staff/hosts only. Opens browser Discord OAuth once.",
+                            "Solo staff/hosts. Abre Discord OAuth en el navegador una vez.",
+                        ))
+                        .size(10.0)
+                        .color(TEXT_DIM),
                     );
                 }
                 if let Some(err) = &self.bank_error {
@@ -2224,7 +2677,7 @@ impl BeichenBiomesApp {
             }
 
             ui.add_space(6.0);
-            section_label(ui, "Worldborder Size");
+            section_label(ui, lang.t("Worldborder Size", "Tamaño del Borde"));
             let mut needs_refresh = false;
             ui.horizontal_wrapped(|ui| {
                 for &bs in &SUPPORTED_BORDER_SIZES {
@@ -2245,7 +2698,13 @@ impl BeichenBiomesApp {
             });
 
             ui.add_space(4.0);
-            section_label(ui, "Ancient Cities & 0,0 Variant");
+            section_label(
+                ui,
+                lang.t(
+                    "Ancient Cities & 0,0 Variant",
+                    "Ancient Cities y Centro 0,0",
+                ),
+            );
             ui.horizontal_wrapped(|ui| {
                 for p in AncientPolicy::ALL {
                     if chip_toggle(ui, self.bank_ancients == p, p.display_name()).clicked() {
@@ -2265,18 +2724,24 @@ impl BeichenBiomesApp {
             });
             ui.add_space(4.0);
             ui.horizontal(|ui| {
-                if ui.checkbox(&mut self.bank_unused_only, "Unused only").changed() {
+                if ui
+                    .checkbox(
+                        &mut self.bank_unused_only,
+                        lang.t("Unused only", "Solo sin usar"),
+                    )
+                    .changed()
+                {
                     needs_refresh = true;
                 }
                 egui::ComboBox::from_id_salt("bank_sort_combo")
-                    .selected_text(format!("Sort: {}", self.bank_sort))
+                    .selected_text(format!("{}: {}", lang.t("Sort", "Orden"), self.bank_sort))
                     .width(105.0)
                     .show_ui(ui, |ui| {
                         for (val, label) in [
-                            ("score", "Score"),
-                            ("villages", "Villages"),
-                            ("lush", "Lush Border"),
-                            ("random", "Random"),
+                            ("score", lang.t("Score", "Puntuación")),
+                            ("villages", lang.t("Villages", "Aldeas")),
+                            ("lush", lang.t("Lush Border", "Borde Verde")),
+                            ("random", lang.t("Random", "Aleatorio")),
                         ] {
                             if ui
                                 .selectable_value(&mut self.bank_sort, val.to_string(), label)
@@ -2286,7 +2751,7 @@ impl BeichenBiomesApp {
                             }
                         }
                     });
-                if ui.small_button("Load").clicked() {
+                if ui.small_button(lang.t("Load", "Cargar")).clicked() {
                     needs_refresh = true;
                 }
             });
@@ -2299,7 +2764,8 @@ impl BeichenBiomesApp {
                 section_label(
                     ui,
                     &format!(
-                        "Matches ({} / {} total)",
+                        "{} ({} / {} total)",
+                        lang.t("Matches", "Resultados"),
                         self.bank_results.len(),
                         self.bank_total
                     ),
@@ -2333,7 +2799,10 @@ impl BeichenBiomesApp {
                                     )
                                     .sense(Sense::click()),
                                 )
-                                .on_hover_text("Click to inspect in 2D / 3D");
+                                .on_hover_text(lang.t(
+                                    "Click to inspect in 2D / 3D",
+                                    "Clic para inspeccionar en 2D / 3D",
+                                ));
                             if label_resp.clicked() {
                                 if let Some(s) = parsed_seed {
                                     pick_record = Some((s, rec.border_radius));
@@ -2346,10 +2815,10 @@ impl BeichenBiomesApp {
                                         .strong()
                                         .color(EMERALD),
                                 );
-                                if ui.small_button("Claim").clicked() {
+                                if ui.small_button(lang.t("Claim", "Reservar")).clicked() {
                                     claim_req = Some((rec.seed.clone(), rec.border_size));
                                 }
-                                if ui.small_button("Copy").clicked() {
+                                if ui.small_button(lang.t("Copy", "Copiar")).clicked() {
                                     copy_seed = Some(rec.seed.clone());
                                 }
                             });
@@ -2504,17 +2973,22 @@ impl BeichenBiomesApp {
             });
 
             ui.add_space(6.0);
-            section_label(ui, "Biome Distribution");
+            let lang = self.lang;
+            section_label(ui, lang.t("Biome Distribution", "Distribución de Biomas"));
             for (label, pct, col) in [
-                ("Ocean", m.ocean_pct, CYAN),
-                ("Open Land", m.open_land_pct, GOLD),
-                ("Forest / Taiga", m.forest_pct, EMERALD),
+                (lang.t("Ocean", "Océano"), m.ocean_pct, CYAN),
+                (lang.t("Open Land", "Terreno Abierto"), m.open_land_pct, GOLD),
+                (lang.t("Forest / Taiga", "Bosque / Taiga"), m.forest_pct, EMERALD),
                 (
-                    "Mountains",
+                    lang.t("Mountains", "Montañas"),
                     m.mountain_pct,
                     Color32::from_rgb(168, 178, 196),
                 ),
-                ("Snowy", m.snowy_pct, Color32::from_rgb(214, 232, 248)),
+                (
+                    lang.t("Snowy", "Nevado"),
+                    m.snowy_pct,
+                    Color32::from_rgb(214, 232, 248),
+                ),
             ] {
                 ui.horizontal(|ui| {
                     ui.label(
@@ -2534,7 +3008,12 @@ impl BeichenBiomesApp {
             ui.add_space(6.0);
             section_label(
                 ui,
-                &format!("Structures inside ±{}b ({})", m.radius, m.structures.len()),
+                &format!(
+                    "{} ±{}b ({})",
+                    lang.t("Structures inside", "Estructuras en"),
+                    m.radius,
+                    m.structures.len()
+                ),
             );
             for s in m.structures.iter().take(60) {
                 let c = s.kind.color_rgb();
@@ -2579,6 +3058,7 @@ impl BeichenBiomesApp {
             stage_rect.right() - pop_w - 14.0
         };
 
+        let lang = self.lang;
         egui::Area::new(egui::Id::new("beichen_options_popover"))
             .fixed_pos(Pos2::new(right_x.max(stage_rect.left() + 14.0), top_y))
             .order(egui::Order::Foreground)
@@ -2588,7 +3068,12 @@ impl BeichenBiomesApp {
                     ui.set_max_height((stage_rect.height() - 40.0).clamp(240.0, 760.0));
 
                     ui.horizontal(|ui| {
-                        ui.label(RichText::new("⚙ Viewer Options").size(13.0).strong().color(TEXT_PRIMARY));
+                        ui.label(
+                            RichText::new(lang.t("⚙ Viewer Options", "⚙ Opciones del Visor"))
+                                .size(13.0)
+                                .strong()
+                                .color(TEXT_PRIMARY),
+                        );
                         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                             if ui
                                 .add(egui::Button::new(RichText::new("×").color(TEXT_MUTED)).frame(false))
@@ -2601,12 +3086,90 @@ impl BeichenBiomesApp {
                     ui.add_space(6.0);
 
                     egui::ScrollArea::vertical().show(ui, |ui| {
+                        // Language & Auto-Updates Section
+                        section_label(ui, lang.t("Language & Updates", "Idioma y Actualizaciones"));
+                        inner_card_frame().show(ui, |ui| {
+                            ui.horizontal(|ui| {
+                                ui.label(
+                                    RichText::new(lang.t("Language:", "Idioma:"))
+                                        .size(11.5)
+                                        .color(TEXT_MUTED),
+                                );
+                                if chip_toggle(ui, self.lang == Lang::En, "English (EN)").clicked() {
+                                    self.set_lang(Lang::En);
+                                }
+                                if chip_toggle(ui, self.lang == Lang::Es, "Español (ES)").clicked() {
+                                    self.set_lang(Lang::Es);
+                                }
+                            });
+                            ui.add_space(5.0);
+                            ui.horizontal(|ui| {
+                                ui.label(
+                                    RichText::new(format!("v{CURRENT_VERSION}"))
+                                        .font(FontId::monospace(11.5))
+                                        .strong()
+                                        .color(GOLD_BRIGHT),
+                                );
+                                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                                    if self.update_checking {
+                                        ui.spinner();
+                                    } else if ui
+                                        .small_button(lang.t("Check updates", "Buscar"))
+                                        .clicked()
+                                    {
+                                        self.start_update_check(true);
+                                    }
+                                });
+                            });
+                            if let Some(info) = self.update_available.clone() {
+                                ui.add_space(4.0);
+                                ui.horizontal(|ui| {
+                                    ui.label(
+                                        RichText::new(format!(
+                                            "{} v{}",
+                                            lang.t("Available:", "Disponible:"),
+                                            info.version
+                                        ))
+                                        .size(11.0)
+                                        .strong()
+                                        .color(EMERALD),
+                                    );
+                                    if !self.update_installing
+                                        && chip_toggle(
+                                            ui,
+                                            true,
+                                            lang.t("Update & Restart", "Actualizar"),
+                                        )
+                                        .clicked()
+                                    {
+                                        self.update_popover_open = true;
+                                        self.start_update_install();
+                                    }
+                                });
+                            } else if let Some(err) = &self.update_error {
+                                ui.label(RichText::new(err).size(10.0).color(CRIMSON));
+                            }
+                        });
+
+                        ui.add_space(6.0);
                         // Worldgen Profile & Decoupled Seed Salt Section
-                        section_label(ui, "Worldgen Profile & Private Salt");
+                        section_label(
+                            ui,
+                            lang.t(
+                                "Worldgen Profile & Private Salt",
+                                "Perfil de Generación y Salt Privado",
+                            ),
+                        );
                         inner_card_frame().show(ui, |ui| {
                             let is_turbo = self.worldgen_config.profile.is_turbo();
                             ui.horizontal(|ui| {
-                                if chip_toggle(ui, !is_turbo, "Vanilla 26.4 · Exact").clicked() {
+                                if chip_toggle(
+                                    ui,
+                                    !is_turbo,
+                                    lang.t("Vanilla 26.4 · Exact", "Vanilla 26.4 · Exacto"),
+                                )
+                                .clicked()
+                                {
                                     self.set_profile(WorldgenProfile::Vanilla);
                                 }
                                 if chip_toggle(ui, is_turbo, "Turbo · Experimental").clicked() {
@@ -2615,16 +3178,22 @@ impl BeichenBiomesApp {
                             });
                             if is_turbo {
                                 ui.label(
-                                    RichText::new("Experimental mode: faster approximation; does not match vanilla seeds.")
-                                        .size(10.5)
-                                        .color(Color32::from_rgb(255, 168, 96)),
+                                    RichText::new(lang.t(
+                                        "Experimental mode: faster approximation; does not match vanilla seeds.",
+                                        "Modo experimental: aproximación rápida; no coincide con semillas vanilla.",
+                                    ))
+                                    .size(10.5)
+                                    .color(Color32::from_rgb(255, 168, 96)),
                                 );
                             }
                             ui.add_space(4.0);
                             let hint = if self.salt_source == SaltSource::Env {
-                                "(active from BEICHEN_WORLDGEN_SALT)"
+                                lang.t(
+                                    "(active from BEICHEN_WORLDGEN_SALT)",
+                                    "(activo desde BEICHEN_WORLDGEN_SALT)",
+                                )
                             } else {
-                                "optional hex / u64 / phrase"
+                                lang.t("optional hex / u64 / phrase", "hex / u64 / frase opcional")
                             };
                             ui.horizontal(|ui| {
                                 ui.label(RichText::new("Salt:").size(11.5).color(TEXT_MUTED));
@@ -2632,16 +3201,16 @@ impl BeichenBiomesApp {
                                     egui::TextEdit::singleline(&mut self.salt_input)
                                         .hint_text(hint)
                                         .font(FontId::monospace(11.5))
-                                        .desired_width(136.0),
+                                        .desired_width(130.0),
                                 );
                                 if resp.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter)) {
                                     self.apply_salt_input();
                                 }
-                                if ui.small_button("Apply").clicked() {
+                                if ui.small_button(lang.t("Apply", "Aplicar")).clicked() {
                                     self.apply_salt_input();
                                 }
                                 if self.worldgen_config.is_salted()
-                                    && ui.small_button("Clear").clicked()
+                                    && ui.small_button(lang.t("Clear", "Quitar")).clicked()
                                 {
                                     self.clear_salt();
                                 }
@@ -2677,29 +3246,45 @@ impl BeichenBiomesApp {
 
                         ui.add_space(6.0);
                         // Textures Section
-                        section_label(ui, "Minecraft Block Textures");
+                        section_label(
+                            ui,
+                            lang.t("Minecraft Block Textures", "Texturas de Bloques de Minecraft"),
+                        );
                         inner_card_frame().show(ui, |ui| {
                             let badge_col = if self.tex_official { EMERALD } else { GOLD };
                             ui.label(RichText::new(&self.tex_status).size(11.5).strong().color(badge_col));
                             ui.label(
-                                RichText::new("Drop a local Minecraft client.jar onto the window to load official block textures offline.")
-                                    .size(10.5)
-                                    .color(TEXT_DIM),
+                                RichText::new(lang.t(
+                                    "Drop a local Minecraft client.jar onto the window to load official block textures offline.",
+                                    "Arrastra un client.jar local de Minecraft a la ventana para cargar texturas oficiales offline.",
+                                ))
+                                .size(10.5)
+                                .color(TEXT_DIM),
                             );
                         });
 
                         ui.add_space(6.0);
-                        section_label(ui, "3D World & Y-Cut");
+                        section_label(ui, lang.t("3D World & Y-Cut", "Mundo 3D y Corte Y"));
                         inner_card_frame().show(ui, |ui| {
                             ui.horizontal(|ui| {
-                                ui.label(RichText::new("Y-Cut:").size(11.5).color(TEXT_MUTED));
+                                ui.label(
+                                    RichText::new(lang.t("Y-Cut:", "Corte Y:"))
+                                        .size(11.5)
+                                        .color(TEXT_MUTED),
+                                );
                                 let mut yv = self.voxel_cfg.y_cut;
                                 if ui.add(egui::Slider::new(&mut yv, -64..=320)).changed() {
                                     self.set_y_cut(yv);
                                 }
                             });
                             ui.horizontal(|ui| {
-                                for (lbl, yv) in [("Full", 320), ("Y 55", 55), ("Y 10", 10), ("Y -20", -20), ("Lava -52", -52)] {
+                                for (lbl, yv) in [
+                                    (lang.t("Full", "Todo"), 320),
+                                    ("Y 55", 55),
+                                    ("Y 10", 10),
+                                    ("Y -20", -20),
+                                    ("Lava -52", -52),
+                                ] {
                                     if chip_toggle(ui, self.voxel_cfg.y_cut == yv, lbl).clicked() {
                                         self.set_y_cut(yv);
                                     }
@@ -2708,16 +3293,34 @@ impl BeichenBiomesApp {
                             ui.add_space(4.0);
                             let mut vc = false;
                             ui.horizontal_wrapped(|ui| {
-                                if chip_toggle(ui, self.voxel_cfg.show_water, "Water").clicked() {
+                                if chip_toggle(
+                                    ui,
+                                    self.voxel_cfg.show_water,
+                                    lang.t("Water", "Agua"),
+                                )
+                                .clicked()
+                                {
                                     self.voxel_cfg.show_water = !self.voxel_cfg.show_water; vc = true;
                                 }
                                 if chip_toggle(ui, self.voxel_cfg.ambient_occlusion, "Voxel AO").clicked() {
                                     self.voxel_cfg.ambient_occlusion = !self.voxel_cfg.ambient_occlusion; vc = true;
                                 }
-                                if chip_toggle(ui, self.block_edges_3d, "Block Grid").clicked() {
+                                if chip_toggle(
+                                    ui,
+                                    self.block_edges_3d,
+                                    lang.t("Block Grid", "Bordes Bloque"),
+                                )
+                                .clicked()
+                                {
                                     self.block_edges_3d = !self.block_edges_3d;
                                 }
-                                if chip_toggle(ui, self.show_beacons_3d, "Beacons").clicked() {
+                                if chip_toggle(
+                                    ui,
+                                    self.show_beacons_3d,
+                                    lang.t("Beacons", "Balizas"),
+                                )
+                                .clicked()
+                                {
                                     self.show_beacons_3d = !self.show_beacons_3d;
                                 }
                             });
@@ -2726,7 +3329,11 @@ impl BeichenBiomesApp {
                             }
                             ui.add_space(4.0);
                             ui.horizontal(|ui| {
-                                ui.label(RichText::new("Render Dist:").size(11.5).color(TEXT_MUTED));
+                                ui.label(
+                                    RichText::new(lang.t("Render Dist:", "Distancia:"))
+                                        .size(11.5)
+                                        .color(TEXT_MUTED),
+                                );
                                 ui.add(egui::Slider::new(&mut self.chunk_radius_3d, 4..=18).suffix(" ch"));
                             });
                             ui.horizontal(|ui| {
@@ -2734,16 +3341,25 @@ impl BeichenBiomesApp {
                                 ui.add(egui::Slider::new(&mut self.cam3d.fov_deg, 38.0..=95.0).suffix("°"));
                             });
                             ui.horizontal(|ui| {
-                                ui.label(RichText::new("Fly Speed:").size(11.5).color(TEXT_MUTED));
+                                ui.label(
+                                    RichText::new(lang.t("Fly Speed:", "Vel. Vuelo:"))
+                                        .size(11.5)
+                                        .color(TEXT_MUTED),
+                                );
                                 ui.add(egui::Slider::new(&mut self.cam3d.fly_speed, 15.0..=220.0).suffix(" b/s"));
                             });
                         });
 
                         ui.add_space(6.0);
-                        section_label(ui, "World Border & Teleport");
+                        section_label(
+                            ui,
+                            lang.t("World Border & Teleport", "Borde y Teletransporte"),
+                        );
                         inner_card_frame().show(ui, |ui| {
                             ui.horizontal(|ui| {
-                                if chip_toggle(ui, self.show_border, "Border").clicked() {
+                                if chip_toggle(ui, self.show_border, lang.t("Border", "Borde"))
+                                    .clicked()
+                                {
                                     self.show_border = !self.show_border;
                                     self.needs_frame = true;
                                 }
@@ -2769,11 +3385,15 @@ impl BeichenBiomesApp {
                             });
                             ui.add_space(3.0);
                             ui.horizontal(|ui| {
-                                ui.label(RichText::new("Go X:").size(11.0).color(TEXT_MUTED));
+                                ui.label(
+                                    RichText::new(lang.t("Go X:", "Ir X:"))
+                                        .size(11.0)
+                                        .color(TEXT_MUTED),
+                                );
                                 ui.add(egui::TextEdit::singleline(&mut self.jump_x).desired_width(50.0));
                                 ui.label(RichText::new("Z:").size(11.0).color(TEXT_MUTED));
                                 ui.add(egui::TextEdit::singleline(&mut self.jump_z).desired_width(50.0));
-                                if chip_toggle(ui, true, "Go").clicked() {
+                                if chip_toggle(ui, true, lang.t("Go", "Ir")).clicked() {
                                     if let (Ok(x), Ok(z)) = (self.jump_x.trim().parse::<f32>(), self.jump_z.trim().parse::<f32>()) {
                                         self.jump_to_xz(x, z);
                                     }
@@ -2782,13 +3402,28 @@ impl BeichenBiomesApp {
                         });
 
                         ui.add_space(6.0);
-                        section_label(ui, "Structure Pins & Beacons");
+                        section_label(
+                            ui,
+                            lang.t("Structure Pins & Beacons", "Pines y Balizas de Estructuras"),
+                        );
                         inner_card_frame().show(ui, |ui| {
                             ui.horizontal(|ui| {
-                                if chip_toggle(ui, self.structure_mask == StructureMask::ALL, "All").clicked() {
+                                if chip_toggle(
+                                    ui,
+                                    self.structure_mask == StructureMask::ALL,
+                                    lang.t("All", "Todas"),
+                                )
+                                .clicked()
+                                {
                                     self.update_structure_mask(StructureMask::ALL);
                                 }
-                                if chip_toggle(ui, self.structure_mask == StructureMask::NONE, "None").clicked() {
+                                if chip_toggle(
+                                    ui,
+                                    self.structure_mask == StructureMask::NONE,
+                                    lang.t("None", "Ninguna"),
+                                )
+                                .clicked()
+                                {
                                     self.update_structure_mask(StructureMask::NONE);
                                 }
                                 if chip_toggle(ui, false, "UHC Core").clicked() {
@@ -2907,6 +3542,141 @@ impl eframe::App for BeichenBiomesApp {
                     };
                     self.show_toast("Texture loader stopped unexpectedly");
                 }
+            }
+        }
+
+        // Scheduled background update check (2s after start, then every 30 min)
+        if let Some(next_at) = self.update_next_check_at
+            && !self.update_checking
+            && !self.update_installing
+            && Instant::now() >= next_at
+        {
+            self.update_next_check_at = Some(Instant::now() + RECHECK_INTERVAL);
+            self.start_update_check(false);
+        }
+
+        // Poll async update check result
+        if let Some(poll) = self.update_check_rx.as_ref().map(Receiver::try_recv) {
+            match poll {
+                Ok(Ok(Some(info))) => {
+                    let is_new = self
+                        .update_available
+                        .as_ref()
+                        .is_none_or(|prev| prev.version != info.version);
+                    let ver = info.version.clone();
+                    let manual = self.update_manual_check;
+                    self.update_checking = false;
+                    self.update_manual_check = false;
+                    self.update_check_rx = None;
+                    self.update_error = None;
+                    self.update_available = Some(info);
+                    if is_new || manual {
+                        self.show_toast(format!(
+                            "{} v{ver}",
+                            self.t("Update available:", "Actualización disponible:")
+                        ));
+                    }
+                }
+                Ok(Ok(None)) => {
+                    let manual = self.update_manual_check;
+                    self.update_checking = false;
+                    self.update_manual_check = false;
+                    self.update_check_rx = None;
+                    self.update_error = None;
+                    if manual {
+                        self.show_toast(format!(
+                            "{} (v{CURRENT_VERSION})",
+                            self.t("BeichenBiomes is up to date", "BeichenBiomes está actualizado")
+                        ));
+                    }
+                }
+                Ok(Err(err)) => {
+                    let manual = self.update_manual_check;
+                    self.update_checking = false;
+                    self.update_manual_check = false;
+                    self.update_check_rx = None;
+                    if manual {
+                        self.update_error = Some(err.clone());
+                        self.show_toast(format!(
+                            "{}: {err}",
+                            self.t("Update check failed", "Error al buscar actualizaciones")
+                        ));
+                    }
+                }
+                Err(TryRecvError::Empty) => {}
+                Err(TryRecvError::Disconnected) => {
+                    self.update_checking = false;
+                    self.update_manual_check = false;
+                    self.update_check_rx = None;
+                }
+            }
+        }
+
+        // Poll async update download / verify / install progress
+        if let Some(rx) = &self.update_install_rx {
+            let mut finished = false;
+            let mut relaunched = false;
+            loop {
+                match rx.try_recv() {
+                    Ok(InstallProgress::Downloading { received, total }) => {
+                        let mb = received as f64 / (1024.0 * 1024.0);
+                        if let Some(tot) = total {
+                            let tot_mb = tot as f64 / (1024.0 * 1024.0);
+                            self.update_progress = Some((received as f32 / tot as f32).clamp(0.0, 1.0));
+                            self.update_stage = format!(
+                                "{} {:.1} / {:.1} MB",
+                                self.t("Downloading", "Descargando"),
+                                mb,
+                                tot_mb
+                            );
+                        } else {
+                            self.update_progress = None;
+                            self.update_stage = format!(
+                                "{} {:.1} MB…",
+                                self.t("Downloading", "Descargando"),
+                                mb
+                            );
+                        }
+                    }
+                    Ok(InstallProgress::Verifying) => {
+                        self.update_progress = Some(1.0);
+                        self.update_stage = self
+                            .t("Verifying SHA-256…", "Verificando SHA-256…")
+                            .to_string();
+                    }
+                    Ok(InstallProgress::Installing) => {
+                        self.update_progress = Some(1.0);
+                        self.update_stage = self
+                            .t("Installing & restarting…", "Instalando y reiniciando…")
+                            .to_string();
+                    }
+                    Ok(InstallProgress::DoneRelaunched) => {
+                        finished = true;
+                        relaunched = true;
+                        break;
+                    }
+                    Ok(InstallProgress::Failed(err)) => {
+                        finished = true;
+                        self.update_error = Some(err.clone());
+                        self.show_toast(format!(
+                            "{}: {err}",
+                            self.t("Update failed", "Error al actualizar")
+                        ));
+                        break;
+                    }
+                    Err(TryRecvError::Empty) => break,
+                    Err(TryRecvError::Disconnected) => {
+                        finished = true;
+                        break;
+                    }
+                }
+            }
+            if finished {
+                self.update_installing = false;
+                self.update_install_rx = None;
+            }
+            if relaunched {
+                ctx.send_viewport_cmd(egui::ViewportCommand::Close);
             }
         }
 
@@ -3793,6 +4563,7 @@ impl eframe::App for BeichenBiomesApp {
                 });
         }
 
+        let lang = self.lang;
         egui::Area::new(egui::Id::new("beichen_top_left_pills"))
             .fixed_pos(Pos2::new(stage_rect.left() + 14.0, stage_rect.top() + 14.0))
             .order(egui::Order::Foreground)
@@ -3802,22 +4573,41 @@ impl eframe::App for BeichenBiomesApp {
                         ui.spacing_mut().item_spacing.x = 5.0;
                         match self.view_mode {
                             ViewMode::World3D => {
-                                if seg_pill(ui, self.cam3d.mode == CameraMode3D::Orbit, "Orbit").clicked() {
+                                if seg_pill(
+                                    ui,
+                                    self.cam3d.mode == CameraMode3D::Orbit,
+                                    lang.t("Orbit", "Órbita"),
+                                )
+                                .clicked()
+                                {
                                     self.cam3d.set_mode(CameraMode3D::Orbit);
                                 }
-                                if seg_pill(ui, self.cam3d.mode == CameraMode3D::FreeFly, "Fly").clicked() {
+                                if seg_pill(
+                                    ui,
+                                    self.cam3d.mode == CameraMode3D::FreeFly,
+                                    lang.t("Fly", "Vuelo"),
+                                )
+                                .clicked()
+                                {
                                     self.cam3d.set_mode(CameraMode3D::FreeFly);
                                 }
                                 ui.separator();
-                                if ui.small_button("⌖").on_hover_text("Center on Origin (0,0)").clicked() {
+                                if ui
+                                    .small_button("⌖")
+                                    .on_hover_text(lang.t("Center on Origin (0,0)", "Centrar en Origen (0,0)"))
+                                    .clicked()
+                                {
                                     self.jump_to_xz(0.0, 0.0);
                                 }
                                 let sky_lbl = match self.sky_3d {
-                                    SkyPreset::Daylight => "☀ Day",
-                                    SkyPreset::GoldenHour => "Golden",
-                                    SkyPreset::Twilight => "Dusk",
+                                    SkyPreset::Daylight => lang.t("☀ Day", "☀ Día"),
+                                    SkyPreset::GoldenHour => lang.t("Golden", "Atardecer"),
+                                    SkyPreset::Twilight => lang.t("Dusk", "Ocaso"),
                                 };
-                                if chip_toggle(ui, false, sky_lbl).on_hover_text("Cycle sky lighting").clicked() {
+                                if chip_toggle(ui, false, sky_lbl)
+                                    .on_hover_text(lang.t("Cycle sky lighting", "Cambiar iluminación del cielo"))
+                                    .clicked()
+                                {
                                     self.sky_3d = match self.sky_3d {
                                         SkyPreset::Daylight => SkyPreset::GoldenHour,
                                         SkyPreset::GoldenHour => SkyPreset::Twilight,
@@ -3825,12 +4615,15 @@ impl eframe::App for BeichenBiomesApp {
                                     };
                                 }
                                 let ycut_lbl = if self.voxel_cfg.y_cut >= 320 {
-                                    "Y: Full".to_string()
+                                    lang.t("Y: Full", "Y: Completo").to_string()
                                 } else {
                                     format!("Y ≤ {}", self.voxel_cfg.y_cut)
                                 };
                                 if chip_toggle(ui, self.voxel_cfg.y_cut < 320, &ycut_lbl)
-                                    .on_hover_text("Cycle Y-Cut cave slicer (Full → Y55 → Y10 → Y-20 → Lava -52)")
+                                    .on_hover_text(lang.t(
+                                        "Cycle Y-Cut cave slicer (Full → Y55 → Y10 → Y-20 → Lava -52)",
+                                        "Cambiar corte Y para cuevas (Completo → Y55 → Y10 → Y-20 → Lava -52)",
+                                    ))
                                     .clicked()
                                 {
                                     let next_y = match self.voxel_cfg.y_cut {
@@ -3856,9 +4649,10 @@ impl eframe::App for BeichenBiomesApp {
                                                 .color(tex_col),
                                         );
                                     });
-                                let _ = tex_badge.response.on_hover_text(
+                                let _ = tex_badge.response.on_hover_text(lang.t(
                                     "Official block textures load from a local client.jar (drag & drop or --texture-jar) or the cached atlas",
-                                );
+                                    "Las texturas oficiales se cargan desde un client.jar local (arrastrar o --texture-jar) o el atlas en caché",
+                                ));
                             }
                             ViewMode::Map2D => {
                                 if ui.small_button("−").clicked() {
@@ -3874,7 +4668,7 @@ impl eframe::App for BeichenBiomesApp {
                                     self.blocks_per_pixel = (self.blocks_per_pixel * 0.74).clamp(0.25, 64.0);
                                     self.viewport_dirty = true;
                                 }
-                                if chip_toggle(ui, false, "Fit").clicked() {
+                                if chip_toggle(ui, false, lang.t("Fit", "Ajustar")).clicked() {
                                     self.center_x = 0.0;
                                     self.center_z = 0.0;
                                     let min_dim = self.last_canvas_size.0.min(self.last_canvas_size.1).max(256) as f32;
@@ -3892,11 +4686,11 @@ impl eframe::App for BeichenBiomesApp {
                                             }
                                         }
                                     });
-                                if chip_toggle(ui, self.show_grid, "Grid").clicked() {
+                                if chip_toggle(ui, self.show_grid, lang.t("Grid", "Rejilla")).clicked() {
                                     self.show_grid = !self.show_grid;
                                     self.viewport_dirty = true;
                                 }
-                                if chip_toggle(ui, self.show_border, "Border").clicked() {
+                                if chip_toggle(ui, self.show_border, lang.t("Border", "Borde")).clicked() {
                                     self.show_border = !self.show_border;
                                     self.needs_frame = true;
                                 }
@@ -3926,9 +4720,10 @@ impl eframe::App for BeichenBiomesApp {
             }
         }
 
-        // 5. Floating Left Seed Finder Drawer, Right Options Popover & First-Run Setup Card
+        // 5. Floating Left Seed Finder Drawer, Right Options Popover, Update Card & First-Run Setup Card
         self.draw_finder_drawer(ctx, stage_rect);
         self.draw_options_popover(ctx, stage_rect);
+        self.draw_update_popover(ctx, stage_rect);
         if self.handle.is_none() {
             self.draw_vanilla_setup_card(ctx, stage_rect);
         }
@@ -4002,7 +4797,10 @@ impl eframe::App for BeichenBiomesApp {
             painter.text(
                 card.center(),
                 Align2::CENTER_CENTER,
-                "Drop client.jar for official textures, or a vanilla-data folder to install MC 26.4 data",
+                self.t(
+                    "Drop client.jar for official textures, or a vanilla-data folder to install MC 26.4 data",
+                    "Suelta client.jar para texturas oficiales, o una carpeta vanilla-data para instalar MC 26.4",
+                ),
                 FontId::proportional(14.0),
                 GOLD_BRIGHT,
             );
@@ -4013,8 +4811,17 @@ impl eframe::App for BeichenBiomesApp {
             || self.searching
             || self.gpu_probing
             || self.setup_extracting
+            || self.update_checking
+            || self.update_installing
         {
             ctx.request_repaint_after(std::time::Duration::from_millis(50));
+        } else if let Some(next_at) = self.update_next_check_at {
+            let now = Instant::now();
+            if next_at > now {
+                ctx.request_repaint_after((next_at - now).min(std::time::Duration::from_secs(60)));
+            } else {
+                ctx.request_repaint();
+            }
         }
         if self.view_mode == ViewMode::Map2D
             && self.handle.is_some()
@@ -4302,6 +5109,7 @@ fn main() -> eframe::Result<()> {
         return Ok(());
     }
 
+    cleanup_old_update_binary();
     install_crash_dialog_hook();
 
     let options = eframe::NativeOptions {

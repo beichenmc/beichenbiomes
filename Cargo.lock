@@ -164,14 +164,14 @@ checksum = "72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6"
 
 [[package]]
 name = "beichen-fault"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "tokio",
 ]
 
 [[package]]
 name = "beichen-profiler"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "addr2line",
  "gimli",
@@ -184,7 +184,7 @@ dependencies = [
 
 [[package]]
 name = "beichen-replay"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "flate2",
  "rustc-hash 2.1.5",
@@ -197,7 +197,7 @@ dependencies = [
 
 [[package]]
 name = "beichen-seedmap"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "beichen-world",
  "bytemuck",
@@ -216,7 +216,7 @@ dependencies = [
 
 [[package]]
 name = "beichen-vanilla-extract"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "flate2",
  "serde",
@@ -228,7 +228,7 @@ dependencies = [
 
 [[package]]
 name = "beichen-world"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "beichen-fault",
@@ -263,7 +263,7 @@ dependencies = [
 
 [[package]]
 name = "beichenbiomes"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "beichen-seedmap",
  "beichen-vanilla-extract",
@@ -274,6 +274,8 @@ dependencies = [
  "rayon",
  "serde",
  "serde_json",
+ "sha2",
+ "ureq",
 ]
 
 [[package]]
@@ -1621,7 +1623,7 @@ dependencies = [
 
 [[package]]
 name = "mc-data"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "flate2",
  "mc-nbt",
@@ -1637,7 +1639,7 @@ dependencies = [
 
 [[package]]
 name = "mc-loot"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "mc-data",
  "mc-nbt",
@@ -1652,7 +1654,7 @@ dependencies = [
 
 [[package]]
 name = "mc-nbt"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "flate2",
  "indexmap",
@@ -1663,7 +1665,7 @@ dependencies = [
 
 [[package]]
 name = "mc-physics"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "libm",
  "mc-data",
@@ -1672,7 +1674,7 @@ dependencies = [
 
 [[package]]
 name = "mc-protocol"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "bytes",
@@ -1690,14 +1692,14 @@ dependencies = [
 
 [[package]]
 name = "mc-random"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "rand",
 ]
 
 [[package]]
 name = "mc-rules"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "libm",
  "mc-data",
@@ -1712,7 +1714,7 @@ dependencies = [
 
 [[package]]
 name = "mc-world"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "bytes",
@@ -1732,7 +1734,7 @@ dependencies = [
 
 [[package]]
 name = "mc-worldgen"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "beichen-fault",
  "flate2",
@@ -4383,7 +4385,7 @@ checksum = "1ebf944e87a7c253233ad6766e082e3cd714b5d03812acc24c318f549614536e"
 
 [[package]]
 name = "worldgen-vanilla-aot"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "serde_json",
 ]

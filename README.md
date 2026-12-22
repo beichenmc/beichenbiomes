@@ -19,6 +19,8 @@
 - **Vulkan Compute GPU Seed Finder** — Filters **1.5M–2.2M seeds/s** on discrete Vulkan GPUs (reproducing exact 46-octave vanilla climate noise in WGSL) with exact CPU verification and automatic multi-core CPU fallback when no hardware Vulkan GPU is present.
 - **Scriptable CLI (`beichenbiomes-cli`)** — Query biomes/structures as JSON, search seeds with filter presets, export headless 2D & 3D PNG renders, and scan/browse optional remote Seed Bank servers.
 - **Windows & Linux Native** — Standalone x86_64 binaries for Windows 10/11 and Linux (X11 & Wayland), with zero external runtime dependencies beyond OpenGL 3.3 (and optional Vulkan).
+- **Bilingual UI (`EN | ES`)** — Auto-detects system language on first run and switches instantly between English and Español via the titlebar toggle.
+- **Built-In Auto-Updater** — Silently checks for new releases (`https://beichen.uhce.top/biomes/latest.json` with automatic GitHub Releases fallback), streams downloads with live progress, verifies SHA-256 digests, and atomically replaces & relaunches the binary on Windows and Linux (`BEICHEN_NO_UPDATE_CHECK=1` disables).
 
 ---
 
