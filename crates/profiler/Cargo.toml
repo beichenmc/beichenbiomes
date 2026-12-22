@@ -1,0 +1,30 @@
+[package]
+name = "beichen-profiler"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Built-in sampling profiler: SIGPROF frame-pointer sampler, symbolizer, beichen-profile/1 writers."
+
+[lib]
+name = "beichen_profiler"
+path = "src/lib.rs"
+
+[features]
+# Opt-in Linux/glibc SIGPROF frame-pointer sampler. Disabled by default so
+# production binaries compile zero in-process signal-handler unsafe code; use
+# external `perf` / eBPF profiling on production hosts.
+default = []
+signal-sampler = ["dep:addr2line", "dep:object", "dep:gimli", "dep:rustc-demangle"]
+
+[dependencies]
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+
+[target.'cfg(all(target_os = "linux", any(target_arch = "x86_64", target_arch = "aarch64")))'.dependencies]
+# `libc` stays enabled on Linux solely for `CLOCK_THREAD_CPUTIME_ID` (`thread_cpu_ns`).
+libc = "0.2"
+addr2line = { version = "0.26", optional = true }
+object = { version = "0.40", optional = true }
+gimli = { version = "0.33", optional = true }
+rustc-demangle = { version = "0.1", optional = true }

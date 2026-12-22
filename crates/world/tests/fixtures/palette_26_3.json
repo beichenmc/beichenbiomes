@@ -1,0 +1,202 @@
+{
+ "source": "run/worldgen-ref features-20260930 region r.3.3 (26.3, DataVersion 5023); palettes verbatim from block_states.palette",
+ "string_only": [
+  {
+   "chunk": [
+    96,
+    96
+   ],
+   "y": -4,
+   "palette": [
+    "minecraft:bedrock",
+    "minecraft:tuff",
+    "minecraft:deepslate_redstone_ore",
+    "minecraft:deepslate",
+    "minecraft:deepslate_diamond_ore",
+    "minecraft:gravel"
+   ]
+  },
+  {
+   "chunk": [
+    96,
+    96
+   ],
+   "y": -3,
+   "palette": [
+    "minecraft:deepslate",
+    "minecraft:deepslate_iron_ore",
+    "minecraft:tuff",
+    "minecraft:deepslate_redstone_ore",
+    "minecraft:deepslate_lapis_ore"
+   ]
+  },
+  {
+   "chunk": [
+    96,
+    96
+   ],
+   "y": -1,
+   "palette": [
+    "minecraft:deepslate",
+    "minecraft:deepslate_iron_ore",
+    "minecraft:deepslate_gold_ore",
+    "minecraft:deepslate_redstone_ore",
+    "minecraft:tuff",
+    "minecraft:deepslate_diamond_ore",
+    "minecraft:deepslate_copper_ore",
+    "minecraft:gravel",
+    "minecraft:diorite"
+   ]
+  }
+ ],
+ "compound": [
+  {
+   "chunk": [
+    96,
+    96
+   ],
+   "y": -2,
+   "palette": [
+    {
+     "": "minecraft:deepslate"
+    },
+    {
+     "": "minecraft:tuff"
+    },
+    {
+     "": "minecraft:deepslate_redstone_ore"
+    },
+    {
+     "": "minecraft:deepslate_iron_ore"
+    },
+    {
+     "": "minecraft:air"
+    },
+    {
+     "": "minecraft:gravel"
+    },
+    {
+     "": "minecraft:deepslate_diamond_ore"
+    },
+    {
+     "id": "minecraft:glow_lichen",
+     "properties": {
+      "east": "false",
+      "waterlogged": "false",
+      "south": "false",
+      "north": "true",
+      "west": "false",
+      "up": "false",
+      "down": "false"
+     }
+    }
+   ]
+  },
+  {
+   "chunk": [
+    96,
+    96
+   ],
+   "y": 6,
+   "palette": [
+    {
+     "": "minecraft:air"
+    },
+    {
+     "id": "minecraft:oak_leaves",
+     "properties": {
+      "waterlogged": "false",
+      "distance": "3",
+      "persistent": "false"
+     }
+    },
+    {
+     "id": "minecraft:oak_leaves",
+     "properties": {
+      "waterlogged": "false",
+      "distance": "4",
+      "persistent": "false"
+     }
+    },
+    {
+     "id": "minecraft:oak_leaves",
+     "properties": {
+      "waterlogged": "false",
+      "distance": "5",
+      "persistent": "false"
+     }
+    },
+    {
+     "id": "minecraft:oak_leaves",
+     "properties": {
+      "waterlogged": "false",
+      "distance": "2",
+      "persistent": "false"
+     }
+    },
+    {
+     "": "minecraft:oak_log"
+    },
+    {
+     "id": "minecraft:oak_leaves",
+     "properties": {
+      "waterlogged": "false",
+      "distance": "1",
+      "persistent": "false"
+     }
+    },
+    {
+     "": "minecraft:snow"
+    }
+   ]
+  },
+  {
+   "chunk": [
+    97,
+    96
+   ],
+   "y": -2,
+   "palette": [
+    {
+     "": "minecraft:deepslate"
+    },
+    {
+     "": "minecraft:deepslate_diamond_ore"
+    },
+    {
+     "": "minecraft:gravel"
+    },
+    {
+     "": "minecraft:tuff"
+    },
+    {
+     "": "minecraft:deepslate_iron_ore"
+    },
+    {
+     "": "minecraft:deepslate_redstone_ore"
+    },
+    {
+     "": "minecraft:deepslate_gold_ore"
+    },
+    {
+     "": "minecraft:air"
+    },
+    {
+     "": "minecraft:raw_iron_block"
+    },
+    {
+     "id": "minecraft:glow_lichen",
+     "properties": {
+      "east": "false",
+      "waterlogged": "false",
+      "south": "false",
+      "north": "true",
+      "west": "false",
+      "up": "false",
+      "down": "false"
+     }
+    }
+   ]
+  }
+ ]
+}

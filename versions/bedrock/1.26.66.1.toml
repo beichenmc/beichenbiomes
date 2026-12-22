@@ -1,0 +1,11 @@
+# Pinned official Mojang Bedrock Dedicated Server (BDS) release.
+# Consumed by `cargo run -p beichen-vanilla-extract -- extract-bedrock --accept-eula`.
+# Official download URLs verified from Mojang's BDS download endpoint.
+id = "1.26.66.1"
+game_version = "1.26.66"
+protocol = 2225
+windows_zip_url = "https://www.minecraft.net/bedrockdedicatedserver/bin-win/bedrock-server-1.26.66.1.zip"
+windows_zip_sha256 = "29b3fa28cc509cc11034f42d6be5e979263f7984f06fb465b4c42e3102e1d6ff"
+linux_zip_url = "https://www.minecraft.net/bedrockdedicatedserver/bin-linux/bedrock-server-1.26.66.1.zip"
+linux_zip_sha256 = "e87bcd95bec5cc34b065ca956825c6abb7a0c356ae79408302845069cecaa6bf"
+default_transport = "nethernet"

@@ -1,0 +1,22 @@
+[package]
+name = "mc-data"
+edition = "2024"
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+flate2.workspace = true
+mc-nbt.workspace = true
+mc-random.workspace = true
+regex = "1"
+rustc-hash.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+memmap2 = "0.9.12"
+
+[dev-dependencies]
+toml = "0.8"

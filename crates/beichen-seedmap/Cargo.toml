@@ -1,0 +1,37 @@
+[package]
+name = "beichen-seedmap"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "BeichenMC native seed system, SIMD biome/terrain/structure oracle, seed searcher, and map renderer"
+
+[features]
+default = []
+# Opt-in build-time AOT vanilla noise transpiler (off by default for zero-asset builds).
+vanilla-aot = ["mc-worldgen/vanilla-aot"]
+# Optional Vulkan Compute (wgpu/WGSL) GPU-accelerated exact Vanilla 26.4 seed searcher.
+# Off by default so headless Linux server builds stay dependency-light; enabled by default
+# in the BeichenBiomes desktop viewer and via `--features gpu` for the CLI.
+gpu = ["dep:bytemuck", "dep:wgpu"]
+# Optional HTTP client for remote Seed Bank browsing & batch upload (`BeichenBiomes` GUI / CLI).
+bank = ["dep:ureq"]
+
+[dependencies]
+beichen-world = { path = "../beichen-world" }
+bytemuck = { version = "1", features = ["derive"], optional = true }
+flate2.workspace = true
+mc-data.workspace = true
+mc-random.workspace = true
+mc-worldgen.workspace = true
+parking_lot.workspace = true
+rayon.workspace = true
+rustc-hash.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+ureq = { version = "2", default-features = false, features = ["tls", "json"], optional = true }
+wgpu = { version = "30", default-features = false, features = ["vulkan", "wgsl"], optional = true }
+
+[[bin]]
+name = "beichenbiomes-cli"
+path = "src/bin/beichen-seedmap.rs"

@@ -1,0 +1,13 @@
+/target
+/vanilla-data
+/.vanilla
+/.vanilla-cache
+*.jar
+*.class
+*.nbt
+*.png
+*.zip
+*.tar.gz
+.env
+beichenbiomes-bank.json
+startup.log

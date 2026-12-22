@@ -1,0 +1,19 @@
+[package]
+name = "mc-loot"
+edition = "2024"
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+mc-data.workspace = true
+mc-nbt.workspace = true
+mc-protocol.workspace = true
+mc-rules = { path = "../rules" }
+rand.workspace = true
+rustc-hash.workspace = true
+smallvec = "1"
+serde_json.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]

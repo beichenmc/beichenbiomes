@@ -1,0 +1,2556 @@
+constant	0	0
+constant	3c800000	0
+constant	3d000000	0
+constant	3d400000	0
+constant	3d800000	0
+constant	3da00000	0
+constant	3dc00000	0
+constant	3de00000	0
+constant	3e000000	0
+constant	3e100000	0
+constant	3e200000	0
+constant	3e300000	0
+constant	3e400000	0
+constant	3e500000	0
+constant	3e600000	0
+constant	3e700000	0
+constant	3e800000	0
+constant	3e880000	0
+constant	3e900000	0
+constant	3e980000	0
+constant	3ea00000	0
+constant	3ea80000	0
+constant	3eb00000	0
+constant	3eb80000	0
+constant	3ec00000	0
+constant	3ec80000	0
+constant	3ed00000	0
+constant	3ed80000	0
+constant	3ee00000	0
+constant	3ee80000	0
+constant	3ef00000	0
+constant	3ef80000	0
+constant	3f000000	0
+constant	3f040000	0
+constant	3f080000	0
+constant	3f0c0000	0
+constant	3f100000	0
+constant	3f140000	0
+constant	3f180000	0
+constant	3f1c0000	0
+constant	3f200000	0
+constant	3f240000	0
+constant	3f280000	0
+constant	3f2c0000	0
+constant	3f300000	0
+constant	3f340000	0
+constant	3f380000	0
+constant	3f3c0000	0
+constant	3f400000	0
+constant	3f440000	0
+constant	3f480000	0
+constant	3f4c0000	0
+constant	3f500000	0
+constant	3f540000	0
+constant	3f580000	0
+constant	3f5c0000	0
+constant	3f600000	0
+constant	3f640000	0
+constant	3f680000	0
+constant	3f6c0000	0
+constant	3f700000	0
+constant	3f740000	0
+constant	3f780000	0
+constant	3f7c0000	0
+constant	3f800000	0
+constant	3eba2e8c	0
+constant	3f3a2e8c	0
+constant	3f68ba2e	0
+constant	3f745d17	0
+constant	3f51745d	0
+constant	3f0ba2e9	0
+linear	0	0
+linear	3c800000	3c800000
+linear	3d000000	3d000000
+linear	3d400000	3d400000
+linear	3d800000	3d800000
+linear	3da00000	3da00000
+linear	3dc00000	3dc00000
+linear	3de00000	3de00000
+linear	3e000000	3e000000
+linear	3e100000	3e100000
+linear	3e200000	3e200000
+linear	3e300000	3e300000
+linear	3e400000	3e400000
+linear	3e500000	3e500000
+linear	3e600000	3e600000
+linear	3e700000	3e700000
+linear	3e800000	3e800000
+linear	3e880000	3e880000
+linear	3e900000	3e900000
+linear	3e980000	3e980000
+linear	3ea00000	3ea00000
+linear	3ea80000	3ea80000
+linear	3eb00000	3eb00000
+linear	3eb80000	3eb80000
+linear	3ec00000	3ec00000
+linear	3ec80000	3ec80000
+linear	3ed00000	3ed00000
+linear	3ed80000	3ed80000
+linear	3ee00000	3ee00000
+linear	3ee80000	3ee80000
+linear	3ef00000	3ef00000
+linear	3ef80000	3ef80000
+linear	3f000000	3f000000
+linear	3f040000	3f040000
+linear	3f080000	3f080000
+linear	3f0c0000	3f0c0000
+linear	3f100000	3f100000
+linear	3f140000	3f140000
+linear	3f180000	3f180000
+linear	3f1c0000	3f1c0000
+linear	3f200000	3f200000
+linear	3f240000	3f240000
+linear	3f280000	3f280000
+linear	3f2c0000	3f2c0000
+linear	3f300000	3f300000
+linear	3f340000	3f340000
+linear	3f380000	3f380000
+linear	3f3c0000	3f3c0000
+linear	3f400000	3f400000
+linear	3f440000	3f440000
+linear	3f480000	3f480000
+linear	3f4c0000	3f4c0000
+linear	3f500000	3f500000
+linear	3f540000	3f540000
+linear	3f580000	3f580000
+linear	3f5c0000	3f5c0000
+linear	3f600000	3f600000
+linear	3f640000	3f640000
+linear	3f680000	3f680000
+linear	3f6c0000	3f6c0000
+linear	3f700000	3f700000
+linear	3f740000	3f740000
+linear	3f780000	3f780000
+linear	3f7c0000	3f7c0000
+linear	3f800000	3f800000
+linear	3eba2e8c	3eba2e8c
+linear	3f3a2e8c	3f3a2e8c
+linear	3f68ba2e	3f68ba2e
+linear	3f745d17	3f745d17
+linear	3f51745d	3f51745d
+linear	3f0ba2e9	3f0ba2e9
+in_back	0	80000000
+in_back	3c800000	b9d4662a
+in_back	3d000000	bacefef5
+in_back	3d400000	bb62cab8
+in_back	3d800000	bbc4308a
+in_back	3da00000	bc150d4a
+in_back	3dc00000	bc508e63
+in_back	3de00000	bc89cc1b
+in_back	3e000000	bcae93b4
+in_back	3e100000	bcd61c4f
+in_back	3e200000	bcffe442
+in_back	3e300000	bd15b4ef
+in_back	3e400000	bd2c15ba
+in_back	3e500000	bd42d3ac
+in_back	3e600000	bd59adf0
+in_back	3e700000	bd7063af
+in_back	3e800000	bd835a08
+in_back	3e880000	bd8e2f20
+in_back	3e900000	bd9890b3
+in_back	3e980000	bda25e56
+in_back	3ea00000	bdab779e
+in_back	3ea80000	bdb3bc20
+in_back	3eb00000	bdbb0b70
+in_back	3eb80000	bdc14524
+in_back	3ec00000	bdc648cf
+in_back	3ec80000	bdc9f606
+in_back	3ed00000	bdcc2c60
+in_back	3ed80000	bdcccb71
+in_back	3ee00000	bdcbb2ca
+in_back	3ee80000	bdc8c203
+in_back	3ef00000	bdc3d8b3
+in_back	3ef80000	bdbcd66c
+in_back	3f000000	bdb39ac0
+in_back	3f040000	bda80546
+in_back	3f080000	bd99f598
+in_back	3f0c0000	bd894b46
+in_back	3f100000	bd6bcbbf
+in_back	3f140000	bd3f49fe
+in_back	3f180000	bd0cd07c
+in_back	3f1c0000	bca83cb2
+in_back	3f200000	bba79590
+in_back	3f240000	3c43cd13
+in_back	3f280000	3cfba8a7
+in_back	3f2c0000	3d51f15d
+in_back	3f300000	3d96c5a4
+in_back	3f340000	3dc8716e
+in_back	3f380000	3dfe1c70
+in_back	3f3c0000	3e1bf38e
+in_back	3f400000	3e3af8f4
+in_back	3f440000	3e5c2e9b
+in_back	3f480000	3e7fa4b8
+in_back	3f4c0000	3e92b5bb
+in_back	3f500000	3ea6c991
+in_back	3f540000	3ebc15f2
+in_back	3f580000	3ed2a2f4
+in_back	3f5c0000	3eea78bc
+in_back	3f600000	3f01cfb1
+in_back	3f640000	3f0f0f7f
+in_back	3f680000	3f1cffd5
+in_back	3f6c0000	3f2ba4bf
+in_back	3f700000	3f3b0250
+in_back	3f740000	3f4b1c92
+in_back	3f780000	3f5bf78e
+in_back	3f7c0000	3f6d975a
+in_back	3f800000	3f800000
+in_back	3eba2e8c	bdc2c358
+in_back	3f3a2e8c	3e0e8eae
+in_back	3f68ba2e	3f1f9be4
+in_back	3f745d17	3f4c9ccf
+in_back	3f51745d	3eae63a8
+in_back	3f0ba2e9	bd8aeb80
+in_bounce	0	0
+in_bounce	3c800000	3c11c000
+in_bounce	3d000000	3c670000
+in_bounce	3d400000	3c7fc000
+in_bounce	3d800000	3c5c0000
+in_bounce	3da00000	3bf78000
+in_bounce	3dc00000	3b7c0000
+in_bounce	3de00000	3cbae000
+in_bounce	3e000000	3d1c0000
+in_bounce	3e100000	3d4b7000
+in_bounce	3e200000	3d6bc000
+in_bounce	3e300000	3d7cf000
+in_bounce	3e400000	3d7f0000
+in_bounce	3e500000	3d71f000
+in_bounce	3e600000	3d55c000
+in_bounce	3e700000	3d2a7000
+in_bounce	3e800000	3ce00000
+in_bounce	3e880000	3c19c000
+in_bounce	3e900000	3cbb8020
+in_bounce	3e980000	3d7df010
+in_bounce	3ea00000	3dc78008
+in_bounce	3ea80000	3e043c04
+in_bounce	3eb00000	3e20f000
+in_bounce	3eb80000	3e39dc00
+in_bounce	3ec00000	3e4f0000
+in_bounce	3ec80000	3e605c00
+in_bounce	3ed00000	3e6df000
+in_bounce	3ed80000	3e77bc00
+in_bounce	3ee00000	3e7dc000
+in_bounce	3ee80000	3e7ffc00
+in_bounce	3ef00000	3e7e7000
+in_bounce	3ef80000	3e791c00
+in_bounce	3f000000	3e700000
+in_bounce	3f040000	3e631c00
+in_bounce	3f080000	3e527000
+in_bounce	3f0c0000	3e3dfc00
+in_bounce	3f100000	3e25c000
+in_bounce	3f140000	3e09bc00
+in_bounce	3f180000	3dd3e000
+in_bounce	3f1c0000	3d8cb800
+in_bounce	3f200000	3cf7ffe0
+in_bounce	3f240000	3cbee000
+in_bounce	3f280000	3dd9e000
+in_bounce	3f2c0000	3e3e3c00
+in_bounce	3f300000	3e85e000
+in_bounce	3f340000	3eaabe00
+in_bounce	3f380000	3ecdb800
+in_bounce	3f3c0000	3eeece00
+in_bounce	3f400000	3f070000
+in_bounce	3f440000	3f15a700
+in_bounce	3f480000	3f235c00
+in_bounce	3f4c0000	3f301f00
+in_bounce	3f500000	3f3bf000
+in_bounce	3f540000	3f46cf00
+in_bounce	3f580000	3f50bc00
+in_bounce	3f5c0000	3f59b700
+in_bounce	3f600000	3f61c000
+in_bounce	3f640000	3f68d700
+in_bounce	3f680000	3f6efc00
+in_bounce	3f6c0000	3f742f00
+in_bounce	3f700000	3f787000
+in_bounce	3f740000	3f7bbf00
+in_bounce	3f780000	3f7e1c00
+in_bounce	3f7c0000	3f7f8700
+in_bounce	3f800000	3f800000
+in_bounce	3eba2e8c	3e400004
+in_bounce	3f3a2e8c	3ee00004
+in_bounce	3f68ba2e	3f6fffff
+in_bounce	3f745d17	3f7c0000
+in_bounce	3f51745d	3f400000
+in_bounce	3f0ba2e9	3e3ffffc
+in_circ	0	0
+in_circ	3c800000	39000000
+in_circ	3d000000	3a000800
+in_circ	3d400000	3a901400
+in_circ	3d800000	3b002000
+in_circ	3da00000	3b484e00
+in_circ	3dc00000	3b905180
+in_circ	3de00000	3bc49700
+in_circ	3e000000	3c008100
+in_circ	3e100000	3c22cf00
+in_circ	3e200000	3c493c40
+in_circ	3e300000	3c73d080
+in_circ	3e400000	3c9149e0
+in_circ	3e500000	3caac7c0
+in_circ	3e600000	3cc66700
+in_circ	3e700000	3ce42d80
+in_circ	3e800000	3d0210a0
+in_circ	3e880000	3d1324a0
+in_circ	3e900000	3d255640
+in_circ	3e980000	3d38a9a0
+in_circ	3ea00000	3d4d2310
+in_circ	3ea80000	3d62c720
+in_circ	3eb00000	3d799af0
+in_circ	3eb80000	3d88d200
+in_circ	3ec00000	3d957408
+in_circ	3ec80000	3da2b6c0
+in_circ	3ed00000	3db09d90
+in_circ	3ed80000	3dbf2c30
+in_circ	3ee00000	3dce6690
+in_circ	3ee80000	3dde5108
+in_circ	3ef00000	3deef038
+in_circ	3ef80000	3e002494
+in_circ	3f000000	3e0930a4
+in_circ	3f040000	3e129f40
+in_circ	3f080000	3e1c73a4
+in_circ	3f0c0000	3e26b14c
+in_circ	3f100000	3e315c0c
+in_circ	3f140000	3e3c7814
+in_circ	3f180000	3e4809f0
+in_circ	3f1c0000	3e5416b4
+in_circ	3f200000	3e60a3e8
+in_circ	3f240000	3e6db7b4
+in_circ	3f280000	3e7b58f0
+in_circ	3f2c0000	3e84c79e
+in_circ	3f300000	3e8c3190
+in_circ	3f340000	3e93ef20
+in_circ	3f380000	3e9c05c0
+in_circ	3f3c0000	3ea47bac
+in_circ	3f400000	3ead5806
+in_circ	3f440000	3eb6a312
+in_circ	3f480000	3ec06676
+in_circ	3f4c0000	3ecaad9c
+in_circ	3f500000	3ed5861c
+in_circ	3f540000	3ee10072
+in_circ	3f580000	3eed30e4
+in_circ	3f5c0000	3efa30e0
+in_circ	3f600000	3f041085
+in_circ	3f640000	3f0b9642
+in_circ	3f680000	3f13c72c
+in_circ	3f6c0000	3f1ccda0
+in_circ	3f700000	3f26ea70
+in_circ	3f740000	3f328a54
+in_circ	3f780000	3f408081
+in_circ	3f7c0000	3f52ec1b
+in_circ	3f800000	3f800000
+in_circ	3eba2e8c	3d8c3440
+in_circ	3f3a2e8c	3ea096ec
+in_circ	3f68ba2e	3f1559d8
+in_circ	3f745d17	3f33b1fc
+in_circ	3f51745d	3ed99ee6
+in_circ	3f0ba2e9	3e25be84
+in_cubic	0	0
+in_cubic	3c800000	36800000
+in_cubic	3d000000	38000000
+in_cubic	3d400000	38d80000
+in_cubic	3d800000	39800000
+in_cubic	3da00000	39fa0000
+in_cubic	3dc00000	3a580000
+in_cubic	3de00000	3aab8000
+in_cubic	3e000000	3b000000
+in_cubic	3e100000	3b364000
+in_cubic	3e200000	3b7a0000
+in_cubic	3e300000	3ba66000
+in_cubic	3e400000	3bd80000
+in_cubic	3e500000	3c095000
+in_cubic	3e600000	3c2b8000
+in_cubic	3e700000	3c52f000
+in_cubic	3e800000	3c800000
+in_cubic	3e880000	3c998800
+in_cubic	3e900000	3cb64000
+in_cubic	3e980000	3cd65800
+in_cubic	3ea00000	3cfa0000
+in_cubic	3ea80000	3d10b400
+in_cubic	3eb00000	3d266000
+in_cubic	3eb80000	3d3e1c00
+in_cubic	3ec00000	3d580000
+in_cubic	3ec80000	3d742400
+in_cubic	3ed00000	3d895000
+in_cubic	3ed80000	3d99c600
+in_cubic	3ee00000	3dab8000
+in_cubic	3ee80000	3dbe8a00
+in_cubic	3ef00000	3dd2f000
+in_cubic	3ef80000	3de8be00
+in_cubic	3f000000	3e000000
+in_cubic	3f040000	3e0c6100
+in_cubic	3f080000	3e198800
+in_cubic	3f0c0000	3e277b00
+in_cubic	3f100000	3e364000
+in_cubic	3f140000	3e45dd00
+in_cubic	3f180000	3e565800
+in_cubic	3f1c0000	3e67b700
+in_cubic	3f200000	3e7a0000
+in_cubic	3f240000	3e869c80
+in_cubic	3f280000	3e90b400
+in_cubic	3f2c0000	3e9b4980
+in_cubic	3f300000	3ea66000
+in_cubic	3f340000	3eb1fa80
+in_cubic	3f380000	3ebe1c00
+in_cubic	3f3c0000	3ecac780
+in_cubic	3f400000	3ed80000
+in_cubic	3f440000	3ee5c880
+in_cubic	3f480000	3ef42400
+in_cubic	3f4c0000	3f018ac0
+in_cubic	3f500000	3f095000
+in_cubic	3f540000	3f116340
+in_cubic	3f580000	3f19c600
+in_cubic	3f5c0000	3f2279c0
+in_cubic	3f600000	3f2b8000
+in_cubic	3f640000	3f34da40
+in_cubic	3f680000	3f3e8a00
+in_cubic	3f6c0000	3f4890c0
+in_cubic	3f700000	3f52f000
+in_cubic	3f740000	3f5da940
+in_cubic	3f780000	3f68be00
+in_cubic	3f7c0000	3f742fc0
+in_cubic	3f800000	3f800000
+in_cubic	3eba2e8c	3d44f3e3
+in_cubic	3f3a2e8c	3ec4f3e3
+in_cubic	3f68ba2e	3f40562a
+in_cubic	3f745d17	3f5ea755
+in_cubic	3f51745d	3f0c36a0
+in_cubic	3f0ba2e9	3e262dc7
+in_elastic	0	0
+in_elastic	3c800000	b95e9fe0
+in_elastic	3d000000	3925fc07
+in_elastic	3d400000	3a1cb1bb
+in_elastic	3d800000	3a8b95bc
+in_elastic	3da00000	3ac54c04
+in_elastic	3dc00000	3af30c96
+in_elastic	3de00000	3b05f829
+in_elastic	3e000000	3b03d33c
+in_elastic	3e100000	3adfb0b0
+in_elastic	3e200000	3a90ae2c
+in_elastic	3e300000	395c7189
+in_elastic	3e400000	ba7308a4
+in_elastic	3e500000	bb115718
+in_elastic	3e600000	bb67493f
+in_elastic	3e700000	bb99d162
+in_elastic	3e800000	bbb504f3
+in_elastic	3e880000	bbbf0521
+in_elastic	3e900000	bbb2589b
+in_elastic	3e980000	bb8b2db0
+in_elastic	3ea00000	bb10825f
+in_elastic	3ea80000	3a22c6a6
+in_elastic	3eb00000	3b84ac13
+in_elastic	3eb80000	3bfebc4e
+in_elastic	3ec00000	3c3a6dc6
+in_elastic	3ec80000	3c6b48b1
+in_elastic	3ed00000	3c848605
+in_elastic	3ed80000	3c859866
+in_elastic	3ee00000	3c6ac0cd
+in_elastic	3ee80000	3c23a1cc
+in_elastic	3ef00000	3b5741bf
+in_elastic	3ef80000	bbb34435
+in_elastic	3f000000	bc7ffff6
+in_elastic	3f040000	bcd67cb0
+in_elastic	3f080000	bd12db9b
+in_elastic	3f0c0000	bd30c2dd
+in_elastic	3f100000	bd3ead39
+in_elastic	3f140000	bd36e8d1
+in_elastic	3f180000	bd153c5a
+in_elastic	3f1c0000	bcafa07d
+in_elastic	3f200000	b2a77206
+in_elastic	3f240000	3cda1a73
+in_elastic	3f280000	3d662720
+in_elastic	3f2c0000	3daf2795
+in_elastic	3f300000	3de2c107
+in_elastic	3f340000	3e0285d5
+in_elastic	3f380000	3e06ab55
+in_elastic	3f3c0000	3df4416b
+in_elastic	3f400000	3db504f7
+in_elastic	3f440000	3d1d6b40
+in_elastic	3f480000	bceabd00
+in_elastic	3f4c0000	bddd996e
+in_elastic	3f500000	be456728
+in_elastic	3f540000	be8b8292
+in_elastic	3f580000	beabdc9a
+in_elastic	3f5c0000	bebd7617
+in_elastic	3f600000	beba6dc9
+in_elastic	3f640000	be9e2c3a
+in_elastic	3f680000	be4c9bd4
+in_elastic	3f6c0000	bd1be045
+in_elastic	3f700000	3e2bd9e2
+in_elastic	3f740000	3ecd8ad0
+in_elastic	3f780000	3f238b46
+in_elastic	3f7c0000	3f59880a
+in_elastic	3f800000	3f800000
+in_elastic	3eba2e8c	3c0fff3c
+in_elastic	3f3a2e8c	3e02166e
+in_elastic	3f68ba2e	be3259d2
+in_elastic	3f745d17	3ed8b987
+in_elastic	3f51745d	be6441d7
+in_elastic	3f0ba2e9	bd2e9c57
+in_expo	0	0
+in_expo	3c800000	3a8ea43a
+in_expo	3d000000	3a9ef532
+in_expo	3d400000	3ab123f6
+in_expo	3d800000	3ac5672a
+in_expo	3da00000	3adbfbb8
+in_expo	3dc00000	3af5257d
+in_expo	3de00000	3b08980f
+in_expo	3e000000	3b1837f0
+in_expo	3e100000	3b29a15b
+in_expo	3e200000	3b3d08a4
+in_expo	3e300000	3b52a81e
+in_expo	3e400000	3b6ac0c7
+in_expo	3e500000	3b82cd87
+in_expo	3e600000	3b91c3d3
+in_expo	3e700000	3ba27043
+in_expo	3e800000	3bb504f3
+in_expo	3e880000	3bc9b9be
+in_expo	3e900000	3be0ccdf
+in_expo	3e980000	3bfa83b3
+in_expo	3ea00000	3c0b95c2
+in_expo	3ea80000	3c1b8d3a
+in_expo	3eb00000	3c2d583f
+in_expo	3eb80000	3c412c4d
+in_expo	3ec00000	3c5744fd
+in_expo	3ec80000	3c6fe4ba
+in_expo	3ed00000	3c85aac3
+in_expo	3ed80000	3c94f4f0
+in_expo	3ee00000	3ca5fed7
+in_expo	3ee80000	3cb8fbaf
+in_expo	3ef00000	3cce248c
+in_expo	3ef80000	3ce5b907
+in_expo	3f000000	3d000000
+in_expo	3f040000	3d0ea43a
+in_expo	3f080000	3d1ef532
+in_expo	3f0c0000	3d3123f6
+in_expo	3f100000	3d45672a
+in_expo	3f140000	3d5bfbb8
+in_expo	3f180000	3d75257d
+in_expo	3f1c0000	3d88980f
+in_expo	3f200000	3d9837f0
+in_expo	3f240000	3da9a15b
+in_expo	3f280000	3dbd08a4
+in_expo	3f2c0000	3dd2a81e
+in_expo	3f300000	3deac0c7
+in_expo	3f340000	3e02cd87
+in_expo	3f380000	3e11c3d3
+in_expo	3f3c0000	3e227043
+in_expo	3f400000	3e3504f3
+in_expo	3f440000	3e49b9be
+in_expo	3f480000	3e60ccdf
+in_expo	3f4c0000	3e7a83b3
+in_expo	3f500000	3e8b95c2
+in_expo	3f540000	3e9b8d3a
+in_expo	3f580000	3ead583f
+in_expo	3f5c0000	3ec12c4d
+in_expo	3f600000	3ed744fd
+in_expo	3f640000	3eefe4ba
+in_expo	3f680000	3f05aac3
+in_expo	3f6c0000	3f14f4f0
+in_expo	3f700000	3f25fed7
+in_expo	3f740000	3f38fbaf
+in_expo	3f780000	3f4e248c
+in_expo	3f7c0000	3f65b907
+in_expo	3f800000	3f800000
+in_expo	3eba2e8c	3c46f6ca
+in_expo	3f3a2e8c	3e1aa2ae
+in_expo	3f68ba2e	3f085342
+in_expo	3f745d17	3f3ad03d
+in_expo	3f51745d	3e913127
+in_expo	3f0ba2e9	3d2f67ab
+in_quad	0	0
+in_quad	3c800000	39800000
+in_quad	3d000000	3a800000
+in_quad	3d400000	3b100000
+in_quad	3d800000	3b800000
+in_quad	3da00000	3bc80000
+in_quad	3dc00000	3c100000
+in_quad	3de00000	3c440000
+in_quad	3e000000	3c800000
+in_quad	3e100000	3ca20000
+in_quad	3e200000	3cc80000
+in_quad	3e300000	3cf20000
+in_quad	3e400000	3d100000
+in_quad	3e500000	3d290000
+in_quad	3e600000	3d440000
+in_quad	3e700000	3d610000
+in_quad	3e800000	3d800000
+in_quad	3e880000	3d908000
+in_quad	3e900000	3da20000
+in_quad	3e980000	3db48000
+in_quad	3ea00000	3dc80000
+in_quad	3ea80000	3ddc8000
+in_quad	3eb00000	3df20000
+in_quad	3eb80000	3e044000
+in_quad	3ec00000	3e100000
+in_quad	3ec80000	3e1c4000
+in_quad	3ed00000	3e290000
+in_quad	3ed80000	3e364000
+in_quad	3ee00000	3e440000
+in_quad	3ee80000	3e524000
+in_quad	3ef00000	3e610000
+in_quad	3ef80000	3e704000
+in_quad	3f000000	3e800000
+in_quad	3f040000	3e882000
+in_quad	3f080000	3e908000
+in_quad	3f0c0000	3e992000
+in_quad	3f100000	3ea20000
+in_quad	3f140000	3eab2000
+in_quad	3f180000	3eb48000
+in_quad	3f1c0000	3ebe2000
+in_quad	3f200000	3ec80000
+in_quad	3f240000	3ed22000
+in_quad	3f280000	3edc8000
+in_quad	3f2c0000	3ee72000
+in_quad	3f300000	3ef20000
+in_quad	3f340000	3efd2000
+in_quad	3f380000	3f044000
+in_quad	3f3c0000	3f0a1000
+in_quad	3f400000	3f100000
+in_quad	3f440000	3f161000
+in_quad	3f480000	3f1c4000
+in_quad	3f4c0000	3f229000
+in_quad	3f500000	3f290000
+in_quad	3f540000	3f2f9000
+in_quad	3f580000	3f364000
+in_quad	3f5c0000	3f3d1000
+in_quad	3f600000	3f440000
+in_quad	3f640000	3f4b1000
+in_quad	3f680000	3f524000
+in_quad	3f6c0000	3f599000
+in_quad	3f700000	3f610000
+in_quad	3f740000	3f689000
+in_quad	3f780000	3f704000
+in_quad	3f7c0000	3f781000
+in_quad	3f800000	3f800000
+in_quad	3eba2e8c	3e0767ac
+in_quad	3f3a2e8c	3f0767ac
+in_quad	3f68ba2e	3f5391fb
+in_quad	3f745d17	3f694196
+in_quad	3f51745d	3f2b5f35
+in_quad	3f0ba2e9	3e9854a1
+in_quart	0	0
+in_quart	3c800000	33800000
+in_quart	3d000000	35800000
+in_quart	3d400000	36a20000
+in_quart	3d800000	37800000
+in_quart	3da00000	381c4000
+in_quart	3dc00000	38a20000
+in_quart	3de00000	39161000
+in_quart	3e000000	39800000
+in_quart	3e100000	39cd0800
+in_quart	3e200000	3a1c4000
+in_quart	3e300000	3a64c400
+in_quart	3e400000	3aa20000
+in_quart	3e500000	3adf2200
+in_quart	3e600000	3b161000
+in_quart	3e700000	3b45c100
+in_quart	3e800000	3b800000
+in_quart	3e880000	3ba32080
+in_quart	3e900000	3bcd0800
+in_quart	3e980000	3bfe8880
+in_quart	3ea00000	3c1c4000
+in_quart	3ea80000	3c3dec40
+in_quart	3eb00000	3c64c400
+in_quart	3eb80000	3c88a420
+in_quart	3ec00000	3ca20000
+in_quart	3ec80000	3cbebc20
+in_quart	3ed00000	3cdf2200
+in_quart	3ed80000	3d01bf10
+in_quart	3ee00000	3d161000
+in_quart	3ee80000	3d2cad10
+in_quart	3ef00000	3d45c100
+in_quart	3ef80000	3d617810
+in_quart	3f000000	3d800000
+in_quart	3f040000	3d90c408
+in_quart	3f080000	3da32080
+in_quart	3f0c0000	3db72e88
+in_quart	3f100000	3dcd0800
+in_quart	3f140000	3de4c788
+in_quart	3f180000	3dfe8880
+in_quart	3f1c0000	3e0d3384
+in_quart	3f200000	3e1c4000
+in_quart	3f240000	3e2c7884
+in_quart	3f280000	3e3dec40
+in_quart	3f2c0000	3e50aac4
+in_quart	3f300000	3e64c400
+in_quart	3f340000	3e7a4844
+in_quart	3f380000	3e88a420
+in_quart	3f3c0000	3e94ea82
+in_quart	3f400000	3ea20000
+in_quart	3f440000	3eafed82
+in_quart	3f480000	3ebebc20
+in_quart	3f4c0000	3ece7522
+in_quart	3f500000	3edf2200
+in_quart	3f540000	3ef0cc62
+in_quart	3f580000	3f01bf10
+in_quart	3f5c0000	3f0ba0a1
+in_quart	3f600000	3f161000
+in_quart	3f640000	3f211261
+in_quart	3f680000	3f2cad10
+in_quart	3f6c0000	3f38e571
+in_quart	3f700000	3f45c100
+in_quart	3f740000	3f534551
+in_quart	3f780000	3f617810
+in_quart	3f7c0000	3f705f01
+in_quart	3f800000	3f800000
+in_quart	3eba2e8c	3c8f3d03
+in_quart	3f3a2e8c	3e8f3d03
+in_quart	3f68ba2e	3f2ed9f7
+in_quart	3f745d17	3f548874
+in_quart	3f51745d	3ee570a8
+in_quart	3f0ba2e9	3db54936
+in_quint	0	0
+in_quint	3c800000	30800000
+in_quint	3d000000	33000000
+in_quint	3d400000	34730000
+in_quint	3d800000	35800000
+in_quint	3da00000	36435000
+in_quint	3dc00000	36f30000
+in_quint	3de00000	37834e00
+in_quint	3e000000	38000000
+in_quint	3e100000	3866a900
+in_quint	3e200000	38c35000
+in_quint	3e300000	391d46c0
+in_quint	3e400000	39730000
+in_quint	3e500000	39b54ba0
+in_quint	3e600000	3a034e00
+in_quint	3e700000	3a3964f0
+in_quint	3e800000	3a800000
+in_quint	3e880000	3aad5288
+in_quint	3e900000	3ae6a900
+in_quint	3e980000	3b17210c
+in_quint	3ea00000	3b435000
+in_quint	3ea80000	3b794614
+in_quint	3eb00000	3b9d46c0
+in_quint	3eb80000	3bc46bee
+in_quint	3ec00000	3bf30000
+in_quint	3ec80000	3c1502f9
+in_quint	3ed00000	3c354ba0
+in_quint	3ed80000	3c5af26b
+in_quint	3ee00000	3c834e00
+in_quint	3ee80000	3c9c7cd6
+in_quint	3ef00000	3cb964f0
+in_quint	3ef80000	3cda6c50
+in_quint	3f000000	3d000000
+in_quint	3f040000	3d154a28
+in_quint	3f080000	3d2d5288
+in_quint	3f0c0000	3d485ae5
+in_quint	3f100000	3d66a900
+in_quint	3f140000	3d84435b
+in_quint	3f180000	3d97210c
+in_quint	3f1c0000	3dac16c9
+in_quint	3f200000	3dc35000
+in_quint	3f240000	3ddcfa69
+in_quint	3f280000	3df94614
+in_quint	3f2c0000	3e0c32bc
+in_quint	3f300000	3e1d46c0
+in_quint	3f340000	3e2ffad0
+in_quint	3f380000	3e446bee
+in_quint	3f3c0000	3e5ab86f
+in_quint	3f400000	3e730000
+in_quint	3f440000	3e86b1d8
+in_quint	3f480000	3e9502f9
+in_quint	3f4c0000	3ea48557
+in_quint	3f500000	3eb54ba0
+in_quint	3f540000	3ec76941
+in_quint	3f580000	3edaf26b
+in_quint	3f5c0000	3eeffc15
+in_quint	3f600000	3f034e00
+in_quint	3f640000	3f0f745e
+in_quint	3f680000	3f1c7cd6
+in_quint	3f6c0000	3f2a7384
+in_quint	3f700000	3f3964f0
+in_quint	3f740000	3f495e11
+in_quint	3f780000	3f5a6c50
+in_quint	3f7c0000	3f6c9d85
+in_quint	3f800000	3f800000
+in_quint	3eba2e8c	3bd058bf
+in_quint	3f3a2e8c	3e5058bf
+in_quint	3f68ba2e	3f1ef4b2
+in_quint	3f745d17	3f4adf57
+in_quint	3f51745d	3ebbb944
+in_quint	3f0ba2e9	3d45c43b
+in_sine	0	0
+in_sine	3c800000	399de800
+in_sine	3d000000	3a9de200
+in_sine	3d400000	3b319300
+in_sine	3d800000	3b9dc980
+in_sine	3da00000	3bf66e00
+in_sine	3dc00000	3c315500
+in_sine	3de00000	3c713600
+in_sine	3e000000	3c9d6840
+in_sine	3e100000	3cc70c60
+in_sine	3e200000	3cf58100
+in_sine	3e300000	3d145f90
+in_sine	3e400000	3d305f50
+in_sine	3e500000	3d4ebb90
+in_sine	3e600000	3d6f6f80
+in_sine	3e700000	3d893b10
+in_sine	3e800000	3d9be510
+in_sine	3e880000	3dafb2c8
+in_sine	3e900000	3dc4a140
+in_sine	3e980000	3ddaad38
+in_sine	3ea00000	3df1d340
+in_sine	3ea80000	3e0507ec
+in_sine	3eb00000	3e11af98
+in_sine	3eb80000	3e1ed144
+in_sine	3ec00000	3e2c933c
+in_sine	3ec80000	3e3acb0c
+in_sine	3ed00000	3e4983f8
+in_sine	3ed80000	3e58bbb8
+in_sine	3ee00000	3e686ff4
+in_sine	3ee80000	3e788dd4
+in_sine	3ef00000	3e84a20e
+in_sine	3ef80000	3e8d2f7c
+in_sine	3f000000	3e95f61a
+in_sine	3f040000	3e9ef48a
+in_sine	3f080000	3ea8296c
+in_sine	3f0c0000	3eb19354
+in_sine	3f100000	3ebb30ce
+in_sine	3f140000	3ec5005e
+in_sine	3f180000	3ecf0080
+in_sine	3f1c0000	3ed92fac
+in_sine	3f200000	3ee38c4c
+in_sine	3f240000	3eee0a2c
+in_sine	3f280000	3ef8c786
+in_sine	3f2c0000	3f01d16c
+in_sine	3f300000	3f07528b
+in_sine	3f340000	3f0ce646
+in_sine	3f380000	3f128612
+in_sine	3f3c0000	3f18421b
+in_sine	3f400000	3f1e0876
+in_sine	3f440000	3f23ddeb
+in_sine	3f480000	3f29c196
+in_sine	3f4c0000	3f2fb28e
+in_sine	3f500000	3f35afe8
+in_sine	3f540000	3f3bb2a8
+in_sine	3f580000	3f41cc0d
+in_sine	3f5c0000	3f47e8fb
+in_sine	3f600000	3f4e0e90
+in_sine	3f640000	3f543bd8
+in_sine	3f680000	3f5a69a8
+in_sine	3f6c0000	3f60a9b2
+in_sine	3f700000	3f66e859
+in_sine	3f740000	3f6d2adf
+in_sine	3f780000	3f73704d
+in_sine	3f7c0000	3f79b7aa
+in_sine	3f800000	3f800000
+in_sine	3eba2e8c	3e228350
+in_sine	3f3a2e8c	3f15a3ba
+in_sine	3f68ba2e	3f5b8ddd
+in_sine	3f745d17	3f6dbb02
+in_sine	3f51745d	3f37dfd4
+in_sine	3f0ba2e9	3eb0af30
+in_out_back	0	80000000
+in_out_back	3c800000	ba9ee267
+in_out_back	3d000000	bb97b1cf
+in_out_back	3d400000	bc22915e
+in_out_back	3d800000	bc89509f
+in_out_back	3da00000	bccb520b
+in_out_back	3dc00000	bd0a4d5d
+in_out_back	3de00000	bd313c39
+in_out_back	3e000000	bd591c7e
+in_out_back	3e100000	bd804a88
+in_out_back	3e200000	bd932668
+in_out_back	3e300000	bda47552
+in_out_back	3e400000	bdb38ab7
+in_out_back	3e500000	bdbfba09
+in_out_back	3e600000	bdc856b9
+in_out_back	3e700000	bdccb43b
+in_out_back	3e800000	bdcc25fe
+in_out_back	3e880000	bdc5ff75
+in_out_back	3e900000	bdb99415
+in_out_back	3e980000	bda6374a
+in_out_back	3ea00000	bd8b3c88
+in_out_back	3ea80000	bd4fee82
+in_out_back	3eb00000	bceeeb9c
+in_out_back	3eb80000	bb3b5d6c
+in_out_back	3ec00000	3ce95500
+in_out_back	3ec80000	3d858229
+in_out_back	3ed00000	3ddc585f
+in_out_back	3ed80000	3e1fc238
+in_out_back	3ee00000	3e57d974
+in_out_back	3ee80000	3e8b6416
+in_out_back	3ef00000	3eae7253
+in_out_back	3ef80000	3ed54295
+in_out_back	3f000000	3f000000
+in_out_back	3f040000	3f155eb6
+in_out_back	3f080000	3f28c6d6
+in_out_back	3f0c0000	3f3a4df5
+in_out_back	3f100000	3f4a09a3
+in_out_back	3f140000	3f580f72
+in_out_back	3f180000	3f6474f4
+in_out_back	3f1c0000	3f6f4fbb
+in_out_back	3f200000	3f78b558
+in_out_back	3f240000	3f805daf
+in_out_back	3f280000	3f83bbae
+in_out_back	3f2c0000	3f867f74
+in_out_back	3f300000	3f88b3c8
+in_out_back	3f340000	3f8a6375
+in_out_back	3f380000	3f8b9941
+in_out_back	3f3c0000	3f8c5ff7
+in_out_back	3f400000	3f8cc260
+in_out_back	3f440000	3f8ccb44
+in_out_back	3f480000	3f8c856c
+in_out_back	3f4c0000	3f8bfba1
+in_out_back	3f500000	3f8b38ab
+in_out_back	3f540000	3f8a4755
+in_out_back	3f580000	3f893266
+in_out_back	3f5c0000	3f8804a8
+in_out_back	3f600000	3f86c8e4
+in_out_back	3f640000	3f8589e2
+in_out_back	3f680000	3f84526b
+in_out_back	3f6c0000	3f832d48
+in_out_back	3f700000	3f822542
+in_out_back	3f740000	3f814523
+in_out_back	3f780000	3f8097b2
+in_out_back	3f7c0000	3f8027b9
+in_out_back	3f800000	3f800000
+in_out_back	3eba2e8c	3ba99855
+in_out_back	3f3a2e8c	3f8c12ba
+in_out_back	3f68ba2e	3f841b71
+in_out_back	3f745d17	3f81331d
+in_out_back	3f51745d	3f8ae5b6
+in_out_back	3f0ba2e9	3f38c95a
+in_out_bounce	0	0
+in_out_bounce	3c800000	3be70000
+in_out_bounce	3d000000	3bdc0000
+in_out_bounce	3d400000	3afc0000
+in_out_bounce	3d800000	3c9c0000
+in_out_bounce	3da00000	3cebc000
+in_out_bounce	3dc00000	3cff0000
+in_out_bounce	3de00000	3cd5c000
+in_out_bounce	3e000000	3c600000
+in_out_bounce	3e100000	3c3b8020
+in_out_bounce	3e200000	3d478008
+in_out_bounce	3e300000	3da0f000
+in_out_bounce	3e400000	3dcf0000
+in_out_bounce	3e500000	3dedf000
+in_out_bounce	3e600000	3dfdc000
+in_out_bounce	3e700000	3dfe7000
+in_out_bounce	3e800000	3df00000
+in_out_bounce	3e880000	3dd27000
+in_out_bounce	3e900000	3da5c000
+in_out_bounce	3e980000	3d53e000
+in_out_bounce	3ea00000	3c77ffe0
+in_out_bounce	3ea80000	3d59e000
+in_out_bounce	3eb00000	3e05e000
+in_out_bounce	3eb80000	3e4db800
+in_out_bounce	3ec00000	3e870000
+in_out_bounce	3ec80000	3ea35c00
+in_out_bounce	3ed00000	3ebbf000
+in_out_bounce	3ed80000	3ed0bc00
+in_out_bounce	3ee00000	3ee1c000
+in_out_bounce	3ee80000	3eeefc00
+in_out_bounce	3ef00000	3ef87000
+in_out_bounce	3ef80000	3efe1c00
+in_out_bounce	3f000000	3f000000
+in_out_bounce	3f040000	3f00f200
+in_out_bounce	3f080000	3f03c800
+in_out_bounce	3f0c0000	3f088200
+in_out_bounce	3f100000	3f0f2000
+in_out_bounce	3f140000	3f17a200
+in_out_bounce	3f180000	3f220800
+in_out_bounce	3f1c0000	3f2e5200
+in_out_bounce	3f200000	3f3c8000
+in_out_bounce	3f240000	3f4c9200
+in_out_bounce	3f280000	3f5e8800
+in_out_bounce	3f2c0000	3f726200
+in_out_bounce	3f300000	3f7c2000
+in_out_bounce	3f340000	3f72c200
+in_out_bounce	3f380000	3f6b4800
+in_out_bounce	3f3c0000	3f65b200
+in_out_bounce	3f400000	3f620000
+in_out_bounce	3f440000	3f603200
+in_out_bounce	3f480000	3f604800
+in_out_bounce	3f4c0000	3f624200
+in_out_bounce	3f500000	3f662000
+in_out_bounce	3f540000	3f6be200
+in_out_bounce	3f580000	3f738800
+in_out_bounce	3f5c0000	3f7d1200
+in_out_bounce	3f600000	3f7c8000
+in_out_bounce	3f640000	3f795200
+in_out_bounce	3f680000	3f780800
+in_out_bounce	3f6c0000	3f78a200
+in_out_bounce	3f700000	3f7b2000
+in_out_bounce	3f740000	3f7f8200
+in_out_bounce	3f780000	3f7e4800
+in_out_bounce	3f7c0000	3f7e3200
+in_out_bounce	3f800000	3f800000
+in_out_bounce	3eba2e8c	3e600004
+in_out_bounce	3f3a2e8c	3f680000
+in_out_bounce	3f68ba2e	3f780000
+in_out_bounce	3f745d17	3f800000
+in_out_bounce	3f51745d	3f680000
+in_out_bounce	3f0ba2e9	3f080000
+in_out_circ	0	0
+in_out_circ	3c800000	39800801
+in_out_circ	3d000000	3a802010
+in_out_circ	3d400000	3b10515c
+in_out_circ	3d800000	3b808103
+in_out_circ	3da00000	3bc93c60
+in_out_circ	3dc00000	3c1149d3
+in_out_circ	3de00000	3c46670e
+in_out_circ	3e000000	3c8210a7
+in_out_circ	3e100000	3ca55642
+in_out_circ	3e200000	3ccd2309
+in_out_circ	3e300000	3cf99af7
+in_out_circ	3e400000	3d157404
+in_out_circ	3e500000	3d309d90
+in_out_circ	3e600000	3d4e6694
+in_out_circ	3e700000	3d6ef039
+in_out_circ	3e800000	3d8930a3
+in_out_circ	3e880000	3d9c73a5
+in_out_circ	3e900000	3db15c0d
+in_out_circ	3e980000	3dc809f1
+in_out_circ	3ea00000	3de0a3e8
+in_out_circ	3ea80000	3dfb58f1
+in_out_circ	3eb00000	3e0c3190
+in_out_circ	3eb80000	3e1c05c1
+in_out_circ	3ec00000	3e2d5805
+in_out_circ	3ec80000	3e406677
+in_out_circ	3ed00000	3e55861c
+in_out_circ	3ed80000	3e6d30e4
+in_out_circ	3ee00000	3e841085
+in_out_circ	3ee80000	3e93c72b
+in_out_circ	3ef00000	3ea6ea70
+in_out_circ	3ef80000	3ec08081
+in_out_circ	3f000000	3f000000
+in_out_circ	3f040000	3f1fbfbf
+in_out_circ	3f080000	3f2c8ac8
+in_out_circ	3f0c0000	3f361c6a
+in_out_circ	3f100000	3f3df7bd
+in_out_circ	3f140000	3f44b3c7
+in_out_circ	3f180000	3f4a9e79
+in_out_circ	3f1c0000	3f4fe662
+in_out_circ	3f200000	3f54a9ff
+in_out_circ	3f240000	3f58fe90
+in_out_circ	3f280000	3f5cf39c
+in_out_circ	3f2c0000	3f6094e2
+in_out_circ	3f300000	3f63eb83
+in_out_circ	3f340000	3f66fec2
+in_out_circ	3f380000	3f69d47e
+in_out_circ	3f3c0000	3f6c718b
+in_out_circ	3f400000	3f6ed9ec
+in_out_circ	3f440000	3f7110fc
+in_out_circ	3f480000	3f731997
+in_out_circ	3f4c0000	3f74f627
+in_out_circ	3f500000	3f76a8c0
+in_out_circ	3f540000	3f783328
+in_out_circ	3f580000	3f7996e8
+in_out_circ	3f5c0000	3f7ad54e
+in_out_circ	3f600000	3f7bef7b
+in_out_circ	3f640000	3f7ce664
+in_out_circ	3f680000	3f7dbad9
+in_out_circ	3f6c0000	3f7e6d87
+in_out_circ	3f700000	3f7efefe
+in_out_circ	3f740000	3f7f6faf
+in_out_circ	3f780000	3f7fbff0
+in_out_circ	3f7c0000	3f7fefff
+in_out_circ	3f800000	3f800000
+in_out_circ	3eba2e8c	3e2096ec
+in_out_circ	3f3a2e8c	3f6b4830
+in_out_circ	3f68ba2e	3f7dddd4
+in_out_circ	3f745d17	3f7f7850
+in_out_circ	3f51745d	3f773cbc
+in_out_circ	3f0ba2e9	3f355314
+in_out_cubic	0	0
+in_out_cubic	3c800000	37800000
+in_out_cubic	3d000000	39000000
+in_out_cubic	3d400000	39d80000
+in_out_cubic	3d800000	3a800000
+in_out_cubic	3da00000	3afa0000
+in_out_cubic	3dc00000	3b580000
+in_out_cubic	3de00000	3bab8000
+in_out_cubic	3e000000	3c000000
+in_out_cubic	3e100000	3c364000
+in_out_cubic	3e200000	3c7a0000
+in_out_cubic	3e300000	3ca66000
+in_out_cubic	3e400000	3cd80000
+in_out_cubic	3e500000	3d095000
+in_out_cubic	3e600000	3d2b8000
+in_out_cubic	3e700000	3d52f000
+in_out_cubic	3e800000	3d800000
+in_out_cubic	3e880000	3d998800
+in_out_cubic	3e900000	3db64000
+in_out_cubic	3e980000	3dd65800
+in_out_cubic	3ea00000	3dfa0000
+in_out_cubic	3ea80000	3e10b400
+in_out_cubic	3eb00000	3e266000
+in_out_cubic	3eb80000	3e3e1c00
+in_out_cubic	3ec00000	3e580000
+in_out_cubic	3ec80000	3e742400
+in_out_cubic	3ed00000	3e895000
+in_out_cubic	3ed80000	3e99c600
+in_out_cubic	3ee00000	3eab8000
+in_out_cubic	3ee80000	3ebe8a00
+in_out_cubic	3ef00000	3ed2f000
+in_out_cubic	3ef80000	3ee8be00
+in_out_cubic	3f000000	3f000000
+in_out_cubic	3f040000	3f0ba100
+in_out_cubic	3f080000	3f168800
+in_out_cubic	3f0c0000	3f20bb00
+in_out_cubic	3f100000	3f2a4000
+in_out_cubic	3f140000	3f331d00
+in_out_cubic	3f180000	3f3b5800
+in_out_cubic	3f1c0000	3f42f700
+in_out_cubic	3f200000	3f4a0000
+in_out_cubic	3f240000	3f507900
+in_out_cubic	3f280000	3f566800
+in_out_cubic	3f2c0000	3f5bd300
+in_out_cubic	3f300000	3f60c000
+in_out_cubic	3f340000	3f653500
+in_out_cubic	3f380000	3f693800
+in_out_cubic	3f3c0000	3f6ccf00
+in_out_cubic	3f400000	3f700000
+in_out_cubic	3f440000	3f72d100
+in_out_cubic	3f480000	3f754800
+in_out_cubic	3f4c0000	3f776b00
+in_out_cubic	3f500000	3f794000
+in_out_cubic	3f540000	3f7acd00
+in_out_cubic	3f580000	3f7c1800
+in_out_cubic	3f5c0000	3f7d2700
+in_out_cubic	3f600000	3f7e0000
+in_out_cubic	3f640000	3f7ea900
+in_out_cubic	3f680000	3f7f2800
+in_out_cubic	3f6c0000	3f7f8300
+in_out_cubic	3f700000	3f7fc000
+in_out_cubic	3f740000	3f7fe500
+in_out_cubic	3f780000	3f7ff800
+in_out_cubic	3f7c0000	3f7fff00
+in_out_cubic	3f800000	3f800000
+in_out_cubic	3eba2e8c	3e44f3e3
+in_out_cubic	3f3a2e8c	3f6b3a47
+in_out_cubic	3f68ba2e	3f7f3b0c
+in_out_cubic	3f745d17	3f7fe762
+in_out_cubic	3f51745d	3f79d861
+in_out_cubic	3f0ba2e9	3f1fd4eb
+in_out_elastic	0	0
+in_out_elastic	3c800000	39b65943
+in_out_elastic	3d000000	3a2af4b7
+in_out_elastic	3d400000	3a7436ac
+in_out_elastic	3d800000	3a8f09e5
+in_out_elastic	3da00000	3a85aaca
+in_out_elastic	3dc00000	3a2094b3
+in_out_elastic	3de00000	b94b4433
+in_out_elastic	3e000000	bab504e5
+in_out_elastic	3e100000	bb382541
+in_out_elastic	3e200000	bb8976e1
+in_out_elastic	3e300000	bba7702b
+in_out_elastic	3e400000	bba4e7f4
+in_out_elastic	3e500000	bb61f5f7
+in_out_elastic	3e600000	b1b8ac36
+in_out_elastic	3e700000	3bae3d3c
+in_out_elastic	3e800000	3c441b78
+in_out_elastic	3e880000	3c998a9b
+in_out_elastic	3e900000	3cc2676d
+in_out_elastic	3e980000	3cc8cff1
+in_out_elastic	3ea00000	3c9837f7
+in_out_elastic	3ea80000	3b83cdb6
+in_out_elastic	3eb00000	bca09494
+in_out_elastic	3eb80000	bd4e2488
+in_out_elastic	3ec00000	bdaa1a3f
+in_out_elastic	3ec80000	bddff1e2
+in_out_elastic	3ed00000	bdf1c4b1
+in_out_elastic	3ed80000	bdc6da5a
+in_out_elastic	3ee00000	bd158657
+in_out_elastic	3ee80000	3d8a61d9
+in_out_elastic	3ef00000	3e55664d
+in_out_elastic	3ef80000	3ebad42b
+in_out_elastic	3f000000	3f000000
+in_out_elastic	3f040000	3f2295ea
+in_out_elastic	3f080000	3f4aa66c
+in_out_elastic	3f0c0000	3f6eb3c4
+in_out_elastic	3f100000	3f84ac32
+in_out_elastic	3f140000	3f8c6da5
+in_out_elastic	3f180000	3f8f1c4b
+in_out_elastic	3f1c0000	3f8dff1e
+in_out_elastic	3f200000	3f8aa1a4
+in_out_elastic	3f240000	3f867124
+in_out_elastic	3f280000	3f828252
+in_out_elastic	3f2c0000	3f7ef865
+in_out_elastic	3f300000	3f7b3e40
+in_out_elastic	3f340000	3f79b981
+in_out_elastic	3f380000	3f79ecc5
+in_out_elastic	3f3c0000	3f7b33ab
+in_out_elastic	3f400000	3f7cef92
+in_out_elastic	3f440000	3f7ea385
+in_out_elastic	3f480000	3f800000
+in_out_elastic	3f4c0000	3f8070fb
+in_out_elastic	3f500000	3f80a4e8
+in_out_elastic	3f540000	3f80a770
+in_out_elastic	3f580000	3f808977
+in_out_elastic	3f5c0000	3f805c13
+in_out_elastic	3f600000	3f802d41
+in_out_elastic	3f640000	3f80065a
+in_out_elastic	3f680000	3f7fd7db
+in_out_elastic	3f6c0000	3f7fbd2b
+in_out_elastic	3f700000	3f7fb87b
+in_out_elastic	3f740000	3f7fc2f2
+in_out_elastic	3f780000	3f7fd543
+in_out_elastic	3f7c0000	3f7fe935
+in_out_elastic	3f800000	3f800000
+in_out_elastic	3eba2e8c	bd731a77
+in_out_elastic	3f3a2e8c	3f7a8796
+in_out_elastic	3f68ba2e	3f7fd120
+in_out_elastic	3f745d17	3f7fc464
+in_out_elastic	3f51745d	3f80aab5
+in_out_elastic	3f0ba2e9	3f6bc2db
+in_out_expo	0	0
+in_out_expo	3c800000	3a1ef532
+in_out_expo	3d000000	3a45672a
+in_out_expo	3d400000	3a75257d
+in_out_expo	3d800000	3a9837f0
+in_out_expo	3da00000	3abd08a4
+in_out_expo	3dc00000	3aeac0c7
+in_out_expo	3de00000	3b11c3d3
+in_out_expo	3e000000	3b3504f3
+in_out_expo	3e100000	3b60ccdf
+in_out_expo	3e200000	3b8b95c2
+in_out_expo	3e300000	3bad583f
+in_out_expo	3e400000	3bd744fd
+in_out_expo	3e500000	3c05aac3
+in_out_expo	3e600000	3c25fed7
+in_out_expo	3e700000	3c4e248c
+in_out_expo	3e800000	3c800000
+in_out_expo	3e880000	3c9ef532
+in_out_expo	3e900000	3cc5672a
+in_out_expo	3e980000	3cf5257d
+in_out_expo	3ea00000	3d1837f0
+in_out_expo	3ea80000	3d3d08a4
+in_out_expo	3eb00000	3d6ac0c7
+in_out_expo	3eb80000	3d91c3d3
+in_out_expo	3ec00000	3db504f3
+in_out_expo	3ec80000	3de0ccdf
+in_out_expo	3ed00000	3e0b95c2
+in_out_expo	3ed80000	3e2d583f
+in_out_expo	3ee00000	3e5744fd
+in_out_expo	3ee80000	3e85aac3
+in_out_expo	3ef00000	3ea5fed7
+in_out_expo	3ef80000	3ece248c
+in_out_expo	3f000000	3f000000
+in_out_expo	3f040000	3f18edba
+in_out_expo	3f080000	3f2d0095
+in_out_expo	3f0c0000	3f3d2a9e
+in_out_expo	3f100000	3f4a2ec1
+in_out_expo	3f140000	3f54a9f0
+in_out_expo	3f180000	3f5d1a90
+in_out_expo	3f1c0000	3f63e664
+in_out_expo	3f200000	3f695f62
+in_out_expo	3f240000	3f6dc786
+in_out_expo	3f280000	3f7153f4
+in_out_expo	3f2c0000	3f742f76
+in_out_expo	3f300000	3f767c81
+in_out_expo	3f340000	3f7856d4
+in_out_expo	3f380000	3f79d4c7
+in_out_expo	3f3c0000	3f7b0856
+in_out_expo	3f400000	3f7c0000
+in_out_expo	3f440000	3f7cc76e
+in_out_expo	3f480000	3f7d6805
+in_out_expo	3f4c0000	3f7de955
+in_out_expo	3f500000	3f7e5176
+in_out_expo	3f540000	3f7ea550
+in_out_expo	3f580000	3f7ee8d4
+in_out_expo	3f5c0000	3f7f1f33
+in_out_expo	3f600000	3f7f4afb
+in_out_expo	3f640000	3f7f6e3c
+in_out_expo	3f680000	3f7f8aa0
+in_out_expo	3f6c0000	3f7fa17c
+in_out_expo	3f700000	3f7fb3e4
+in_out_expo	3f740000	3f7fc2b7
+in_out_expo	3f780000	3f7fcea6
+in_out_expo	3f7c0000	3f7fd843
+in_out_expo	3f800000	3f800000
+in_out_expo	3eba2e8c	3d9aa2ae
+in_out_expo	3f3a2e8c	3f7a84c3
+in_out_expo	3f68ba2e	3f7f8f28
+in_out_expo	3f745d17	3f7fc3e9
+in_out_expo	3f51745d	3f7e7212
+in_out_expo	3f0ba2e9	3f3bd65f
+in_out_quad	0	0
+in_out_quad	3c800000	3a000000
+in_out_quad	3d000000	3b000000
+in_out_quad	3d400000	3b900000
+in_out_quad	3d800000	3c000000
+in_out_quad	3da00000	3c480000
+in_out_quad	3dc00000	3c900000
+in_out_quad	3de00000	3cc40000
+in_out_quad	3e000000	3d000000
+in_out_quad	3e100000	3d220000
+in_out_quad	3e200000	3d480000
+in_out_quad	3e300000	3d720000
+in_out_quad	3e400000	3d900000
+in_out_quad	3e500000	3da90000
+in_out_quad	3e600000	3dc40000
+in_out_quad	3e700000	3de10000
+in_out_quad	3e800000	3e000000
+in_out_quad	3e880000	3e108000
+in_out_quad	3e900000	3e220000
+in_out_quad	3e980000	3e348000
+in_out_quad	3ea00000	3e480000
+in_out_quad	3ea80000	3e5c8000
+in_out_quad	3eb00000	3e720000
+in_out_quad	3eb80000	3e844000
+in_out_quad	3ec00000	3e900000
+in_out_quad	3ec80000	3e9c4000
+in_out_quad	3ed00000	3ea90000
+in_out_quad	3ed80000	3eb64000
+in_out_quad	3ee00000	3ec40000
+in_out_quad	3ee80000	3ed24000
+in_out_quad	3ef00000	3ee10000
+in_out_quad	3ef80000	3ef04000
+in_out_quad	3f000000	3f000000
+in_out_quad	3f040000	3f07e000
+in_out_quad	3f080000	3f0f8000
+in_out_quad	3f0c0000	3f16e000
+in_out_quad	3f100000	3f1e0000
+in_out_quad	3f140000	3f24e000
+in_out_quad	3f180000	3f2b8000
+in_out_quad	3f1c0000	3f31e000
+in_out_quad	3f200000	3f380000
+in_out_quad	3f240000	3f3de000
+in_out_quad	3f280000	3f438000
+in_out_quad	3f2c0000	3f48e000
+in_out_quad	3f300000	3f4e0000
+in_out_quad	3f340000	3f52e000
+in_out_quad	3f380000	3f578000
+in_out_quad	3f3c0000	3f5be000
+in_out_quad	3f400000	3f600000
+in_out_quad	3f440000	3f63e000
+in_out_quad	3f480000	3f678000
+in_out_quad	3f4c0000	3f6ae000
+in_out_quad	3f500000	3f6e0000
+in_out_quad	3f540000	3f70e000
+in_out_quad	3f580000	3f738000
+in_out_quad	3f5c0000	3f75e000
+in_out_quad	3f600000	3f780000
+in_out_quad	3f640000	3f79e000
+in_out_quad	3f680000	3f7b8000
+in_out_quad	3f6c0000	3f7ce000
+in_out_quad	3f700000	3f7e0000
+in_out_quad	3f740000	3f7ee000
+in_out_quad	3f780000	3f7f8000
+in_out_quad	3f7c0000	3f7fe000
+in_out_quad	3f800000	3f800000
+in_out_quad	3eba2e8c	3e8767ac
+in_out_quad	3f3a2e8c	3f59ead8
+in_out_quad	3f68ba2e	3f7bc4c2
+in_out_quad	3f745d17	3f7ef131
+in_out_quad	3f51745d	3f6f130b
+in_out_quad	3f0ba2e9	3f163703
+in_out_quart	0	0
+in_out_quart	3c800000	35000000
+in_out_quart	3d000000	37000000
+in_out_quart	3d400000	38220000
+in_out_quart	3d800000	39000000
+in_out_quart	3da00000	399c4000
+in_out_quart	3dc00000	3a220000
+in_out_quart	3de00000	3a961000
+in_out_quart	3e000000	3b000000
+in_out_quart	3e100000	3b4d0800
+in_out_quart	3e200000	3b9c4000
+in_out_quart	3e300000	3be4c400
+in_out_quart	3e400000	3c220000
+in_out_quart	3e500000	3c5f2200
+in_out_quart	3e600000	3c961000
+in_out_quart	3e700000	3cc5c100
+in_out_quart	3e800000	3d000000
+in_out_quart	3e880000	3d232080
+in_out_quart	3e900000	3d4d0800
+in_out_quart	3e980000	3d7e8880
+in_out_quart	3ea00000	3d9c4000
+in_out_quart	3ea80000	3dbdec40
+in_out_quart	3eb00000	3de4c400
+in_out_quart	3eb80000	3e08a420
+in_out_quart	3ec00000	3e220000
+in_out_quart	3ec80000	3e3ebc20
+in_out_quart	3ed00000	3e5f2200
+in_out_quart	3ed80000	3e81bf10
+in_out_quart	3ee00000	3e961000
+in_out_quart	3ee80000	3eacad10
+in_out_quart	3ef00000	3ec5c100
+in_out_quart	3ef80000	3ee17810
+in_out_quart	3f000000	3f000000
+in_out_quart	3f040000	3f0f43f8
+in_out_quart	3f080000	3f1d1f80
+in_out_quart	3f0c0000	3f29a978
+in_out_quart	3f100000	3f34f800
+in_out_quart	3f140000	3f3f2078
+in_out_quart	3f180000	3f483780
+in_out_quart	3f1c0000	3f5050f8
+in_out_quart	3f200000	3f578000
+in_out_quart	3f240000	3f5dd6f8
+in_out_quart	3f280000	3f636780
+in_out_quart	3f2c0000	3f684278
+in_out_quart	3f300000	3f6c7800
+in_out_quart	3f340000	3f701778
+in_out_quart	3f380000	3f732f80
+in_out_quart	3f3c0000	3f75cdf8
+in_out_quart	3f400000	3f780000
+in_out_quart	3f440000	3f79d1f8
+in_out_quart	3f480000	3f7b4f80
+in_out_quart	3f4c0000	3f7c8378
+in_out_quart	3f500000	3f7d7800
+in_out_quart	3f540000	3f7e3678
+in_out_quart	3f580000	3f7ec780
+in_out_quart	3f5c0000	3f7f32f8
+in_out_quart	3f600000	3f7f8000
+in_out_quart	3f640000	3f7fb4f8
+in_out_quart	3f680000	3f7fd780
+in_out_quart	3f6c0000	3f7fec78
+in_out_quart	3f700000	3f7ff800
+in_out_quart	3f740000	3f7ffd78
+in_out_quart	3f780000	3f7fff80
+in_out_quart	3f7c0000	3f7ffff8
+in_out_quart	3f800000	3f800000
+in_out_quart	3eba2e8c	3e0f3d03
+in_out_quart	3f3a2e8c	3f74ab6d
+in_out_quart	3f68ba2e	3f7fdc31
+in_out_quart	3f745d17	3f7ffdc3
+in_out_quart	3f51745d	3f7dc30c
+in_out_quart	3f0ba2e9	3f289305
+in_out_quint	0	0
+in_out_quint	3c800000	32800000
+in_out_quint	3d000000	35000000
+in_out_quint	3d400000	36730000
+in_out_quint	3d800000	37800000
+in_out_quint	3da00000	38435000
+in_out_quint	3dc00000	38f30000
+in_out_quint	3de00000	39834e00
+in_out_quint	3e000000	3a000000
+in_out_quint	3e100000	3a66a900
+in_out_quint	3e200000	3ac35000
+in_out_quint	3e300000	3b1d46c0
+in_out_quint	3e400000	3b730000
+in_out_quint	3e500000	3bb54ba0
+in_out_quint	3e600000	3c034e00
+in_out_quint	3e700000	3c3964f0
+in_out_quint	3e800000	3c800000
+in_out_quint	3e880000	3cad5288
+in_out_quint	3e900000	3ce6a900
+in_out_quint	3e980000	3d17210c
+in_out_quint	3ea00000	3d435000
+in_out_quint	3ea80000	3d794614
+in_out_quint	3eb00000	3d9d46c0
+in_out_quint	3eb80000	3dc46bee
+in_out_quint	3ec00000	3df30000
+in_out_quint	3ec80000	3e1502f9
+in_out_quint	3ed00000	3e354ba0
+in_out_quint	3ed80000	3e5af26b
+in_out_quint	3ee00000	3e834e00
+in_out_quint	3ee80000	3e9c7cd6
+in_out_quint	3ef00000	3eb964f0
+in_out_quint	3ef80000	3eda6c50
+in_out_quint	3f000000	3f000000
+in_out_quint	3f040000	3f12c9d8
+in_out_quint	3f080000	3f234d88
+in_out_quint	3f0c0000	3f31c195
+in_out_quint	3f100000	3f3e5900
+in_out_quint	3f140000	3f494365
+in_out_quint	3f180000	3f52ad18
+in_out_quint	3f1c0000	3f5abf42
+in_out_quint	3f200000	3f61a000
+in_out_quint	3f240000	3f677282
+in_out_quint	3f280000	3f6c5728
+in_out_quint	3f2c0000	3f706b9f
+in_out_quint	3f300000	3f73cb00
+in_out_quint	3f340000	3f768def
+in_out_quint	3f380000	3f78cab8
+in_out_quint	3f3c0000	3f7a956c
+in_out_quint	3f400000	3f7c0000
+in_out_quint	3f440000	3f7d1a6c
+in_out_quint	3f480000	3f7df2c8
+in_out_quint	3f4c0000	3f7e9569
+in_out_quint	3f500000	3f7f0d00
+in_out_quint	3f540000	3f7f62b9
+in_out_quint	3f580000	3f7f9e58
+in_out_quint	3f5c0000	3f7fc656
+in_out_quint	3f600000	3f7fe000
+in_out_quint	3f640000	3f7fef96
+in_out_quint	3f680000	3f7ff868
+in_out_quint	3f6c0000	3f7ffcf3
+in_out_quint	3f700000	3f7fff00
+in_out_quint	3f740000	3f7fffc3
+in_out_quint	3f780000	3f7ffff8
+in_out_quint	3f7c0000	3f800000
+in_out_quint	3f800000	3f800000
+in_out_quint	3eba2e8c	3dd058bd
+in_out_quint	3f3a2e8c	3f79d1de
+in_out_quint	3f68ba2e	3f7ff97d
+in_out_quint	3f745d17	3f7fffcc
+in_out_quint	3f51745d	3f7f2fa7
+in_out_quint	3f0ba2e9	3f3085a7
+in_out_sine	0	80000000
+in_out_sine	3c800000	3a1de200
+in_out_sine	3d000000	3b1dc980
+in_out_sine	3d400000	3bb15500
+in_out_sine	3d800000	3c1d6840
+in_out_sine	3da00000	3c758100
+in_out_sine	3dc00000	3cb05f50
+in_out_sine	3de00000	3cef6f80
+in_out_sine	3e000000	3d1be510
+in_out_sine	3e100000	3d44a140
+in_out_sine	3e200000	3d71d340
+in_out_sine	3e300000	3d91af98
+in_out_sine	3e400000	3dac933c
+in_out_sine	3e500000	3dc983f8
+in_out_sine	3e600000	3de86ff4
+in_out_sine	3e700000	3e04a20e
+in_out_sine	3e800000	3e15f61a
+in_out_sine	3e880000	3e28296c
+in_out_sine	3e900000	3e3b30ce
+in_out_sine	3e980000	3e4f0080
+in_out_sine	3ea00000	3e638c4c
+in_out_sine	3ea80000	3e78c786
+in_out_sine	3eb00000	3e87528b
+in_out_sine	3eb80000	3e928612
+in_out_sine	3ec00000	3e9e0876
+in_out_sine	3ec80000	3ea9c196
+in_out_sine	3ed00000	3eb5afe8
+in_out_sine	3ed80000	3ec1cc0d
+in_out_sine	3ee00000	3ece0e90
+in_out_sine	3ee80000	3eda69a8
+in_out_sine	3ef00000	3ee6e859
+in_out_sine	3ef80000	3ef3704d
+in_out_sine	3f000000	3f000000
+in_out_sine	3f040000	3f0647da
+in_out_sine	3f080000	3f0c8bd3
+in_out_sine	3f0c0000	3f12c810
+in_out_sine	3f100000	3f18f8b8
+in_out_sine	3f140000	3f1f19fa
+in_out_sine	3f180000	3f25280c
+in_out_sine	3f1c0000	3f2b1f35
+in_out_sine	3f200000	3f30fbc5
+in_out_sine	3f240000	3f36b749
+in_out_sine	3f280000	3f3c56ba
+in_out_sine	3f2c0000	3f41ce1e
+in_out_sine	3f300000	3f471ced
+in_out_sine	3f340000	3f4c3fe0
+in_out_sine	3f380000	3f51315f
+in_out_sine	3f3c0000	3f55f5a5
+in_out_sine	3f400000	3f5a827a
+in_out_sine	3f440000	3f5ed77c
+in_out_sine	3f480000	3f62f202
+in_out_sine	3f4c0000	3f66cf81
+in_out_sine	3f500000	3f6a6d98
+in_out_sine	3f540000	3f6dc870
+in_out_sine	3f580000	3f70e2cc
+in_out_sine	3f5c0000	3f73b5ec
+in_out_sine	3f600000	3f7641af
+in_out_sine	3f640000	3f788484
+in_out_sine	3f680000	3f7a7c1c
+in_out_sine	3f6c0000	3f7c29fc
+in_out_sine	3f700000	3f7d8a5f
+in_out_sine	3f740000	3f7e9d56
+in_out_sine	3f780000	3f7f6236
+in_out_sine	3f7c0000	3f7fd888
+in_out_sine	3f800000	3f800000
+in_out_sine	3eba2e8c	3e95a3ba
+in_out_sine	3f3a2e8c	3f53d1d4
+in_out_sine	3f68ba2e	3f7ad096
+in_out_sine	3f745d17	3f7eb23a
+in_out_sine	3f51745d	3f6bade3
+in_out_sine	3f0ba2e9	3f1235f6
+out_back	0	0
+out_back	3c800000	3d934520
+out_back	3d000000	3e1021b8
+out_back	3d400000	3e538dc8
+out_back	3d800000	3e89fb5c
+out_back	3da00000	3ea8b680
+out_back	3dc00000	3ec60058
+out_back	3de00000	3ee1e104
+out_back	3e000000	3efc60a0
+out_back	3e100000	3f0ac3a2
+out_back	3e200000	3f16ae86
+out_back	3e300000	3f21f508
+out_back	3e400000	3f2c9b36
+out_back	3e500000	3f36a522
+out_back	3e600000	3f4016d4
+out_back	3e700000	3f48f45a
+out_back	3e800000	3f5141c4
+out_back	3e880000	3f59031b
+out_back	3e900000	3f603c72
+out_back	3e980000	3f66f1d3
+out_back	3ea00000	3f6d274c
+out_back	3ea80000	3f72e0e9
+out_back	3eb00000	3f7822bb
+out_back	3eb80000	3f7cf0cc
+out_back	3ec00000	3f80a796
+out_back	3ec80000	3f82a0f2
+out_back	3ed00000	3f846684
+out_back	3ed80000	3f85fa50
+out_back	3ee00000	3f875e5e
+out_back	3ee80000	3f8894b4
+out_back	3ef00000	3f899f59
+out_back	3ef80000	3f8a8054
+out_back	3f000000	3f8b39ac
+out_back	3f040000	3f8bcd66
+out_back	3f080000	3f8c3d8b
+out_back	3f0c0000	3f8c8c20
+out_back	3f100000	3f8cbb2c
+out_back	3f140000	3f8cccb7
+out_back	3f180000	3f8cc2c6
+out_back	3f1c0000	3f8c9f60
+out_back	3f200000	3f8c648d
+out_back	3f240000	3f8c1452
+out_back	3f280000	3f8bb0b7
+out_back	3f2c0000	3f8b3bc2
+out_back	3f300000	3f8ab77a
+out_back	3f340000	3f8a25e5
+out_back	3f380000	3f89890b
+out_back	3f3c0000	3f88e2f2
+out_back	3f400000	3f8835a0
+out_back	3f440000	3f87831e
+out_back	3f480000	3f86cd6f
+out_back	3f4c0000	3f86169d
+out_back	3f500000	3f8560ae
+out_back	3f540000	3f84ada8
+out_back	3f580000	3f83ff91
+out_back	3f5c0000	3f835871
+out_back	3f600000	3f82ba4f
+out_back	3f640000	3f822730
+out_back	3f680000	3f81a11d
+out_back	3f6c0000	3f812a1a
+out_back	3f700000	3f80c430
+out_back	3f740000	3f807166
+out_back	3f780000	3f8033c0
+out_back	3f7c0000	3f800d46
+out_back	3f800000	3f800000
+out_back	3eba2e8c	3f7e2cb8
+out_back	3f3a2e8c	3f892f76
+out_back	3f68ba2e	3f818a4c
+out_back	3f745d17	3f806ae3
+out_back	3f51745d	3f851f23
+out_back	3f0ba2e9	3f8c8651
+out_bounce	0	0
+out_bounce	3c800000	3af20000
+out_bounce	3d000000	3bf20000
+out_bounce	3d400000	3c882000
+out_bounce	3d800000	3cf20000
+out_bounce	3da00000	3d3d1000
+out_bounce	3dc00000	3d882000
+out_bounce	3de00000	3db94800
+out_bounce	3e000000	3df20000
+out_bounce	3e100000	3e192400
+out_bounce	3e200000	3e3d1000
+out_bounce	3e300000	3e64c400
+out_bounce	3e400000	3e882000
+out_bounce	3e500000	3e9fc200
+out_bounce	3e600000	3eb94800
+out_bounce	3e700000	3ed4b200
+out_bounce	3e800000	3ef20000
+out_bounce	3e880000	3f089900
+out_bounce	3e900000	3f192400
+out_bounce	3e980000	3f2aa100
+out_bounce	3ea00000	3f3d1000
+out_bounce	3ea80000	3f507100
+out_bounce	3eb00000	3f64c400
+out_bounce	3eb80000	3f7a0900
+out_bounce	3ec00000	3f784001
+out_bounce	3ec80000	3f6e6900
+out_bounce	3ed00000	3f658400
+out_bounce	3ed80000	3f5d9100
+out_bounce	3ee00000	3f569000
+out_bounce	3ee80000	3f508100
+out_bounce	3ef00000	3f4b6400
+out_bounce	3ef80000	3f473900
+out_bounce	3f000000	3f440000
+out_bounce	3f040000	3f41b900
+out_bounce	3f080000	3f406400
+out_bounce	3f0c0000	3f400100
+out_bounce	3f100000	3f409000
+out_bounce	3f140000	3f421100
+out_bounce	3f180000	3f448400
+out_bounce	3f1c0000	3f47e900
+out_bounce	3f200000	3f4c4000
+out_bounce	3f240000	3f518900
+out_bounce	3f280000	3f57c400
+out_bounce	3f2c0000	3f5ef0ff
+out_bounce	3f300000	3f670fff
+out_bounce	3f340000	3f7020ff
+out_bounce	3f380000	3f7a23ff
+out_bounce	3f3c0000	3f7d9900
+out_bounce	3f400000	3f790000
+out_bounce	3f440000	3f755900
+out_bounce	3f480000	3f72a400
+out_bounce	3f4c0000	3f70e100
+out_bounce	3f500000	3f701000
+out_bounce	3f540000	3f703100
+out_bounce	3f580000	3f714400
+out_bounce	3f5c0000	3f734900
+out_bounce	3f600000	3f764000
+out_bounce	3f640000	3f7a2900
+out_bounce	3f680000	3f7f0400
+out_bounce	3f6c0000	3f7e1100
+out_bounce	3f700000	3f7c9000
+out_bounce	3f740000	3f7c0100
+out_bounce	3f780000	3f7c6400
+out_bounce	3f7c0000	3f7db900
+out_bounce	3f800000	3f800000
+out_bounce	3eba2e8c	3f800000
+out_bounce	3f3a2e8c	3f7fffff
+out_bounce	3f68ba2e	3f7fffff
+out_bounce	3f745d17	3f7c0000
+out_bounce	3f51745d	3f700000
+out_bounce	3f0ba2e9	3f400000
+out_circ	0	0
+out_circ	3c800000	3e344f93
+out_circ	3d000000	3e7dfdfc
+out_circ	3d400000	3e9aeb59
+out_circ	3d800000	3eb22b20
+out_circ	3da00000	3ec664c0
+out_circ	3dc00000	3ed871a9
+out_circ	3de00000	3ee8d37c
+out_circ	3e000000	3ef7def6
+out_circ	3e100000	3f02e790
+out_circ	3e200000	3f09678e
+out_circ	3e300000	3f0f7fc7
+out_circ	3e400000	3f153cf2
+out_circ	3e500000	3f1aa932
+out_circ	3e600000	3f1fccc5
+out_circ	3e700000	3f24ae77
+out_circ	3e800000	3f2953fd
+out_circ	3e880000	3f2dc22a
+out_circ	3e900000	3f31fd20
+out_circ	3e980000	3f360870
+out_circ	3ea00000	3f39e738
+out_circ	3ea80000	3f3d9c31
+out_circ	3eb00000	3f4129c4
+out_circ	3eb80000	3f449213
+out_circ	3ec00000	3f47d706
+out_circ	3ec80000	3f4afa53
+out_circ	3ed00000	3f4dfd84
+out_circ	3ed80000	3f50e1fb
+out_circ	3ee00000	3f53a8fd
+out_circ	3ee80000	3f5653ad
+out_circ	3ef00000	3f58e317
+out_circ	3ef80000	3f5b5830
+out_circ	3f000000	3f5db3d7
+out_circ	3f040000	3f5ff6db
+out_circ	3f080000	3f6221f9
+out_circ	3f0c0000	3f6435df
+out_circ	3f100000	3f66332e
+out_circ	3f140000	3f681a7a
+out_circ	3f180000	3f69ec4e
+out_circ	3f1c0000	3f6ba928
+out_circ	3f200000	3f6d517f
+out_circ	3f240000	3f6ee5c0
+out_circ	3f280000	3f706651
+out_circ	3f2c0000	3f71d38e
+out_circ	3f300000	3f732dcf
+out_circ	3f340000	3f747566
+out_circ	3f380000	3f75aa9c
+out_circ	3f3c0000	3f76cdb6
+out_circ	3f400000	3f77def6
+out_circ	3f440000	3f78de94
+out_circ	3f480000	3f79ccc8
+out_circ	3f4c0000	3f7aa9c2
+out_circ	3f500000	3f7b75b1
+out_circ	3f540000	3f7c30be
+out_circ	3f580000	3f7cdb0f
+out_circ	3f5c0000	3f7d74c4
+out_circ	3f600000	3f7dfdfc
+out_circ	3f640000	3f7e76d2
+out_circ	3f680000	3f7edf5d
+out_circ	3f6c0000	3f7f37b2
+out_circ	3f700000	3f7f7fe0
+out_circ	3f740000	3f7fb7f6
+out_circ	3f780000	3f7fdffe
+out_circ	3f7c0000	3f7ff800
+out_circ	3f800000	3f800000
+out_circ	3eba2e8c	3f4579c4
+out_circ	3f3a2e8c	3f764b9f
+out_circ	3f68ba2e	3f7ef0a1
+out_circ	3f745d17	3f7fbc43
+out_circ	3f51745d	3f7bbba8
+out_circ	3f0ba2e9	3f640675
+out_cubic	0	0
+out_cubic	3c800000	3d3d0400
+out_cubic	3d000000	3dba1000
+out_cubic	3d400000	3e095b00
+out_cubic	3d800000	3e344000
+out_cubic	3da00000	3e5dbd00
+out_cubic	3dc00000	3e82ec00
+out_cubic	3de00000	3e964b80
+out_cubic	3e000000	3ea90000
+out_cubic	3e100000	3ebb0c80
+out_cubic	3e200000	3ecc7400
+out_cubic	3e300000	3edd3980
+out_cubic	3e400000	3eed6000
+out_cubic	3e500000	3efcea80
+out_cubic	3e600000	3f05ee00
+out_cubic	3e700000	3f0d1bc0
+out_cubic	3e800000	3f140000
+out_cubic	3e880000	3f1a9c40
+out_cubic	3e900000	3f20f200
+out_cubic	3e980000	3f2702c0
+out_cubic	3ea00000	3f2cd000
+out_cubic	3ea80000	3f325b40
+out_cubic	3eb00000	3f37a600
+out_cubic	3eb80000	3f3cb1c0
+out_cubic	3ec00000	3f418000
+out_cubic	3ec80000	3f461240
+out_cubic	3ed00000	3f4a6a00
+out_cubic	3ed80000	3f4e88c0
+out_cubic	3ee00000	3f527000
+out_cubic	3ee80000	3f562140
+out_cubic	3ef00000	3f599e00
+out_cubic	3ef80000	3f5ce7c0
+out_cubic	3f000000	3f600000
+out_cubic	3f040000	3f62e840
+out_cubic	3f080000	3f65a200
+out_cubic	3f0c0000	3f682ec0
+out_cubic	3f100000	3f6a9000
+out_cubic	3f140000	3f6cc740
+out_cubic	3f180000	3f6ed600
+out_cubic	3f1c0000	3f70bdc0
+out_cubic	3f200000	3f728000
+out_cubic	3f240000	3f741e40
+out_cubic	3f280000	3f759a00
+out_cubic	3f2c0000	3f76f4c0
+out_cubic	3f300000	3f783000
+out_cubic	3f340000	3f794d40
+out_cubic	3f380000	3f7a4e00
+out_cubic	3f3c0000	3f7b33c0
+out_cubic	3f400000	3f7c0000
+out_cubic	3f440000	3f7cb440
+out_cubic	3f480000	3f7d5200
+out_cubic	3f4c0000	3f7ddac0
+out_cubic	3f500000	3f7e5000
+out_cubic	3f540000	3f7eb340
+out_cubic	3f580000	3f7f0600
+out_cubic	3f5c0000	3f7f49c0
+out_cubic	3f600000	3f7f8000
+out_cubic	3f640000	3f7faa40
+out_cubic	3f680000	3f7fca00
+out_cubic	3f6c0000	3f7fe0c0
+out_cubic	3f700000	3f7ff000
+out_cubic	3f740000	3f7ff940
+out_cubic	3f780000	3f7ffe00
+out_cubic	3f7c0000	3f7fffc0
+out_cubic	3f800000	3f800000
+out_cubic	3eba2e8c	3f3e0750
+out_cubic	3f3a2e8c	3f7ace92
+out_cubic	3f68ba2e	3f7fcec3
+out_cubic	3f745d17	3f7ff9d8
+out_cubic	3f51745d	3f7e7618
+out_cubic	3f0ba2e9	3f67f53b
+out_elastic	0	0
+out_elastic	3c800000	3e19dfd7
+out_elastic	3d000000	3eb8e972
+out_elastic	3d400000	3f193a97
+out_elastic	3d800000	3f550987
+out_elastic	3da00000	3f84df02
+out_elastic	3dc00000	3f99937a
+out_elastic	3de00000	3fa78b0e
+out_elastic	3e000000	3fae9b72
+out_elastic	3e100000	3faf5d86
+out_elastic	3e200000	3faaf726
+out_elastic	3e300000	3fa2e0a5
+out_elastic	3e400000	3f98ace5
+out_elastic	3e500000	3f8dd997
+out_elastic	3e600000	3f83aaf4
+out_elastic	3e700000	3f76294c
+out_elastic	3e800000	3f695f61
+out_elastic	3e880000	3f6177d3
+out_elastic	3e900000	3f5e552b
+out_elastic	3e980000	3f5f5e8b
+out_elastic	3ea00000	3f63a7df
+out_elastic	3ea80000	3f6a1b0d
+out_elastic	3eb00000	3f719d8e
+out_elastic	3eb80000	3f792f2c
+out_elastic	3ec00000	3f800000
+out_elastic	3ec80000	3f82be82
+out_elastic	3ed00000	3f84a9e3
+out_elastic	3ed80000	3f85b747
+out_elastic	3ee00000	3f85f56a
+out_elastic	3ee80000	3f858617
+out_elastic	3ef00000	3f8496dd
+out_elastic	3ef80000	3f8359f3
+out_elastic	3f000000	3f820000
+out_elastic	3f040000	3f80b344
+out_elastic	3f080000	3f7f28be
+out_elastic	3f0c0000	3f7d7179
+out_elastic	3f100000	3f7c54fd
+out_elastic	3f140000	3f7bd33d
+out_elastic	3f180000	3f7bdbd0
+out_elastic	3f1c0000	3f7c52dd
+out_elastic	3f200000	3f7d1649
+out_elastic	3f240000	3f7e0287
+out_elastic	3f280000	3f7ef6a8
+out_elastic	3f2c0000	3f7fd74e
+out_elastic	3f300000	3f804841
+out_elastic	3f340000	3f808b2e
+out_elastic	3f380000	3f80b259
+out_elastic	3f3c0000	3f80bf05
+out_elastic	3f400000	3f80b505
+out_elastic	3f440000	3f8099d1
+out_elastic	3f480000	3f8073a5
+out_elastic	3f4c0000	3f8048ac
+out_elastic	3f500000	3f801e61
+out_elastic	3f540000	3f7ff239
+out_elastic	3f580000	3f7fb7a9
+out_elastic	3f5c0000	3f7f9028
+out_elastic	3f600000	3f7f7c2d
+out_elastic	3f640000	3f7f7a08
+out_elastic	3f680000	3f7f867a
+out_elastic	3f6c0000	3f7f9d5a
+out_elastic	3f700000	3f7fba35
+out_elastic	3f740000	3f7fd8d4
+out_elastic	3f780000	3f7ff5a0
+out_elastic	3f7c0000	3f8006f5
+out_elastic	3f800000	3f800000
+out_elastic	3eba2e8c	3f7b2583
+out_elastic	3f3a2e8c	3f80bc59
+out_elastic	3f68ba2e	3f7f89fd
+out_elastic	3f745d17	3f7fdb91
+out_elastic	3f51745d	3f80100f
+out_elastic	3f0ba2e9	3f7d9329
+out_expo	0	0
+out_expo	3c800000	3dd237c8
+out_expo	3d000000	3e476dd0
+out_expo	3d400000	3e8e08a2
+out_expo	3d800000	3eb40252
+out_expo	3da00000	3ed61620
+out_expo	3dc00000	3ef4aa7a
+out_expo	3de00000	3f080da3
+out_expo	3e000000	3f145d82
+out_expo	3e100000	3f1f69da
+out_expo	3e200000	3f2953e0
+out_expo	3e300000	3f323963
+out_expo	3e400000	3f3a351f
+out_expo	3e500000	3f415f13
+out_expo	3e600000	3f47ccc8
+out_expo	3e700000	3f4d9190
+out_expo	3e800000	3f52bec3
+out_expo	3e880000	3f5763ef
+out_expo	3e900000	3f5b8f0b
+out_expo	3e980000	3f5f4c9e
+out_expo	3ea00000	3f62a7e7
+out_expo	3ea80000	3f65aafc
+out_expo	3eb00000	3f685eec
+out_expo	3eb80000	3f6acbd5
+out_expo	3ec00000	3f6cf902
+out_expo	3ec80000	3f6eecfe
+out_expo	3ed00000	3f70ada8
+out_expo	3ed80000	3f724044
+out_expo	3ee00000	3f73a98d
+out_expo	3ee80000	3f74edc1
+out_expo	3ef00000	3f7610ad
+out_expo	3ef80000	3f7715bc
+out_expo	3f000000	3f780000
+out_expo	3f040000	3f78d238
+out_expo	3f080000	3f798edc
+out_expo	3f0c0000	3f7a3823
+out_expo	3f100000	3f7ad009
+out_expo	3f140000	3f7b5858
+out_expo	3f180000	3f7bd2aa
+out_expo	3f1c0000	3f7c406d
+out_expo	3f200000	3f7ca2ec
+out_expo	3f240000	3f7cfb4f
+out_expo	3f280000	3f7d4a9f
+out_expo	3f2c0000	3f7d91cb
+out_expo	3f300000	3f7dd1a9
+out_expo	3f340000	3f7e0af9
+out_expo	3f380000	3f7e3e66
+out_expo	3f3c0000	3f7e6c8d
+out_expo	3f400000	3f7e95f6
+out_expo	3f440000	3f7ebb1f
+out_expo	3f480000	3f7edc78
+out_expo	3f4c0000	3f7efa65
+out_expo	3f500000	3f7f153f
+out_expo	3f540000	3f7f2d58
+out_expo	3f580000	3f7f42f7
+out_expo	3f5c0000	3f7f565f
+out_expo	3f600000	3f7f67c8
+out_expo	3f640000	3f7f7768
+out_expo	3f680000	3f7f856d
+out_expo	3f6c0000	3f7f9202
+out_expo	3f700000	3f7f9d4c
+out_expo	3f740000	3f7fa76e
+out_expo	3f780000	3f7fb085
+out_expo	3f7c0000	3f7fb8ae
+out_expo	3f800000	3f800000
+out_expo	3eba2e8c	3f6b69d2
+out_expo	3f3a2e8c	3f7e5831
+out_expo	3f68ba2e	3f7f87d1
+out_expo	3f745d17	3f7fa84c
+out_expo	3f51745d	3f7f1e50
+out_expo	3f0ba2e9	3f7a297e
+out_quad	0	0
+out_quad	3c800000	3cfe0000
+out_quad	3d000000	3d7c0000
+out_quad	3d400000	3dbb8000
+out_quad	3d800000	3df80000
+out_quad	3da00000	3e19c000
+out_quad	3dc00000	3e370000
+out_quad	3de00000	3e53c000
+out_quad	3e000000	3e700000
+out_quad	3e100000	3e85e000
+out_quad	3e200000	3e938000
+out_quad	3e300000	3ea0e000
+out_quad	3e400000	3eae0000
+out_quad	3e500000	3ebae000
+out_quad	3e600000	3ec78000
+out_quad	3e700000	3ed3e000
+out_quad	3e800000	3ee00000
+out_quad	3e880000	3eebe000
+out_quad	3e900000	3ef78000
+out_quad	3e980000	3f017000
+out_quad	3ea00000	3f070000
+out_quad	3ea80000	3f0c7000
+out_quad	3eb00000	3f11c000
+out_quad	3eb80000	3f16f000
+out_quad	3ec00000	3f1c0000
+out_quad	3ec80000	3f20f000
+out_quad	3ed00000	3f25c000
+out_quad	3ed80000	3f2a7000
+out_quad	3ee00000	3f2f0000
+out_quad	3ee80000	3f337000
+out_quad	3ef00000	3f37c000
+out_quad	3ef80000	3f3bf000
+out_quad	3f000000	3f400000
+out_quad	3f040000	3f43f000
+out_quad	3f080000	3f47c000
+out_quad	3f0c0000	3f4b7000
+out_quad	3f100000	3f4f0000
+out_quad	3f140000	3f527000
+out_quad	3f180000	3f55c000
+out_quad	3f1c0000	3f58f000
+out_quad	3f200000	3f5c0000
+out_quad	3f240000	3f5ef000
+out_quad	3f280000	3f61c000
+out_quad	3f2c0000	3f647000
+out_quad	3f300000	3f670000
+out_quad	3f340000	3f697000
+out_quad	3f380000	3f6bc000
+out_quad	3f3c0000	3f6df000
+out_quad	3f400000	3f700000
+out_quad	3f440000	3f71f000
+out_quad	3f480000	3f73c000
+out_quad	3f4c0000	3f757000
+out_quad	3f500000	3f770000
+out_quad	3f540000	3f787000
+out_quad	3f580000	3f79c000
+out_quad	3f5c0000	3f7af000
+out_quad	3f600000	3f7c0000
+out_quad	3f640000	3f7cf000
+out_quad	3f680000	3f7dc000
+out_quad	3f6c0000	3f7e7000
+out_quad	3f700000	3f7f0000
+out_quad	3f740000	3f7f7000
+out_quad	3f780000	3f7fc000
+out_quad	3f7c0000	3f7ff000
+out_quad	3f800000	3f800000
+out_quad	3eba2e8c	3f1854a1
+out_quad	3f3a2e8c	3f6cf56c
+out_quad	3f68ba2e	3f7de261
+out_quad	3f745d17	3f7f7898
+out_quad	3f51745d	3f778985
+out_quad	3f0ba2e9	3f4b1b81
+out_quart	0	0
+out_quart	3c800000	3d7a0ff0
+out_quart	3d000000	3df43f80
+out_quart	3d400000	3e32eabc
+out_quart	3d800000	3e68fc00
+out_quart	3da00000	3e8e351e
+out_quart	3dc00000	3ea6a5e0
+out_quart	3de00000	3ebddb3e
+out_quart	3e000000	3ed3e000
+out_quart	3e100000	3ee8bebe
+out_quart	3e200000	3efc81e0
+out_quart	3e300000	3f0799cf
+out_quart	3e400000	3f106f00
+out_quart	3e500000	3f18c56f
+out_quart	3e600000	3f20a1f0
+out_quart	3e700000	3f28093f
+out_quart	3e800000	3f2f0000
+out_quart	3e880000	3f358abf
+out_quart	3e900000	3f3badf0
+out_quart	3e980000	3f416def
+out_quart	3ea00000	3f46cf00
+out_quart	3ea80000	3f4bd54f
+out_quart	3eb00000	3f5084f0
+out_quart	3eb80000	3f54e1df
+out_quart	3ec00000	3f58f000
+out_quart	3ec80000	3f5cb31f
+out_quart	3ed00000	3f602ef0
+out_quart	3ed80000	3f63670f
+out_quart	3ee00000	3f665f00
+out_quart	3ee80000	3f691a2f
+out_quart	3ef00000	3f6b9bf0
+out_quart	3ef80000	3f6de77f
+out_quart	3f000000	3f700000
+out_quart	3f040000	3f71e87f
+out_quart	3f080000	3f73a3f0
+out_quart	3f0c0000	3f75352f
+out_quart	3f100000	3f769f00
+out_quart	3f140000	3f77e40f
+out_quart	3f180000	3f7906f0
+out_quart	3f1c0000	3f7a0a1f
+out_quart	3f200000	3f7af000
+out_quart	3f240000	3f7bbadf
+out_quart	3f280000	3f7c6cf0
+out_quart	3f2c0000	3f7d084f
+out_quart	3f300000	3f7d8f00
+out_quart	3f340000	3f7e02ef
+out_quart	3f380000	3f7e65f0
+out_quart	3f3c0000	3f7eb9bf
+out_quart	3f400000	3f7f0000
+out_quart	3f440000	3f7f3a3f
+out_quart	3f480000	3f7f69f0
+out_quart	3f4c0000	3f7f906f
+out_quart	3f500000	3f7faf00
+out_quart	3f540000	3f7fc6cf
+out_quart	3f580000	3f7fd8f0
+out_quart	3f5c0000	3f7fe65f
+out_quart	3f600000	3f7ff000
+out_quart	3f640000	3f7ff69f
+out_quart	3f680000	3f7ffaf0
+out_quart	3f6c0000	3f7ffd8f
+out_quart	3f700000	3f7fff00
+out_quart	3f740000	3f7fffaf
+out_quart	3f780000	3f7ffff0
+out_quart	3f7c0000	3f7fffff
+out_quart	3f800000	3f800000
+out_quart	3eba2e8c	3f5604a7
+out_quart	3f3a2e8c	3f7e956e
+out_quart	3f68ba2e	3f7ffb86
+out_quart	3f745d17	3f7fffb8
+out_quart	3f51745d	3f7fb861
+out_quart	3f0ba2e9	3f751261
+out_quint	0	0
+out_quint	3c800000	3d9b13d8
+out_quint	3d000000	3e164ec0
+out_quint	3d400000	3e5a87bc
+out_quint	3d800000	3e8d3620
+out_quint	3da00000	3eab18f8
+out_quint	3dc00000	3ec70654
+out_quint	3de00000	3ee11744
+out_quint	3e000000	3ef96400
+out_quint	3e100000	3f0801f6
+out_quint	3e200000	3f1286ca
+out_quint	3e300000	3f1c4b60
+out_quint	3e400000	3f255a30
+out_quint	3e500000	3f2dbd54
+out_quint	3e600000	3f357e84
+out_quint	3e700000	3f3ca714
+out_quint	3e800000	3f434000
+out_quint	3e880000	3f4951e4
+out_quint	3e900000	3f4ee504
+out_quint	3e980000	3f54014c
+out_quint	3ea00000	3f58ae50
+out_quint	3ea80000	3f5cf351
+out_quint	3eb00000	3f60d73e
+out_quint	3eb80000	3f6460b3
+out_quint	3ec00000	3f679600
+out_quint	3ec80000	3f6a7d27
+out_quint	3ed00000	3f6d1bde
+out_quint	3ed80000	3f6f7795
+out_quint	3ee00000	3f719570
+out_quint	3ee80000	3f737a52
+out_quint	3ef00000	3f752ad8
+out_quint	3ef80000	3f76ab5e
+out_quint	3f000000	3f780000
+out_quint	3f040000	3f792c9e
+out_quint	3f080000	3f7a34d8
+out_quint	3f0c0000	3f7b1c19
+out_quint	3f100000	3f7be590
+out_quint	3f140000	3f7c9436
+out_quint	3f180000	3f7d2ad2
+out_quint	3f1c0000	3f7dabf4
+out_quint	3f200000	3f7e1a00
+out_quint	3f240000	3f7e7728
+out_quint	3f280000	3f7ec572
+out_quint	3f2c0000	3f7f06ba
+out_quint	3f300000	3f7f3cb0
+out_quint	3f340000	3f7f68df
+out_quint	3f380000	3f7f8cac
+out_quint	3f3c0000	3f7fa957
+out_quint	3f400000	3f7fc000
+out_quint	3f440000	3f7fd1a7
+out_quint	3f480000	3f7fdf2c
+out_quint	3f4c0000	3f7fe957
+out_quint	3f500000	3f7ff0d0
+out_quint	3f540000	3f7ff62c
+out_quint	3f580000	3f7ff9e6
+out_quint	3f5c0000	3f7ffc65
+out_quint	3f600000	3f7ffe00
+out_quint	3f640000	3f7ffef9
+out_quint	3f680000	3f7fff86
+out_quint	3f6c0000	3f7fffcf
+out_quint	3f700000	3f7ffff0
+out_quint	3f740000	3f7ffffc
+out_quint	3f780000	3f800000
+out_quint	3f7c0000	3f800000
+out_quint	3f800000	3f800000
+out_quint	3eba2e8c	3f6548c7
+out_quint	3f3a2e8c	3f7f9d1e
+out_quint	3f68ba2e	3f7fff98
+out_quint	3f745d17	3f7ffffd
+out_quint	3f51745d	3f7ff2fa
+out_quint	3f0ba2e9	3f7b085a
+out_sine	0	0
+out_sine	3c800000	3cc90ab0
+out_sine	3d000000	3d48fb30
+out_sine	3d400000	3d96a905
+out_sine	3d800000	3dc8bd36
+out_sine	3da00000	3dfab273
+out_sine	3dc00000	3e164083
+out_sine	3de00000	3e2f10a2
+out_sine	3e000000	3e47c5c2
+out_sine	3e100000	3e605c13
+out_sine	3e200000	3e78cfcc
+out_sine	3e300000	3e888e93
+out_sine	3e400000	3e94a031
+out_sine	3e500000	3ea09ae5
+out_sine	3e600000	3eac7cd4
+out_sine	3e700000	3eb8442a
+out_sine	3e800000	3ec3ef15
+out_sine	3e880000	3ecf7bca
+out_sine	3e900000	3edae880
+out_sine	3e980000	3ee63375
+out_sine	3ea00000	3ef15aea
+out_sine	3ea80000	3efc5d27
+out_sine	3eb00000	3f039c3d
+out_sine	3eb80000	3f08f04c
+out_sine	3ec00000	3f0e39da
+out_sine	3ec80000	3f13682a
+out_sine	3ed00000	3f187fc0
+out_sine	3ed80000	3f1d7fd1
+out_sine	3ee00000	3f226799
+out_sine	3ee80000	3f273194
+out_sine	3ef00000	3f2beb4a
+out_sine	3ef80000	3f3085bb
+out_sine	3f000000	3f3504f3
+out_sine	3f040000	3f396842
+out_sine	3f080000	3f3daef9
+out_sine	3f0c0000	3f41d870
+out_sine	3f100000	3f45e403
+out_sine	3f140000	3f49d112
+out_sine	3f180000	3f4d9f02
+out_sine	3f1c0000	3f514d3d
+out_sine	3f200000	3f54db31
+out_sine	3f240000	3f5844f6
+out_sine	3f280000	3f5b941a
+out_sine	3f2c0000	3f5ebe05
+out_sine	3f300000	3f61c598
+out_sine	3f340000	3f64aa59
+out_sine	3f380000	3f676928
+out_sine	3f3c0000	3f6a09a7
+out_sine	3f400000	3f6c835e
+out_sine	3f440000	3f6ed89e
+out_sine	3f480000	3f710908
+out_sine	3f4c0000	3f731447
+out_sine	3f500000	3f74fa0b
+out_sine	3f540000	3f76b85a
+out_sine	3f580000	3f7853f8
+out_sine	3f5c0000	3f79c79d
+out_sine	3f600000	3f7b14be
+out_sine	3f640000	3f7c3b28
+out_sine	3f680000	3f7d39c0
+out_sine	3f6c0000	3f7e1324
+out_sine	3f700000	3f7ec46d
+out_sine	3f740000	3f7f4e6d
+out_sine	3f780000	3f7fb10f
+out_sine	3f7c0000	3f7fec43
+out_sine	3f800000	3f800000
+out_sine	3eba2e8c	3f0a631d
+out_sine	3f3a2e8c	3f68dbfb
+out_sine	3f68ba2e	3f7d6473
+out_sine	3f745d17	3f7f58e6
+out_sine	3f51745d	3f75a12c
+out_sine	3f0ba2e9	3f4175d0
+cubic 0.25 0.0 0.75 1.0	0	0
+cubic 0.25 0.0 0.75 1.0	3c800000	3aa1c2ae
+cubic 0.25 0.0 0.75 1.0	3d000000	3b99dc0b
+cubic 0.25 0.0 0.75 1.0	3d400000	3c252291
+cubic 0.25 0.0 0.75 1.0	3d800000	3c8c67e9
+cubic 0.25 0.0 0.75 1.0	3da00000	3cd25456
+cubic 0.25 0.0 0.75 1.0	3dc00000	3d117b40
+cubic 0.25 0.0 0.75 1.0	3de00000	3d3e928f
+cubic 0.25 0.0 0.75 1.0	3e000000	3d6ff10e
+cubic 0.25 0.0 0.75 1.0	3e100000	3d929487
+cubic 0.25 0.0 0.75 1.0	3e200000	3daeed7b
+cubic 0.25 0.0 0.75 1.0	3e300000	3dccd956
+cubic 0.25 0.0 0.75 1.0	3e400000	3dec32d2
+cubic 0.25 0.0 0.75 1.0	3e500000	3e066c56
+cubic 0.25 0.0 0.75 1.0	3e600000	3e17567f
+cubic 0.25 0.0 0.75 1.0	3e700000	3e28ca57
+cubic 0.25 0.0 0.75 1.0	3e800000	3e3abb92
+cubic 0.25 0.0 0.75 1.0	3e880000	3e4d1ee4
+cubic 0.25 0.0 0.75 1.0	3e900000	3e5fe9eb
+cubic 0.25 0.0 0.75 1.0	3e980000	3e731302
+cubic 0.25 0.0 0.75 1.0	3ea00000	3e83489f
+cubic 0.25 0.0 0.75 1.0	3ea80000	3e8d2e1c
+cubic 0.25 0.0 0.75 1.0	3eb00000	3e973609
+cubic 0.25 0.0 0.75 1.0	3eb80000	3ea15ca5
+cubic 0.25 0.0 0.75 1.0	3ec00000	3eab9e6d
+cubic 0.25 0.0 0.75 1.0	3ec80000	3eb5f7fd
+cubic 0.25 0.0 0.75 1.0	3ed00000	3ec06614
+cubic 0.25 0.0 0.75 1.0	3ed80000	3ecae6fd
+cubic 0.25 0.0 0.75 1.0	3ee00000	3ed5742a
+cubic 0.25 0.0 0.75 1.0	3ee80000	3ee00cfd
+cubic 0.25 0.0 0.75 1.0	3ef00000	3eeaae83
+cubic 0.25 0.0 0.75 1.0	3ef80000	3ef555d0
+cubic 0.25 0.0 0.75 1.0	3f000000	3f000000
+cubic 0.25 0.0 0.75 1.0	3f040000	3f055518
+cubic 0.25 0.0 0.75 1.0	3f080000	3f0aa8bf
+cubic 0.25 0.0 0.75 1.0	3f0c0000	3f0ff981
+cubic 0.25 0.0 0.75 1.0	3f100000	3f1545ec
+cubic 0.25 0.0 0.75 1.0	3f140000	3f1a8c80
+cubic 0.25 0.0 0.75 1.0	3f180000	3f1fccf5
+cubic 0.25 0.0 0.75 1.0	3f1c0000	3f250401
+cubic 0.25 0.0 0.75 1.0	3f200000	3f2a30c9
+cubic 0.25 0.0 0.75 1.0	3f240000	3f2f51ae
+cubic 0.25 0.0 0.75 1.0	3f280000	3f3464fb
+cubic 0.25 0.0 0.75 1.0	3f2c0000	3f3968f1
+cubic 0.25 0.0 0.75 1.0	3f300000	3f3e5bb1
+cubic 0.25 0.0 0.75 1.0	3f340000	3f433b3e
+cubic 0.25 0.0 0.75 1.0	3f380000	3f480587
+cubic 0.25 0.0 0.75 1.0	3f3c0000	3f4cb846
+cubic 0.25 0.0 0.75 1.0	3f400000	3f51511a
+cubic 0.25 0.0 0.75 1.0	3f440000	3f55cd69
+cubic 0.25 0.0 0.75 1.0	3f480000	3f5a2a61
+cubic 0.25 0.0 0.75 1.0	3f4c0000	3f5e64e9
+cubic 0.25 0.0 0.75 1.0	3f500000	3f6279a6
+cubic 0.25 0.0 0.75 1.0	3f540000	3f6664d6
+cubic 0.25 0.0 0.75 1.0	3f580000	3f6a2251
+cubic 0.25 0.0 0.75 1.0	3f5c0000	3f6dad6e
+cubic 0.25 0.0 0.75 1.0	3f600000	3f7100f1
+cubic 0.25 0.0 0.75 1.0	3f640000	3f7416d7
+cubic 0.25 0.0 0.75 1.0	3f680000	3f76e84b
+cubic 0.25 0.0 0.75 1.0	3f6c0000	3f796d5d
+cubic 0.25 0.0 0.75 1.0	3f700000	3f7b9cc2
+cubic 0.25 0.0 0.75 1.0	3f740000	3f7d6b76
+cubic 0.25 0.0 0.75 1.0	3f780000	3f7ecc48
+cubic 0.25 0.0 0.75 1.0	3f7c0000	3f7faf1e
+cubic 0.25 0.0 0.75 1.0	3f800000	3f800000
+cubic 0.25 0.0 0.75 1.0	3eba2e8c	3ea4263a
+cubic 0.25 0.0 0.75 1.0	3f3a2e8c	3f4a98a1
+cubic 0.25 0.0 0.75 1.0	3f68ba2e	3f776382
+cubic 0.25 0.0 0.75 1.0	3f745d17	3f7d904b
+cubic 0.25 0.0 0.75 1.0	3f51745d	3f63eb76
+cubic 0.25 0.0 0.75 1.0	3f0ba2e9	3f0f7df7
+cubic 0.362 0.241 0.638 0.759	0	0
+cubic 0.362 0.241 0.638 0.759	3c800000	3c2dd171
+cubic 0.362 0.241 0.638 0.759	3d000000	3cb12f5c
+cubic 0.362 0.241 0.638 0.759	3d400000	3d07659d
+cubic 0.362 0.241 0.638 0.759	3d800000	3d37d93e
+cubic 0.362 0.241 0.638 0.759	3da00000	3d69ecfc
+cubic 0.362 0.241 0.638 0.759	3dc00000	3d8ecd53
+cubic 0.362 0.241 0.638 0.759	3de00000	3da96daf
+cubic 0.362 0.241 0.638 0.759	3e000000	3dc4d3cf
+cubic 0.362 0.241 0.638 0.759	3e100000	3de0fb91
+cubic 0.362 0.241 0.638 0.759	3e200000	3dfde582
+cubic 0.362 0.241 0.638 0.759	3e300000	3e0dc182
+cubic 0.362 0.241 0.638 0.759	3e400000	3e1ce9c5
+cubic 0.362 0.241 0.638 0.759	3e500000	3e2c68c0
+cubic 0.362 0.241 0.638 0.759	3e600000	3e3c3b83
+cubic 0.362 0.241 0.638 0.759	3e700000	3e4c5c65
+cubic 0.362 0.241 0.638 0.759	3e800000	3e5ccd49
+cubic 0.362 0.241 0.638 0.759	3e880000	3e6d8810
+cubic 0.362 0.241 0.638 0.759	3e900000	3e7e8908
+cubic 0.362 0.241 0.638 0.759	3e980000	3e87e635
+cubic 0.362 0.241 0.638 0.759	3ea00000	3e90a715
+cubic 0.362 0.241 0.638 0.759	3ea80000	3e998516
+cubic 0.362 0.241 0.638 0.759	3eb00000	3ea27e0f
+cubic 0.362 0.241 0.638 0.759	3eb80000	3eab8fc9
+cubic 0.362 0.241 0.638 0.759	3ec00000	3eb4b7fd
+cubic 0.362 0.241 0.638 0.759	3ec80000	3ebdf452
+cubic 0.362 0.241 0.638 0.759	3ed00000	3ec74266
+cubic 0.362 0.241 0.638 0.759	3ed80000	3ed09fc3
+cubic 0.362 0.241 0.638 0.759	3ee00000	3eda09f0
+cubic 0.362 0.241 0.638 0.759	3ee80000	3ee37e6a
+cubic 0.362 0.241 0.638 0.759	3ef00000	3eecfaa2
+cubic 0.362 0.241 0.638 0.759	3ef80000	3ef67c05
+cubic 0.362 0.241 0.638 0.759	3f000000	3f000000
+cubic 0.362 0.241 0.638 0.759	3f040000	3f04c1fd
+cubic 0.362 0.241 0.638 0.759	3f080000	3f0982b0
+cubic 0.362 0.241 0.638 0.759	3f0c0000	3f0e40cb
+cubic 0.362 0.241 0.638 0.759	3f100000	3f12fb07
+cubic 0.362 0.241 0.638 0.759	3f140000	3f17b01f
+cubic 0.362 0.241 0.638 0.759	3f180000	3f1c5ece
+cubic 0.362 0.241 0.638 0.759	3f1c0000	3f2105d8
+cubic 0.362 0.241 0.638 0.759	3f200000	3f25a402
+cubic 0.362 0.241 0.638 0.759	3f240000	3f2a381c
+cubic 0.362 0.241 0.638 0.759	3f280000	3f2ec0f8
+cubic 0.362 0.241 0.638 0.759	3f2c0000	3f333d76
+cubic 0.362 0.241 0.638 0.759	3f300000	3f37ac75
+cubic 0.362 0.241 0.638 0.759	3f340000	3f3c0ce6
+cubic 0.362 0.241 0.638 0.759	3f380000	3f405dbe
+cubic 0.362 0.241 0.638 0.759	3f3c0000	3f449dfb
+cubic 0.362 0.241 0.638 0.759	3f400000	3f48ccae
+cubic 0.362 0.241 0.638 0.759	3f440000	3f4ce8e7
+cubic 0.362 0.241 0.638 0.759	3f480000	3f50f121
+cubic 0.362 0.241 0.638 0.759	3f4c0000	3f54e5d1
+cubic 0.362 0.241 0.638 0.759	3f500000	3f58c58e
+cubic 0.362 0.241 0.638 0.759	3f540000	3f5c8fa0
+cubic 0.362 0.241 0.638 0.759	3f580000	3f604351
+cubic 0.362 0.241 0.638 0.759	3f5c0000	3f63e08f
+cubic 0.362 0.241 0.638 0.759	3f600000	3f676588
+cubic 0.362 0.241 0.638 0.759	3f640000	3f6ad24a
+cubic 0.362 0.241 0.638 0.759	3f680000	3f6e2656
+cubic 0.362 0.241 0.638 0.759	3f6c0000	3f716131
+cubic 0.362 0.241 0.638 0.759	3f700000	3f74826c
+cubic 0.362 0.241 0.638 0.759	3f740000	3f7789a6
+cubic 0.362 0.241 0.638 0.759	3f780000	3f7a7687
+cubic 0.362 0.241 0.638 0.759	3f7c0000	3f7d48bb
+cubic 0.362 0.241 0.638 0.759	3f800000	3f800000
+cubic 0.362 0.241 0.638 0.759	3eba2e8c	3eae0cfc
+cubic 0.362 0.241 0.638 0.759	3f3a2e8c	3f42b174
+cubic 0.362 0.241 0.638 0.759	3f68ba2e	3f6ebe90
+cubic 0.362 0.241 0.638 0.759	3f745d17	3f77ced3
+cubic 0.362 0.241 0.638 0.759	3f51745d	3f5a28db
+cubic 0.362 0.241 0.638 0.759	3f0ba2e9	3f0dd290
+cubic 0.8 0.0 0.2 1.0	0	0
+cubic 0.8 0.0 0.2 1.0	3c800000	3907d89c
+cubic 0.8 0.0 0.2 1.0	3d000000	3a0a76d0
+cubic 0.8 0.0 0.2 1.0	3d400000	3a9ed53c
+cubic 0.8 0.0 0.2 1.0	3d800000	3b101e5e
+cubic 0.8 0.0 0.2 1.0	3da00000	3b65ec89
+cubic 0.8 0.0 0.2 1.0	3dc00000	3ba9224b
+cubic 0.8 0.0 0.2 1.0	3de00000	3beb5b5c
+cubic 0.8 0.0 0.2 1.0	3e000000	3c1d4010
+cubic 0.8 0.0 0.2 1.0	3e100000	3c4bc4be
+cubic 0.8 0.0 0.2 1.0	3e200000	3c80e3b7
+cubic 0.8 0.0 0.2 1.0	3e300000	3c9ff2cb
+cubic 0.8 0.0 0.2 1.0	3e400000	3cc368db
+cubic 0.8 0.0 0.2 1.0	3e500000	3cebab91
+cubic 0.8 0.0 0.2 1.0	3e600000	3d0c9cba
+cubic 0.8 0.0 0.2 1.0	3e700000	3d2646e7
+cubic 0.8 0.0 0.2 1.0	3e800000	3d432626
+cubic 0.8 0.0 0.2 1.0	3e880000	3d6397b5
+cubic 0.8 0.0 0.2 1.0	3e900000	3d840535
+cubic 0.8 0.0 0.2 1.0	3e980000	3d988197
+cubic 0.8 0.0 0.2 1.0	3ea00000	3daf91cb
+cubic 0.8 0.0 0.2 1.0	3ea80000	3dc9993c
+cubic 0.8 0.0 0.2 1.0	3eb00000	3de7142d
+cubic 0.8 0.0 0.2 1.0	3eb80000	3e04504e
+cubic 0.8 0.0 0.2 1.0	3ec00000	3e1785a7
+cubic 0.8 0.0 0.2 1.0	3ec80000	3e2db199
+cubic 0.8 0.0 0.2 1.0	3ed00000	3e478bb2
+cubic 0.8 0.0 0.2 1.0	3ed80000	3e661244
+cubic 0.8 0.0 0.2 1.0	3ee00000	3e85546d
+cubic 0.8 0.0 0.2 1.0	3ee80000	3e9ba644
+cubic 0.8 0.0 0.2 1.0	3ef00000	3eb73b3a
+cubic 0.8 0.0 0.2 1.0	3ef80000	3ed91398
+cubic 0.8 0.0 0.2 1.0	3f000000	3f000000
+cubic 0.8 0.0 0.2 1.0	3f040000	3f137633
+cubic 0.8 0.0 0.2 1.0	3f080000	3f24625f
+cubic 0.8 0.0 0.2 1.0	3f0c0000	3f322ce1
+cubic 0.8 0.0 0.2 1.0	3f100000	3f3d55cd
+cubic 0.8 0.0 0.2 1.0	3f140000	3f467b71
+cubic 0.8 0.0 0.2 1.0	3f180000	3f4e1d13
+cubic 0.8 0.0 0.2 1.0	3f1c0000	3f54939b
+cubic 0.8 0.0 0.2 1.0	3f200000	3f5a1e95
+cubic 0.8 0.0 0.2 1.0	3f240000	3f5eebeb
+cubic 0.8 0.0 0.2 1.0	3f280000	3f631d79
+cubic 0.8 0.0 0.2 1.0	3f2c0000	3f66ccd9
+cubic 0.8 0.0 0.2 1.0	3f300000	3f6a0dc7
+cubic 0.8 0.0 0.2 1.0	3f340000	3f6cefcd
+cubic 0.8 0.0 0.2 1.0	3f380000	3f6f7f59
+cubic 0.8 0.0 0.2 1.0	3f3c0000	3f71c685
+cubic 0.8 0.0 0.2 1.0	3f400000	3f73cd9f
+cubic 0.8 0.0 0.2 1.0	3f440000	3f759b92
+cubic 0.8 0.0 0.2 1.0	3f480000	3f773635
+cubic 0.8 0.0 0.2 1.0	3f4c0000	3f78a2a5
+cubic 0.8 0.0 0.2 1.0	3f500000	3f79e4ba
+cubic 0.8 0.0 0.2 1.0	3f540000	3f7b006a
+cubic 0.8 0.0 0.2 1.0	3f580000	3f7bf8e2
+cubic 0.8 0.0 0.2 1.0	3f5c0000	3f7cd0ec
+cubic 0.8 0.0 0.2 1.0	3f600000	3f7d8aff
+cubic 0.8 0.0 0.2 1.0	3f640000	3f7e294a
+cubic 0.8 0.0 0.2 1.0	3f680000	3f7eadbb
+cubic 0.8 0.0 0.2 1.0	3f6c0000	3f7f1a13
+cubic 0.8 0.0 0.2 1.0	3f700000	3f7f6fe1
+cubic 0.8 0.0 0.2 1.0	3f740000	3f7fb095
+cubic 0.8 0.0 0.2 1.0	3f780000	3f7fdd63
+cubic 0.8 0.0 0.2 1.0	3f7c0000	3f7ff782
+cubic 0.8 0.0 0.2 1.0	3f800000	3f800000
+cubic 0.8 0.0 0.2 1.0	3eba2e8c	3e094a9b
+cubic 0.8 0.0 0.2 1.0	3f3a2e8c	3f70c5d9
+cubic 0.8 0.0 0.2 1.0	3f68ba2e	3f7ec32d
+cubic 0.8 0.0 0.2 1.0	3f745d17	3f7fb575
+cubic 0.8 0.0 0.2 1.0	3f51745d	3f7a5027
+cubic 0.8 0.0 0.2 1.0	3f0ba2e9	3f310a4f
+cubic 0.0 0.0 1.0 1.0	0	0
+cubic 0.0 0.0 1.0 1.0	3c800000	3c7fe490
+cubic 0.0 0.0 1.0 1.0	3d000000	3d000192
+cubic 0.0 0.0 1.0 1.0	3d400000	3d400026
+cubic 0.0 0.0 1.0 1.0	3d800000	3d800002
+cubic 0.0 0.0 1.0 1.0	3da00000	3da00001
+cubic 0.0 0.0 1.0 1.0	3dc00000	3dc00000
+cubic 0.0 0.0 1.0 1.0	3de00000	3de002bd
+cubic 0.0 0.0 1.0 1.0	3e000000	3e000096
+cubic 0.0 0.0 1.0 1.0	3e100000	3e100040
+cubic 0.0 0.0 1.0 1.0	3e200000	3e20001b
+cubic 0.0 0.0 1.0 1.0	3e300000	3e30000b
+cubic 0.0 0.0 1.0 1.0	3e400000	3e400003
+cubic 0.0 0.0 1.0 1.0	3e500000	3e500002
+cubic 0.0 0.0 1.0 1.0	3e600000	3e600002
+cubic 0.0 0.0 1.0 1.0	3e700000	3e700000
+cubic 0.0 0.0 1.0 1.0	3e800000	3e7ffffe
+cubic 0.0 0.0 1.0 1.0	3e880000	3e87ffff
+cubic 0.0 0.0 1.0 1.0	3e900000	3e900000
+cubic 0.0 0.0 1.0 1.0	3e980000	3e980000
+cubic 0.0 0.0 1.0 1.0	3ea00000	3ea000c3
+cubic 0.0 0.0 1.0 1.0	3ea80000	3ea80069
+cubic 0.0 0.0 1.0 1.0	3eb00000	3eb00036
+cubic 0.0 0.0 1.0 1.0	3eb80000	3eb8001a
+cubic 0.0 0.0 1.0 1.0	3ec00000	3ec0000b
+cubic 0.0 0.0 1.0 1.0	3ec80000	3ec80005
+cubic 0.0 0.0 1.0 1.0	3ed00000	3ed00001
+cubic 0.0 0.0 1.0 1.0	3ed80000	3ed7fffe
+cubic 0.0 0.0 1.0 1.0	3ee00000	3ee00001
+cubic 0.0 0.0 1.0 1.0	3ee80000	3ee80000
+cubic 0.0 0.0 1.0 1.0	3ef00000	3ef00000
+cubic 0.0 0.0 1.0 1.0	3ef80000	3ef8004c
+cubic 0.0 0.0 1.0 1.0	3f000000	3f000000
+cubic 0.0 0.0 1.0 1.0	3f040000	3f03ffdb
+cubic 0.0 0.0 1.0 1.0	3f080000	3f080000
+cubic 0.0 0.0 1.0 1.0	3f0c0000	3f0c0000
+cubic 0.0 0.0 1.0 1.0	3f100000	3f100000
+cubic 0.0 0.0 1.0 1.0	3f140000	3f140001
+cubic 0.0 0.0 1.0 1.0	3f180000	3f180000
+cubic 0.0 0.0 1.0 1.0	3f1c0000	3f1bfffd
+cubic 0.0 0.0 1.0 1.0	3f200000	3f1ffffb
+cubic 0.0 0.0 1.0 1.0	3f240000	3f23fff4
+cubic 0.0 0.0 1.0 1.0	3f280000	3f27ffe5
+cubic 0.0 0.0 1.0 1.0	3f2c0000	3f2bffcc
+cubic 0.0 0.0 1.0 1.0	3f300000	3f2fff9d
+cubic 0.0 0.0 1.0 1.0	3f340000	3f340000
+cubic 0.0 0.0 1.0 1.0	3f380000	3f380000
+cubic 0.0 0.0 1.0 1.0	3f3c0000	3f3c0000
+cubic 0.0 0.0 1.0 1.0	3f400000	3f400001
+cubic 0.0 0.0 1.0 1.0	3f440000	3f440001
+cubic 0.0 0.0 1.0 1.0	3f480000	3f480000
+cubic 0.0 0.0 1.0 1.0	3f4c0000	3f4c0000
+cubic 0.0 0.0 1.0 1.0	3f500000	3f4fffff
+cubic 0.0 0.0 1.0 1.0	3f540000	3f53fffd
+cubic 0.0 0.0 1.0 1.0	3f580000	3f57fffa
+cubic 0.0 0.0 1.0 1.0	3f5c0000	3f5bffef
+cubic 0.0 0.0 1.0 1.0	3f600000	3f5fffd9
+cubic 0.0 0.0 1.0 1.0	3f640000	3f63ffa8
+cubic 0.0 0.0 1.0 1.0	3f680000	3f680001
+cubic 0.0 0.0 1.0 1.0	3f6c0000	3f6bffff
+cubic 0.0 0.0 1.0 1.0	3f700000	3f700000
+cubic 0.0 0.0 1.0 1.0	3f740000	3f73fffd
+cubic 0.0 0.0 1.0 1.0	3f780000	3f77ffe7
+cubic 0.0 0.0 1.0 1.0	3f7c0000	3f7c006f
+cubic 0.0 0.0 1.0 1.0	3f800000	3f800000
+cubic 0.0 0.0 1.0 1.0	3eba2e8c	3eba2e9f
+cubic 0.0 0.0 1.0 1.0	3f3a2e8c	3f3a2e8c
+cubic 0.0 0.0 1.0 1.0	3f68ba2e	3f68ba2d
+cubic 0.0 0.0 1.0 1.0	3f745d17	3f745d15
+cubic 0.0 0.0 1.0 1.0	3f51745d	3f51745c
+cubic 0.0 0.0 1.0 1.0	3f0ba2e9	3f0ba2ea

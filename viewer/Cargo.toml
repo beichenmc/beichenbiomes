@@ -1,0 +1,34 @@
+[package]
+name = "beichenbiomes"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "BeichenBiomes — native OpenGL 3D & 2D seed viewer and Vulkan GPU seed finder powered by exact Minecraft 26.4 worldgen"
+
+[[bin]]
+name = "beichenbiomes"
+path = "src/main.rs"
+
+[features]
+default = ["gpu", "bank"]
+# Vulkan Compute (wgpu/WGSL) GPU-accelerated exact Vanilla 26.4 seed finder.
+gpu = ["beichen-seedmap/gpu"]
+# Optional remote Seed Bank browser & Discord OAuth loopback client.
+bank = ["beichen-seedmap/bank"]
+# Opt-in build-time AOT vanilla noise transpiler (off by default for zero-asset builds).
+vanilla-aot = ["beichen-seedmap/vanilla-aot"]
+
+[dependencies]
+beichen-seedmap = { path = "../crates/beichen-seedmap" }
+beichen-vanilla-extract = { path = "../crates/vanilla-extract" }
+eframe = { version = "0.31", default-features = false, features = ["default_fonts", "glow"] }
+egui = "0.31"
+flate2 = "1"
+image = { version = "0.25", default-features = false, features = ["png"] }
+rayon = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+eframe = { version = "0.31", default-features = false, features = ["default_fonts", "glow", "x11", "wayland"] }

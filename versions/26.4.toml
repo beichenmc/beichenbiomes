@@ -1,0 +1,12 @@
+# Pinned vanilla server release (Minecraft 26.4 GA).
+# Consumed by `cargo run -p beichen-vanilla-extract -- extract --accept-eula --version 26.4`.
+# Sources: server_jar_url/sha1 = `downloads.server` of the official 26.4 release manifest;
+# protocol, world, packs and java = the jar's `version.json`.
+id = "26.4"
+server_jar_url = "https://piston-data.mojang.com/v1/objects/61082a6d523bb729ae1e775a0c3c74bdee576c27/server.jar"
+server_jar_sha1 = "61082a6d523bb729ae1e775a0c3c74bdee576c27"
+protocol = 778
+world_version = 5136
+pack_resource = "104.0"
+pack_data = "129.0"
+java_major = 25

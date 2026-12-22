@@ -1,0 +1,17 @@
+[package]
+name = "beichen-fault"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Panic policy: a panic aborts the process unless it crosses an explicit recovery boundary."
+
+[lib]
+name = "beichen_fault"
+path = "src/lib.rs"
+[features]
+default = []
+tokio = ["dep:tokio"]
+
+[dependencies]
+tokio = { workspace = true, optional = true }

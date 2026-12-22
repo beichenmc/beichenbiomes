@@ -1,0 +1,53 @@
+[workspace]
+resolver = "3"
+members = ["viewer", "crates/*"]
+default-members = ["viewer", "crates/beichen-seedmap"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+license = "GPL-3.0-only"
+publish = false
+homepage = "https://beichen.uhce.top/biomes"
+repository = "https://github.com/beichenmc/beichenbiomes"
+
+[workspace.dependencies]
+mc-nbt = { path = "crates/nbt" }
+mc-protocol = { path = "crates/protocol" }
+mc-data = { path = "crates/data" }
+beichen-replay = { path = "crates/replay-rec" }
+mc-world = { path = "crates/world" }
+mc-loot = { path = "crates/loot" }
+mc-random = { path = "crates/random" }
+mc-worldgen = { path = "crates/worldgen" }
+beichen-vanilla-extract = { path = "crates/vanilla-extract" }
+libm = "0.2.16"
+
+anyhow = "1"
+thiserror = "2"
+bytes = "1"
+flate2 = { version = "1", default-features = false, features = ["zlib-rs"] }
+libdeflater = "1"
+lz4_flex = "0.11"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v3", "v4"] }
+indexmap = "2"
+rustc-hash = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tokio = { version = "1", features = ["rt", "rt-multi-thread", "net", "time", "sync", "io-util", "io-std", "macros", "signal", "parking_lot"] }
+parking_lot = "0.12"
+crossbeam-channel = "0.5"
+rand = "0.9"
+rayon = "1"
+bumpalo = "3"
+mimalloc = "0.1.52"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 16
+strip = "symbols"
+panic = "unwind"

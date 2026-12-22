@@ -1,0 +1,11 @@
+# Pinned vanilla server release. Consumed by `cargo xtask version fetch|activate`.
+# Sources: server_jar_url/sha1 = `downloads.server` of the piston package json
+# (`.vanilla-26.2/vurl.txt`); protocol, world, packs and java = `.vanilla-26.2/version.json`.
+id = "26.2"
+server_jar_url = "https://piston-data.mojang.com/v1/objects/823e2250d24b3ddac457a60c92a6a941943fcd6a/server.jar"
+server_jar_sha1 = "823e2250d24b3ddac457a60c92a6a941943fcd6a"
+protocol = 776
+world_version = 4903
+pack_resource = "88.0"
+pack_data = "107.1"
+java_major = 25

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=BeichenBiomes
+Comment=Exact Minecraft 26.4 3D & 2D Seed Viewer and Vulkan GPU Seed Finder
+Exec=beichenbiomes
+Terminal=false
+Categories=Game;Utility;Graphics;
+Keywords=minecraft;seed;biomes;map;3d;viewer;

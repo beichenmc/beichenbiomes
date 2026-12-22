@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BeichenMC profile</title>
+<style>
+:root {
+  --bg: #f6f6f7; --fg: #1f2328; --muted: #6a737d; --border: #d8dbdf;
+  --card: #ffffff; --bar: #c9d9f0; --bar-fill: #4f7ec2; --hl: #fff3bf;
+  --row-hover: #eef1f4; --thead: #eceff1; --code: #0b62a4;
+  --flame-text: #1f2328;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171a; --fg: #d6d9dd; --muted: #8a9199; --border: #30363c;
+    --card: #1c2024; --bar: #2b3947; --bar-fill: #6d9bdd; --hl: #5b4d00;
+    --row-hover: #23282d; --thead: #24292e; --code: #8fc3ef;
+    --flame-text: #10130f;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+       font: 13px/1.45 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+a { color: var(--code); }
+.page { max-width: 1400px; margin: 0 auto; padding: 12px 16px 60px; }
+h1 { font-size: 17px; margin: 0; }
+h2 { font-size: 14px; margin: 22px 0 8px; }
+h3 { font-size: 13px; margin: 12px 0 6px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 6px;
+        padding: 12px 14px; margin-bottom: 12px; }
+#header .facts { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 8px; }
+#header .fact { overflow-wrap: anywhere; }
+#plugins, #phases { overflow-x: auto; }
+#header .fact b { color: var(--muted); font-weight: 600; margin-right: 4px; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+           margin: 4px 0 10px; }
+.tabs { display: inline-flex; border: 1px solid var(--border); border-radius: 6px;
+        overflow: hidden; }
+.tabs button { border: 0; background: var(--card); color: var(--fg);
+               padding: 6px 14px; cursor: pointer; font-size: 13px; }
+.tabs button.on { background: var(--bar-fill); color: #fff; }
+.tabs button:not(.on):hover { background: var(--row-hover); }
+input[type=search], select { background: var(--card); color: var(--fg);
+  border: 1px solid var(--border); border-radius: 6px; padding: 5px 9px; font-size: 13px; }
+input[type=search] { width: 260px; }
+.view { display: none; }
+.view.on { display: block; }
+/* tree rows */
+.rows { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 12px; }
+.rrow { display: flex; align-items: center; gap: 6px; padding: 1px 4px 1px 0;
+        border-radius: 3px; cursor: default; min-height: 20px; }
+.rrow:hover { background: var(--row-hover); }
+.tg { width: 14px; flex: 0 0 14px; text-align: center; color: var(--muted);
+      cursor: pointer; user-select: none; }
+.tg.leaf { color: transparent; cursor: default; }
+.bar { width: 150px; flex: 0 0 150px; height: 10px; background: var(--bar);
+       border-radius: 2px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--bar-fill); }
+.pct { width: 52px; flex: 0 0 52px; text-align: right; color: var(--muted); }
+.fname { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+         color: var(--code); }
+.fname.selfmatch { background: var(--hl); color: var(--fg); border-radius: 2px; }
+.rval { flex: 0 0 auto; color: var(--muted); white-space: nowrap; }
+.kids { display: block; }
+.note { color: var(--muted); padding: 6px 0; font-size: 12px; }
+/* tables */
+table.tbl { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+.tbl th, .tbl td { border: 1px solid var(--border); padding: 4px 8px;
+                   text-align: right; }
+.tbl th { background: var(--thead); font-weight: 600; }
+.tbl td:first-child, .tbl th:first-child { text-align: left; }
+.tbl td.l { text-align: left; }
+/* timeline */
+#timeline-wrap { position: relative; }
+#timeline { width: 100%; display: block; cursor: crosshair; }
+#spike-detail { margin-top: 8px; }
+.spike-meta { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 4px 0 8px;
+              font-size: 12.5px; }
+.spike-meta b { color: var(--muted); font-weight: 600; margin-right: 4px; }
+/* flame */
+#flame-wrap { overflow-x: auto; }
+#flame { display: block; }
+#flame-reset { margin: 4px 0 6px; }
+.btn { background: var(--card); color: var(--fg); border: 1px solid var(--border);
+       border-radius: 5px; padding: 4px 10px; cursor: pointer; font-size: 12.5px; }
+.btn:hover { background: var(--row-hover); }
+/* tooltip */
+#tip { position: fixed; z-index: 99; pointer-events: none; display: none;
+       background: var(--card); color: var(--fg); border: 1px solid var(--border);
+       border-radius: 5px; padding: 6px 9px; font-size: 12px;
+       box-shadow: 0 2px 8px rgba(0,0,0,.25); max-width: 520px; }
+#tip .tname { color: var(--code); font-family: ui-monospace, Menlo, Consolas, monospace;
+              word-break: break-all; }
+#err { color: #b5482f; padding: 8px 0; display: none; white-space: pre-wrap; }
+.sect-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.sect-head .hint { color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<!--BEICHEN_PROFILE_DATA-->
+<div class="page">
+  <div class="card" id="header">
+    <h1 id="title">BeichenMC profile</h1>
+    <div class="facts" id="facts"></div>
+  </div>
+
+  <div id="err"></div>
+
+  <div class="toolbar">
+    <div class="tabs" id="tabs">
+      <button data-v="all" class="on">Tree</button>
+      <button data-v="flat">Flat</button>
+      <button data-v="sources">Sources</button>
+      <button data-v="flame">Flame</button>
+    </div>
+    <select id="thread-sel" title="Thread"></select>
+    <select id="flat-mode" class="flatonly" title="Flat direction">
+      <option value="top">top-down</option>
+      <option value="bottom">bottom-up</option>
+    </select>
+    <select id="flat-sort" class="flatonly" title="Flat sort">
+      <option value="total">sort: total</option>
+      <option value="self">sort: self</option>
+    </select>
+    <select id="src-mode" class="srconly" title="Sources layout">
+      <option value="merged">merged</option>
+      <option value="separate">separate</option>
+    </select>
+    <input type="search" id="search" placeholder="Search frames… (substring or /regex/)">
+    <span class="note" id="search-note"></span>
+  </div>
+
+  <div class="card view on" id="v-all"></div>
+  <div class="card view" id="v-flat"></div>
+  <div class="card view" id="v-sources"></div>
+  <div class="card view" id="v-flame">
+    <button class="btn" id="flame-reset">Reset zoom</button>
+    <div id="flame-wrap"><canvas id="flame"></canvas></div>
+    <div class="note" id="flame-note">Click a frame to zoom · hover for name and ms · search highlights matching frames</div>
+  </div>
+
+  <h2>Tick timeline <span class="hint" id="tl-hint"></span></h2>
+  <div class="card" id="timeline-wrap">
+    <canvas id="timeline"></canvas>
+    <div id="spike-detail"></div>
+  </div>
+
+  <h2>Phases</h2>
+  <div class="card"><div id="phases"></div></div>
+
+  <h2>Plugins</h2>
+  <div class="card"><div id="plugins"></div></div>
+</div>
+<div id="tip"></div>
+<script>
+"use strict";
+/* ---------------- data ---------------- */
+let DATA = null;
+let STRINGS = [], SOURCES = [], FRAME_SRC = [];
+let INTERVAL_US = 1000, THREADS = [];
+let activeTick = null;
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g,
+  c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtInt = n => Math.round(n).toLocaleString("en-US");
+const fmtMs = n => (n >= 100 ? n.toFixed(1) : n.toFixed(2)) + " ms";
+const sToMs = n => n * INTERVAL_US / 1000;
+
+function nameOf(node) { return node[0] < 0 ? "all threads" : (STRINGS[node[0]] || ("#" + node[0])); }
+function sourceOf(node) {
+  const si = FRAME_SRC[node[0]];
+  return (si == null) ? "unknown" : (SOURCES[si] || "unknown");
+}
+function kidsOf(node) { return node[3]; }
+
+function loadData(d) {
+  DATA = d;
+  STRINGS = d.strings || [];
+  SOURCES = d.sources || [];
+  FRAME_SRC = d.frame_source || [];
+  INTERVAL_US = (d.meta && d.meta.interval_us) || 1000;
+  // `threads[].tree` is a forest (one node per outermost frame); the views
+  // walk a single root node, so a forest of several roots gets a synthetic
+  // root (index -1).
+  THREADS = (d.threads || []).map(t => {
+    const f = t.tree;
+    if (!Array.isArray(f) || (f.length && !Array.isArray(f[0]))) return t;
+    const tree = f.length === 1 ? f[0] : [-1, 0, f.reduce((s, n) => s + n[2], 0), f];
+    return Object.assign({}, t, { tree });
+  });
+  // Wall-clock sampling includes inter-tick sleep. Start on the active
+  // subtree when symbols permit; the full thread trees remain selectable.
+  const tick = THREADS.find(t => t.name === "tick");
+  const pending = tick && tick.tree ? [tick.tree] : [];
+  const roots = [];
+  while (pending.length) {
+    const node = pending.pop();
+    if (/(?:^|::|<)Server>?::tick(?:::h[0-9a-f]+)?$/.test(nameOf(node))) roots.push(node);
+    else for (const child of kidsOf(node)) pending.push(child);
+  }
+  activeTick = roots.length ? mergeThreads(roots) : null;
+  renderAll();
+}
+
+/* ---------------- tooltip ---------------- */
+const tip = $("#tip");
+function showTip(html, x, y) {
+  tip.innerHTML = html;
+  tip.style.display = "block";
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.min(x + 14, innerWidth - w - 8) + "px";
+  tip.style.top = Math.min(y + 14, innerHeight - h - 8) + "px";
+}
+function hideTip() { tip.style.display = "none"; }
+document.addEventListener("mouseleave", hideTip);
+
+/* ---------------- search ---------------- */
+let searchRe = null, searchMemo = new WeakMap();
+function compileSearch(q) {
+  q = q.trim();
+  if (!q) { searchRe = null; searchMemo = new WeakMap(); $("#search-note").textContent = ""; return; }
+  try {
+    searchRe = (q.length > 2 && q[0] === "/" && q[q.length - 1] === "/")
+      ? new RegExp(q.slice(1, -1), "i") : new RegExp(escapeRe(q), "i");
+  } catch (e) { searchRe = new RegExp(escapeRe(q), "i"); }
+  searchMemo = new WeakMap();
+}
+function escapeRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+function nodeMatch(n) { return searchRe && searchRe.test(nameOf(n)); }
+function hits(n) { // n or any descendant matches; memoized per query
+  let v = searchMemo.get(n);
+  if (v !== undefined) return v;
+  v = nodeMatch(n) ? 1 : 0;
+  if (!v) {
+    const st = kidsOf(n).slice();
+    while (st.length) { if (hits(st.pop())) { v = 1; break; } }
+  }
+  searchMemo.set(n, v);
+  return v;
+}
+
+/* ---------------- generic expandable rows ---------------- */
+/* item = {label, self, total, kids(), path, val?, name} */
+const ROW_CAP = 4000;
+function makeRow(item, depth, base, expSet, kidsFn, renderKids) {
+  const row = document.createElement("div");
+  row.className = "rrow";
+  row.style.paddingLeft = (depth * 16 + 4) + "px";
+  const kids = kidsFn(item);
+  const hasKids = kids && kids.length > 0;
+  const open = searchRe ? true : expSet.has(item.path);
+
+  const tg = document.createElement("span");
+  tg.className = "tg" + (hasKids ? "" : " leaf");
+  tg.textContent = hasKids ? (open ? "▾" : "▸") : "·";
+  row.appendChild(tg);
+
+  const bar = document.createElement("span");
+  bar.className = "bar";
+  const fill = document.createElement("i");
+  const pct = base > 0 ? item.total / base : 0;
+  fill.style.width = Math.min(100, pct * 100) + "%";
+  bar.appendChild(fill);
+  row.appendChild(bar);
+
+  const pe = document.createElement("span");
+  pe.className = "pct";
+  pe.textContent = (pct * 100).toFixed(1) + "%";
+  row.appendChild(pe);
+
+  const ne = document.createElement("span");
+  ne.className = "fname" + (item.name !== undefined && searchRe && searchRe.test(item.name) ? " selfmatch" : "");
+  ne.textContent = item.label;
+  row.appendChild(ne);
+
+  const ve = document.createElement("span");
+  ve.className = "rval";
+  ve.textContent = item.val !== undefined ? item.val
+    : fmtMs(sToMs(item.total)) + " total · " + fmtMs(sToMs(item.self)) + " self sampled wall";
+  row.appendChild(ve);
+
+  let box = null;
+  if (hasKids && open) {
+    box = document.createElement("div");
+    box.className = "kids";
+    renderKids(kids, depth + 1, box);
+    row._box = box;
+  }
+  if (hasKids) {
+    tg.addEventListener("click", () => {
+      if (row._box) { row._box.remove(); row._box = null; tg.textContent = "▸"; expSet.delete(item.path); }
+      else {
+        box = document.createElement("div");
+        box.className = "kids";
+        renderKids(kids, depth + 1, box);
+        row.after(box);
+        row._box = box;
+        tg.textContent = "▾";
+        expSet.add(item.path);
+      }
+    });
+  }
+  return row;
+}
+
+/* Renders items into container; lazy: collapsed subtrees are never materialized. */
+function renderExpRows(container, items, kidsFn, expSet, opts) {
+  opts = opts || {};
+  const base = opts.base || 1;
+  let emitted = 0;
+  const renderKids = (kids, depth, parent) => {
+    for (const it of kids) {
+      if (emitted >= ROW_CAP) {
+        const note = document.createElement("div");
+        note.className = "note";
+        note.textContent = "… output truncated at " + fmtInt(ROW_CAP) + " rows; narrow the search.";
+        parent.appendChild(note);
+        return;
+      }
+      if (searchRe) {
+        const ok = it.node ? hits(it.node)
+          : (it.keepWhenSearching || (it.name !== undefined && searchRe.test(it.name)));
+        if (!ok) continue;
+      }
+      const row = makeRow(it, depth, base, expSet, kidsFn, renderKids);
+      parent.appendChild(row);
+      if (row._box) parent.appendChild(row._box);
+      emitted++;
+    }
+  };
+  renderKids(items, 0, container);
+}
+
+/* Expansion keys are index paths (…/0/3/2) so they stay unique and stable
+   across renders and data refreshes. */
+function nodeItemFactory(pathPrefix) {
+  function nodeItem(n, i, parentPath) {
+    const path = (parentPath !== undefined ? parentPath : pathPrefix) + "/" + i;
+    return {
+      node: n,
+      label: nameOf(n),
+      name: nameOf(n),
+      self: n[1],
+      total: n[2],
+      path,
+      kids() { return n[3].map((c, ci) => nodeItem(c, ci, path)); }
+    };
+  }
+  return nodeItem;
+}
+
+/* ---------------- header ---------------- */
+function renderHeader(d) {
+  const m = d.meta || {};
+  $("#title").textContent = "BeichenMC profile — " + (m.id || "");
+  const f = [];
+  const add = (k, v) => { if (v !== undefined && v !== null && v !== "") f.push([k, v]); };
+  add("server", (m.server_sha || "?") + " · MC " + (m.mc_version || "?"));
+  add("started", m.started_utc);
+  add("duration", m.duration_ms != null ? fmtMs(m.duration_ms) : null);
+  add("interval", m.interval_us != null ? (m.interval_us / 1000).toFixed(1) + " ms" : null);
+  add("sampling", m.interval_us != null ? "wall-clock · sampled ms is wall time, not CPU" : null);
+  add("players", m.players);
+  add("entities", m.entities != null ? fmtInt(m.entities) : null);
+  add("chunks", m.chunks_loaded != null ? fmtInt(m.chunks_loaded) : null);
+  add("view/sim dist", m.view_distance != null ? m.view_distance + "/" + m.simulation_distance : null);
+  add("base", m.base);
+  const t = d.tps || {};
+  add("TPS", t.s1 != null ? t.s1.toFixed(2) + " (1s) · " + t.s5.toFixed(2) + " (5s) · " + t.m1.toFixed(2) + " (1m)" : null);
+  const ms = d.mspt || {};
+  add("MSPT", ms.min != null
+    ? ms.min.toFixed(1) + " / " + ms.median.toFixed(1) + " / " + ms.p95.toFixed(1) + " / " + ms.max.toFixed(1)
+      + " (min/med/p95/max)" : null);
+  if (m.host) add("host", m.host.cpu_model + " · " + m.host.cores + " cores · " + fmtInt(m.host.mem_total_mb) + " MiB");
+  add("rss", m.rss_mb != null ? fmtInt(m.rss_mb) + " MiB" : null);
+  add("threads", m.threads);
+  add("symbols", m.symbols);
+  add("dropped", m.dropped_samples);
+  add("truncated", m.truncated_stacks_pct != null ? m.truncated_stacks_pct + "%" : null);
+  add("comment", m.comment);
+  if (m.plugins && m.plugins.length)
+    add("plugins", m.plugins.map(p => p.name + " (" + (p.wasm_bytes / 1048576).toFixed(1) + " MiB wasm)").join(", "));
+  $("#facts").innerHTML = f.map(([k, v]) =>
+    '<span class="fact"><b>' + esc(k) + "</b>" + esc(v) + "</span>").join("");
+}
+
+/* ---------------- aggregation helpers ---------------- */
+/* bottom-up: for each node, every distinct ancestor name on the path gets this
+   node's self samples credited as "self from below". */
+function bottomUp(root) {
+  const map = new Map(); // name -> {name, self, kids: Map name->total}
+  const pathSet = new Set();
+  const stack = [[root, []]];
+  while (stack.length) {
+    const [n, path] = stack.pop();
+    const nm = nameOf(n);
+    path.push(nm);
+    if (n[1] > 0) {
+      pathSet.clear();
+      let e = map.get(nm);
+      if (!e) { e = { name: nm, self: 0, total: 0, kids: new Map() }; map.set(nm, e); }
+      e.self += n[1]; e.total += n[1];
+      for (const anc of path) {
+        if (anc === nm || pathSet.has(anc)) continue;
+        pathSet.add(anc);
+        e.kids.set(anc, (e.kids.get(anc) || 0) + n[1]);
+      }
+    }
+    for (const c of n[3]) stack.push([c, path.slice()]);
+  }
+  return map;
+}
+
+function topDown(root) {
+  const map = new Map(); // name -> {self, total}
+  const stack = [root];
+  while (stack.length) {
+    const n = stack.pop();
+    const nm = nameOf(n);
+    let e = map.get(nm);
+    if (!e) { e = { self: 0, total: 0 }; map.set(nm, e); }
+    e.self += n[1]; e.total += n[2];
+    for (const c of n[3]) stack.push(c);
+  }
+  return map;
+}
+
+function mergeThreads(roots) {
+  if (roots.length === 1) return roots[0];
+  let self = 0, tot = 0;
+  for (const r of roots) { self += r[1]; tot += r[2]; }
+  return [-1, self, tot, roots];
+}
+
+function selectedRoot() {
+  const sel = $("#thread-sel").value;
+  if (sel === "__active") return activeTick;
+  const roots = THREADS.map(t => t.tree).filter(Boolean);
+  if (sel === "__all") return roots.length ? mergeThreads(roots) : null;
+  const th = THREADS.find(t => t.name === sel);
+  return th ? th.tree : (roots.length ? mergeThreads(roots) : null);
+}
+
+/* ---------------- views ---------------- */
+const expanded = { all: new Set(), flat: new Set(), src: new Set(), spike: new Set() };
+
+function renderAll() {
+  renderHeader(DATA);
+  renderThreadSel();
+  renderAllView();
+  renderFlatView();
+  renderSourcesView();
+  drawFlame();
+  drawTimeline();
+  renderPhases();
+  renderPlugins();
+  updateToolbarVis();
+}
+
+let threadSelBuilt = false;
+function renderThreadSel() {
+  const sel = $("#thread-sel");
+  const prev = sel.value;
+  sel.innerHTML = "";
+  if (activeTick) sel.add(new Option("Active tick · " + fmtInt(activeTick[2]) + " samples", "__active"));
+  sel.add(new Option("All threads", "__all"));
+  for (const t of THREADS) {
+    const o = document.createElement("option");
+    o.value = t.name;
+    o.textContent = t.name + " (tid " + t.tid + ", " + fmtInt(t.samples) + " samples)";
+    sel.appendChild(o);
+  }
+  if (!threadSelBuilt || !Array.from(sel.options).some(o => o.value === prev)) {
+    const tick = THREADS.find(t => t.name === "tick");
+    sel.value = activeTick ? "__active" : tick ? "tick" : "__all";
+    threadSelBuilt = true;
+  } else sel.value = prev;
+}
+
+const allInit = new Set();
+function renderAllView() {
+  const el = $("#v-all");
+  el.innerHTML = "";
+  const sel = $("#thread-sel").value;
+  const trees = sel === "__all" ? THREADS : sel === "__active"
+    ? [{name: "Active tick", tree: activeTick, tid: null}]
+    : THREADS.filter(t => t.name === sel);
+  for (const t of trees) {
+    const h = document.createElement("h3");
+    const samples = t.samples ?? t.tree[2];
+    h.textContent = (t.tid == null ? t.name : "thread " + t.name + " · tid " + t.tid)
+      + " · " + fmtInt(samples) + " samples · " + fmtMs(sToMs(samples)) + " sampled wall (not CPU)";
+    el.appendChild(h);
+    if (!t.tree) continue;
+    const box = document.createElement("div");
+    box.className = "rows";
+    el.appendChild(box);
+    const prefix = "all/" + t.name;
+    const mk = nodeItemFactory(prefix);
+    // initial expansion: root plus children with ≥1% of thread total, capped —
+    // once per thread; afterwards the user's expand/collapse state is kept.
+    const expSet = expanded.all;
+    if (!allInit.has(t.name)) {
+      allInit.add(t.name);
+      const cap = 120; let n = 0;
+      const st = [[t.tree, 0, prefix]];
+      while (st.length && n < cap) {
+        const [node, d, p] = st.pop();
+        expSet.add(p);
+        n++;
+        if (d < 2) node[3].forEach((c, ci) => {
+          if (c[2] >= t.tree[2] * 0.01) st.push([c, d + 1, p + "/" + ci]);
+        });
+      }
+    }
+    renderExpRows(box, [mk(t.tree, 0)], it => it.kids(), expSet, { base: t.tree[2] });
+  }
+  if (!THREADS.length) el.innerHTML = '<div class="note">no thread data</div>';
+}
+
+function renderFlatView() {
+  const el = $("#v-flat");
+  el.innerHTML = "";
+  const root = selectedRoot();
+  if (!root) { el.innerHTML = '<div class="note">no data</div>'; return; }
+  const mode = $("#flat-mode").value, sort = $("#flat-sort").value;
+  const box = document.createElement("div");
+  box.className = "rows";
+  el.appendChild(box);
+  const expSet = expanded.flat; expSet.clear();
+
+  if (mode === "top") {
+    const agg = topDown(root);
+    const list = [...agg.entries()]
+      .map(([name, e]) => ({
+        label: name, name, self: e.self, total: e.total,
+        path: "flat/top/" + name, kids: () => []
+      }))
+      .sort((a, b) => b[sort] - a[sort])
+      .slice(0, 250);
+    renderExpRows(box, list, it => it.kids(), expSet, { base: root[2] });
+  } else {
+    const agg = bottomUp(root);
+    const mkItem = (name, self, kidsMap) => ({
+      label: name, name, self, total: self,
+      path: "flat/bot/" + name,
+      kids: () => [...kidsMap.entries()]
+        .sort((a, b) => b[1] - a[1]).slice(0, 100)
+        .map(([cn, ct]) => ({
+          label: cn + "  (calls into it)",
+          name: cn, self: 0, total: ct, path: "flat/bot/" + name + "/" + cn,
+          kids: () => []
+        }))
+    });
+    const list = [...agg.values()]
+      .sort((a, b) => b.self - a.self)
+      .slice(0, 250)
+      .map(e => mkItem(e.name, e.self, e.kids));
+    renderExpRows(box, list, it => it.kids(), expSet, { base: root[2] });
+  }
+}
+
+function renderSourcesView() {
+  const el = $("#v-sources");
+  el.innerHTML = "";
+  const root = selectedRoot();
+  if (!root) { el.innerHTML = '<div class="note">no data</div>'; return; }
+  const mode = $("#src-mode").value;
+  // per-source aggregation: source -> {self, total, frames: Map name->{self,total}}
+  // A total counts a sample once per source (and once per frame): only the
+  // outermost node of a source/frame on each stack adds its total, so nested
+  // and recursive occurrences do not push a source past 100 %.
+  const bySrc = new Map();
+  const onPathSrc = new Map(), onPathName = new Map();
+  const bump = (m, k, d) => { const v = (m.get(k) || 0) + d; if (v) m.set(k, v); else m.delete(k); };
+  const stack = [[root, false]];
+  while (stack.length) {
+    const [n, leaving] = stack.pop();
+    const s = sourceOf(n), nm = nameOf(n);
+    if (leaving) { bump(onPathSrc, s, -1); bump(onPathName, s + "\u0000" + nm, -1); continue; }
+    let e = bySrc.get(s);
+    if (!e) { e = { self: 0, total: 0, frames: new Map() }; bySrc.set(s, e); }
+    e.self += n[1];
+    if (!onPathSrc.has(s)) e.total += n[2];
+    let f = e.frames.get(nm);
+    if (!f) { f = { self: 0, total: 0 }; e.frames.set(nm, f); }
+    f.self += n[1];
+    if (!onPathName.has(s + "\u0000" + nm)) f.total += n[2];
+    bump(onPathSrc, s, 1); bump(onPathName, s + "\u0000" + nm, 1);
+    stack.push([n, true]);
+    for (const c of n[3]) stack.push([c, false]);
+  }
+  const box = document.createElement("div");
+  box.className = "rows";
+  el.appendChild(box);
+  const expSet = expanded.src; expSet.clear();
+
+  const srcList = [...bySrc.entries()].sort((a, b) => b[1].total - a[1].total);
+  if (mode === "merged") {
+    const items = srcList.map(([s, e]) => ({
+      label: s, name: s, self: e.self, total: e.total,
+      path: "src/m/" + s, keepWhenSearching: true,
+      kids: () => [...e.frames.entries()]
+        .sort((a, b) => b[1].total - a[1].total).slice(0, 100)
+        .map(([fn, fe]) => ({ label: fn, name: fn, self: fe.self, total: fe.total,
+                              path: "src/m/" + s + "/" + fn, kids: () => [] }))
+    }));
+    renderExpRows(box, items, it => it.kids(), expSet, { base: root[2] });
+  } else {
+    for (const [s, e] of srcList) {
+      const h = document.createElement("h3");
+      h.textContent = s + " · " + (root[2] ? (e.total / root[2] * 100).toFixed(1) : 0)
+        + "% · " + fmtMs(sToMs(e.total)) + " total · " + fmtMs(sToMs(e.self)) + " self sampled wall";
+      el.insertBefore(h, box);
+      const rows = [...e.frames.entries()]
+        .sort((a, b) => b[1].total - a[1].total).slice(0, 100)
+        .map(([fn, fe]) => ({ label: fn, name: fn, self: fe.self, total: fe.total,
+                              path: "src/s/" + s + "/" + fn, kids: () => [] }));
+      renderExpRows(box, rows, it => it.kids(), expSet, { base: root[2] });
+    }
+  }
+}
+
+/* ---------------- flame ---------------- */
+const FLAME_H = 18, FLAME_PAD = 2;
+let flameRoot = null, flameRects = [];
+
+function flameColor(name) {
+  let h = 0;
+  for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
+  return "hsl(" + (h % 360) + ",55%,68%)";
+}
+function drawFlame() {
+  const cv = $("#flame");
+  const ctx = cv.getContext("2d");
+  const root = selectedRoot();
+  flameRects = [];
+  if (!root) { cv.width = cv.height = 10; return; }
+  if (!flameRoot) flameRoot = root;
+  // ensure zoom target still inside current root after refresh
+  if (!isDescendant(root, flameRoot)) flameRoot = root;
+  let maxDepth = 1;
+  (function depth(n, d) {
+    if (d > maxDepth) maxDepth = d;
+    if (n[2] <= 0) return;
+    for (const c of n[3]) depth(c, d + 1);
+  })(flameRoot, 1);
+  const W = Math.max($("#flame-wrap").clientWidth - 4, 300);
+  const H = maxDepth * (FLAME_H + 1) + 8;
+  const dpr = window.devicePixelRatio || 1;
+  cv.width = W * dpr; cv.height = H * dpr;
+  cv.style.width = W + "px"; cv.style.height = H + "px";
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0, 0, W, H);
+  const total = flameRoot[2] || 1;
+  ctx.font = "11px ui-monospace, Menlo, monospace";
+  ctx.textBaseline = "middle";
+  const st = [[flameRoot, 0, 0]];
+  while (st.length) {
+    const [n, depth, x0] = st.pop();
+    const w = n[2] / total * W;
+    const y = H - (depth + 1) * (FLAME_H + 1) - 2;
+    if (w < 0.4) continue;
+    const nm = nameOf(n);
+    const match = searchRe ? (nodeMatch(n) ? 2 : (hits(n) ? 1 : 0)) : 1;
+    ctx.globalAlpha = searchRe ? (match === 2 ? 1 : (match === 1 ? 0.45 : 0.12)) : 1;
+    ctx.fillStyle = flameColor(nm);
+    ctx.fillRect(x0, y, w, FLAME_H);
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = "rgba(0,0,0,.25)";
+    ctx.strokeRect(x0 + .5, y + .5, w - 1, FLAME_H - 1);
+    if (w > 30) {
+      ctx.fillStyle = "var(--flame-text)";
+      ctx.save();
+      ctx.beginPath(); ctx.rect(x0 + 2, y, w - 4, FLAME_H); ctx.clip();
+      ctx.fillText(nm + "  " + fmtMs(sToMs(n[2])), x0 + 4, y + FLAME_H / 2 + .5);
+      ctx.restore();
+    }
+    flameRects.push({ n, x: x0, y, w, h: FLAME_H });
+    if (match || !searchRe) {
+      let cx = x0;
+      for (const c of n[3]) {
+        const cw = c[2] / total * W;
+        st.push([c, depth + 1, cx]);
+        cx += cw;
+      }
+    }
+  }
+}
+function isDescendant(root, target) {
+  if (root === target) return true;
+  const st = root[3].slice();
+  while (st.length) { const n = st.pop(); if (n === target || isDescendant(n, target)) return true; }
+  return false;
+}
+$("#flame").addEventListener("mousemove", e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  const x = e.clientX - r.left, y = e.clientY - r.top;
+  const hit = flameRects.find(fr => x >= fr.x && x <= fr.x + fr.w && y >= fr.y && y <= fr.y + fr.h);
+  if (hit) {
+    const n = hit.n;
+    showTip('<div class="tname">' + esc(nameOf(n)) + "</div>"
+      + fmtMs(sToMs(n[2])) + " total · " + fmtMs(sToMs(n[1])) + " self sampled wall · "
+      + fmtInt(n[2]) + " samples (" + (n[2] / (flameRoot[2] || 1) * 100).toFixed(1) + "%)",
+      e.clientX, e.clientY);
+    e.currentTarget.style.cursor = "pointer";
+  } else { hideTip(); e.currentTarget.style.cursor = "default"; }
+});
+$("#flame").addEventListener("mouseleave", hideTip);
+$("#flame").addEventListener("click", e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  const x = e.clientX - r.left, y = e.clientY - r.top;
+  const hit = flameRects.find(fr => x >= fr.x && x <= fr.x + fr.w && y >= fr.y && y <= fr.y + fr.h);
+  if (hit) { flameRoot = hit.n; drawFlame(); }
+});
+$("#flame-reset").addEventListener("click", () => { flameRoot = null; drawFlame(); });
+
+/* ---------------- timeline ---------------- */
+function drawTimeline() {
+  const cv = $("#timeline");
+  const ticks = DATA.ticks || [];
+  const ctx = cv.getContext("2d");
+  if (!ticks.length) { cv.width = cv.height = 10; $("#tl-hint").textContent = "no tick data"; return; }
+  const W = Math.max(cv.parentElement.clientWidth - 4, 300);
+  const H = 130, padT = 8, padB = 18;
+  const dpr = window.devicePixelRatio || 1;
+  cv.width = W * dpr; cv.height = H * dpr;
+  cv.style.width = W + "px"; cv.style.height = H + "px";
+  ctx.scale(dpr, dpr);
+  let maxWall = 1;
+  for (const t of ticks) if (t[1] > maxWall) maxWall = t[1];
+  const plotH = H - padT - padB;
+  // grid: 50 ms line
+  ctx.strokeStyle = "var(--border)";
+  ctx.setLineDash([3, 3]);
+  const y50 = padT + plotH - (50000 / maxWall) * plotH;
+  if (y50 > padT) { ctx.beginPath(); ctx.moveTo(0, y50); ctx.lineTo(W, y50); ctx.stroke(); }
+  ctx.setLineDash([]);
+  ctx.fillStyle = "var(--muted)";
+  ctx.font = "10px sans-serif";
+  if (y50 > padT) ctx.fillText("50 ms", 4, y50 - 2);
+  ctx.fillText(fmtMs(maxWall / 1000), 4, padT + 8);
+  // bars
+  const bw = Math.max(1, W / ticks.length);
+  const cs = getComputedStyle(document.documentElement);
+  const spikeTicks = new Set((DATA.spikes || []).map(s => s.tick));
+  for (let i = 0; i < ticks.length; i++) {
+    const [tno, wall] = ticks[i];
+    const h = wall / maxWall * plotH;
+    const isSpike = spikeTicks.has(tno);
+    ctx.fillStyle = isSpike ? "#d05545" : (wall > 50000 ? "#d89445" : cs.getPropertyValue("--bar-fill") || "#4f7ec2");
+    ctx.fillRect(i * bw, padT + plotH - h, Math.max(1, bw - .5), h);
+  }
+  $("#tl-hint").textContent = fmtInt(ticks.length) + " ticks · click a spike (red) for its phases and stack · wall ms per tick";
+  cv._ticks = ticks; cv._bw = bw; cv._spikes = new Map((DATA.spikes || []).map(s => [s.tick, s]));
+}
+$("#timeline").addEventListener("click", e => {
+  const cv = e.currentTarget;
+  const r = cv.getBoundingClientRect();
+  const i = Math.floor((e.clientX - r.left) / (cv._bw || 1));
+  const t = (cv._ticks || [])[i];
+  if (!t) return;
+  const s = cv._spikes && cv._spikes.get(t[0]);
+  if (s) renderSpikeDetail(s);
+  else {
+    $("#spike-detail").innerHTML =
+      '<div class="note">tick ' + esc(t[0]) + " · wall " + fmtMs(t[1] / 1000)
+      + " · cpu " + fmtMs(t[2] / 1000) + " · players " + esc(t[3])
+      + " — not one of the recorded spikes</div>";
+  }
+});
+function renderSpikeDetail(s) {
+  const el = $("#spike-detail");
+  const meta = [
+    ["tick", s.tick], ["wall", fmtMs(s.wall_ms)], ["cpu", fmtMs(s.cpu_ms)],
+    ["runq", fmtMs(s.runq_ms || 0)], ["blocked", fmtMs(s.blocked_ms || 0)],
+    ["dominant", s.dominant_phase], ["players", s.players],
+    ["entities", s.entities != null ? fmtInt(s.entities) : ""],
+    ["pending io", s.pending_io],
+  ];
+  let html = '<div class="spike-meta">' + meta.filter(m => m[1] !== "" && m[1] != null)
+    .map(([k, v]) => '<span><b>' + esc(k) + "</b>" + esc(v) + "</span>").join("") + "</div>";
+  if (s.phases) {
+    html += '<table class="tbl"><tr><th>phase</th><th>ms</th></tr>'
+      + Object.entries(s.phases).sort((a, b) => b[1] - a[1])
+        .map(([k, v]) => "<tr><td>" + esc(k) + "</td><td>" + esc(v.toFixed(1)) + "</td></tr>").join("")
+      + "</table>";
+  }
+  html += '<div class="rows" id="spike-tree"></div>';
+  el.innerHTML = html;
+  if (s.tree) {
+    expanded.spike.clear();
+    expanded.spike.add("spike/" + s.tick + "/0");
+    const mk = nodeItemFactory("spike/" + s.tick);
+    renderExpRows($("#spike-tree"), [mk(s.tree, 0)], it => it.kids(), expanded.spike,
+      { base: s.tree[2] });
+  }
+}
+
+/* ---------------- phases & plugins ---------------- */
+function renderPhases() {
+  const el = $("#phases");
+  const ph = DATA.phases || [];
+  if (!ph.length) { el.innerHTML = '<div class="note">no phase data</div>'; return; }
+  el.innerHTML = '<table class="tbl"><tr><th>phase</th><th>avg wall ms</th><th>max wall ms</th>'
+    + "<th>avg cpu ms</th><th>avg blocked ms</th><th>% of tick</th></tr>"
+    + ph.map(p => "<tr><td>" + esc(p.name) + "</td><td>" + esc((p.wall_ms_avg ?? 0).toFixed(1))
+      + "</td><td>" + esc((p.wall_ms_max ?? 0).toFixed(1)) + "</td><td>" + esc((p.cpu_ms_avg ?? 0).toFixed(1))
+      + "</td><td>" + esc((p.blocked_ms_avg ?? 0).toFixed(1)) + "</td><td>" + esc((p.pct ?? 0).toFixed(1))
+      + "</td></tr>").join("") + "</table>";
+}
+
+function renderPlugins() {
+  const el = $("#plugins");
+  const ps = (DATA.plugins || []).slice().sort((a, b) =>
+    ((b.guest_cpu_ms || 0) - (a.guest_cpu_ms || 0)) || ((b.guest_wall_ms || 0) - (a.guest_wall_ms || 0)));
+  if (!ps.length) { el.innerHTML = '<div class="note">no plugin data</div>'; return; }
+  const tickSamples = (THREADS.find(t => t.name === "tick") || {}).samples || 0;
+  let html = '<table class="tbl"><tr><th>plugin</th><th>host calls</th><th>guest cpu ms</th>'
+    + "<th>guest wall ms</th><th>host ms</th><th>% of tick-thread sampled wall (incl. inter-tick sleep)</th></tr>"
+    + ps.map(p => {
+        const pct = tickSamples ? (p.guest_wall_ms / sToMs(tickSamples) * 100) : 0;
+        return "<tr><td>" + esc(p.name) + "</td><td>" + esc(fmtInt(p.calls || 0))
+          + "</td><td>" + esc((p.guest_cpu_ms || 0).toFixed(1)) + "</td><td>"
+          + esc((p.guest_wall_ms || 0).toFixed(1)) + "</td><td>" + esc((p.host_ms || 0).toFixed(1))
+          + "</td><td>" + esc(pct.toFixed(1)) + "</td></tr>";
+      }).join("") + "</table>";
+  el.innerHTML = html;
+  const expSet = new Set();
+  for (const p of ps) {
+    const h = document.createElement("h3");
+    h.textContent = p.name;
+    el.appendChild(h);
+    const box = document.createElement("div");
+    box.className = "rows";
+    el.appendChild(box);
+    const mkSub = (title, arr, key) => ({
+      label: title + " (" + arr.length + ")",
+      name: title, self: 0,
+      total: Math.max(1, ...arr.map(a => a.guest_ms || a.ms || 0)),
+      path: "plg/" + p.name + "/" + key,
+      val: "expand for " + title,
+      keepWhenSearching: true,
+      kids: () => arr.slice().sort((a, b) => (b.guest_ms || b.ms) - (a.guest_ms || a.ms))
+        .map(a => ({
+          label: (a.entry || a.import), name: (a.entry || a.import),
+          self: 0, total: 0,
+          path: "plg/" + p.name + "/" + key + "/" + (a.entry || a.import),
+          val: fmtInt(a.calls) + " calls · " + (a.guest_ms || a.ms).toFixed(1) + " ms",
+          kids: () => []
+        }))
+    });
+    const items = [];
+    if (p.by_entry) items.push(mkSub("calls by entry point", p.by_entry, "e"));
+    if (p.by_import) items.push(mkSub("calls by host import", p.by_import, "i"));
+    renderExpRows(box, items, it => it.kids(), expSet,
+      { base: items.reduce((a, b) => a + b.total, 0) || 1 });
+  }
+}
+
+/* ---------------- tabs & toolbar ---------------- */
+function updateToolbarVis() {
+  const v = document.querySelector("#tabs .on").dataset.v;
+  document.querySelectorAll(".flatonly").forEach(e => e.style.display = v === "flat" ? "" : "none");
+  document.querySelectorAll(".srconly").forEach(e => e.style.display = v === "sources" ? "" : "none");
+}
+$("#tabs").addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll(".view").forEach(x => x.classList.toggle("on", x.id === "v-" + b.dataset.v));
+  updateToolbarVis();
+  if (b.dataset.v === "flame") drawFlame();
+});
+$("#thread-sel").addEventListener("change", () => {
+  flameRoot = null; renderAllView(); renderFlatView(); renderSourcesView(); drawFlame();
+});
+$("#flat-mode").addEventListener("change", renderFlatView);
+$("#flat-sort").addEventListener("change", renderFlatView);
+$("#src-mode").addEventListener("change", renderSourcesView);
+let searchTimer = null;
+$("#search").addEventListener("input", () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    compileSearch($("#search").value);
+    const n = searchRe ? countMatches() : 0;
+    $("#search-note").textContent = searchRe ? fmtInt(n) + " matching frames" : "";
+    renderAllView(); renderFlatView(); renderSourcesView(); drawFlame(); renderPlugins();
+  }, 200);
+});
+function countMatches() {
+  let n = 0;
+  for (const t of THREADS) {
+    if (!t.tree) continue;
+    const st = [t.tree];
+    while (st.length) { const x = st.pop(); if (nodeMatch(x)) n++; for (const c of x[3]) st.push(c); }
+  }
+  return n;
+}
+window.addEventListener("resize", () => { if (DATA) { drawFlame(); drawTimeline(); } });
+
+/* ---------------- data loading ---------------- */
+(function init() {
+  const embedded = document.getElementById("profile-data");
+  if (embedded) {
+    try { loadData(JSON.parse(embedded.textContent)); }
+    catch (e) { showError("embedded profile JSON failed to parse: " + e); }
+    return;
+  }
+  // Served over HTTP: poll data.json every 5 s.
+  let lastText = null, first = true;
+  const poll = () => fetch("data.json", { cache: "no-store" })
+    .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+    .then(txt => {
+      if (txt === lastText) return;
+      lastText = txt;
+      loadData(JSON.parse(txt));
+      if (first) { first = false; hideError(); }
+    })
+    .catch(e => {
+      if (first) showError("No embedded profile and data.json could not be fetched ("
+        + e + ").\nOpen this file through the profiler's HTTP server, or use a "
+        + "profile saved with the data embedded.");
+    });
+  poll();
+  setInterval(poll, 5000);
+})();
+function showError(m) { const e = $("#err"); e.textContent = m; e.style.display = "block"; }
+function hideError() { $("#err").style.display = "none"; }
+</script>
+</body>
+</html>

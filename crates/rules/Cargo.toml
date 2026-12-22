@@ -1,0 +1,19 @@
+[package]
+name = "mc-rules"
+edition = "2024"
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+mc-data.workspace = true
+mc-protocol.workspace = true
+uuid.workspace = true
+mc-nbt.workspace = true
+mc-random.workspace = true
+rustc-hash.workspace = true
+rand.workspace = true
+libm.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

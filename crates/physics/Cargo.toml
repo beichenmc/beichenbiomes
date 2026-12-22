@@ -1,0 +1,11 @@
+[package]
+name = "mc-physics"
+edition = "2024"
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+mc-data.workspace = true
+mc-rules = { path = "../rules" }
+libm.workspace = true
