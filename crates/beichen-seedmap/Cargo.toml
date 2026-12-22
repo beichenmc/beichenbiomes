@@ -15,7 +15,7 @@ vanilla-aot = ["mc-worldgen/vanilla-aot"]
 # in the BeichenBiomes desktop viewer and via `--features gpu` for the CLI.
 gpu = ["dep:bytemuck", "dep:wgpu"]
 # Optional HTTP client for remote Seed Bank browsing & batch upload (`BeichenBiomes` GUI / CLI).
-bank = ["dep:ureq"]
+bank = ["dep:rand", "dep:ureq"]
 
 [dependencies]
 beichen-world = { path = "../beichen-world" }
@@ -25,6 +25,7 @@ mc-data.workspace = true
 mc-random.workspace = true
 mc-worldgen.workspace = true
 parking_lot.workspace = true
+rand = { workspace = true, optional = true }
 rayon.workspace = true
 rustc-hash.workspace = true
 serde.workspace = true

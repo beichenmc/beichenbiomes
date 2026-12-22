@@ -2517,12 +2517,24 @@ impl BeichenBiomesApp {
                             .size(11.0)
                             .color(TEXT_MUTED),
                     );
+                    let prev_url = self.bank_cfg.bank_url.trim().trim_end_matches('/').to_string();
                     let resp = ui.add(
                         egui::TextEdit::singleline(&mut self.bank_cfg.bank_url)
                             .hint_text("https://your-server/api/seedbank")
                             .font(FontId::monospace(10.5))
                             .desired_width(245.0),
                     );
+                    let cur_url = self.bank_cfg.bank_url.trim().trim_end_matches('/').to_string();
+                    if cur_url != prev_url && !self.bank_cfg.token.is_empty() {
+                        // Never carry an existing Bearer token across server URL changes.
+                        self.bank_cfg.token.clear();
+                        self.bank_cfg.username.clear();
+                        self.bank_cfg.role_label.clear();
+                        self.bank_results.clear();
+                        self.bank_stats = None;
+                        self.bank_total = 0;
+                        self.bank_error = None;
+                    }
                     if resp.lost_focus() {
                         let _ = self.bank_cfg.save();
                     }
@@ -2543,6 +2555,15 @@ impl BeichenBiomesApp {
                                 .small_button(lang.t("Sign out", "Salir"))
                                 .clicked()
                             {
+                                let revoke_url = self.bank_cfg.bank_url.clone();
+                                let revoke_tok = self.bank_cfg.token.clone();
+                                if !revoke_url.trim().is_empty() && !revoke_tok.trim().is_empty() {
+                                    let _ = std::thread::Builder::new()
+                                        .name("beichen-bank-logout".into())
+                                        .spawn(move || {
+                                            let _ = BankClient::new(revoke_url, revoke_tok).logout();
+                                        });
+                                }
                                 self.bank_cfg.token.clear();
                                 self.bank_cfg.username.clear();
                                 self.bank_cfg.role_label.clear();

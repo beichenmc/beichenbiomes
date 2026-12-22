@@ -821,9 +821,80 @@ pub fn run_bank_scan(
 #[cfg(feature = "bank")]
 pub mod client {
     use super::*;
+    use rand::RngCore;
     use std::io::{Read, Write};
     use std::net::TcpListener;
     use std::path::PathBuf;
+
+    /// Validate a Seed Bank server base URL.
+    ///
+    /// Requires `https://` for all remote hosts so Bearer tokens and OAuth exchange codes
+    /// never traverse plaintext HTTP, and blocks non-HTTP URI schemes (`file://`, `javascript:`,
+    /// etc.) before launching the system browser. Loopback `http://127.0.0.1` / `http://localhost`
+    /// is permitted strictly for local development and testing.
+    pub fn validate_bank_url(raw: &str) -> Result<String, String> {
+        let trimmed = raw.trim().trim_end_matches('/');
+        if trimmed.is_empty() {
+            return Err("enter a Seed Bank server URL first".to_string());
+        }
+        if trimmed.chars().any(|c| c.is_whitespace() || c.is_control()) {
+            return Err("Seed Bank URL must not contain whitespace or control characters".to_string());
+        }
+        if trimmed.contains('?') || trimmed.contains('#') {
+            return Err("Seed Bank base URL must not contain query or fragment parts".to_string());
+        }
+        let lower = trimmed.to_ascii_lowercase();
+        if let Some(rest) = lower.strip_prefix("https://") {
+            let authority = rest.split('/').next().unwrap_or("");
+            if authority.is_empty()
+                || authority.starts_with(':')
+                || authority.contains('@')
+            {
+                return Err("Seed Bank URL has an invalid host".to_string());
+            }
+            return Ok(trimmed.to_string());
+        }
+        if let Some(rest) = lower.strip_prefix("http://") {
+            let authority = rest.split('/').next().unwrap_or("");
+            let host = authority.split(':').next().unwrap_or("");
+            if matches!(host, "127.0.0.1" | "localhost") && !authority.contains('@') {
+                return Ok(trimmed.to_string());
+            }
+            return Err(
+                "Seed Bank URL must use https:// (plaintext http:// is only allowed on localhost)"
+                    .to_string(),
+            );
+        }
+        Err("Seed Bank URL must start with https://".to_string())
+    }
+
+    fn html_escape(s: &str) -> String {
+        let mut out = String::with_capacity(s.len());
+        for ch in s.chars() {
+            match ch {
+                '&' => out.push_str("&amp;"),
+                '<' => out.push_str("&lt;"),
+                '>' => out.push_str("&gt;"),
+                '"' => out.push_str("&quot;"),
+                '\'' => out.push_str("&#39;"),
+                _ => out.push(ch),
+            }
+        }
+        out
+    }
+
+    fn constant_time_eq(a: &str, b: &str) -> bool {
+        let ab = a.as_bytes();
+        let bb = b.as_bytes();
+        if ab.len() != bb.len() {
+            return false;
+        }
+        let mut diff = 0u8;
+        for (&x, &y) in ab.iter().zip(bb.iter()) {
+            diff |= x ^ y;
+        }
+        diff == 0
+    }
 
     /// Persisted local Seed Bank connection configuration (stored in user config dir, never in repo).
     #[derive(Clone, Debug, Default, Serialize, Deserialize)]
@@ -858,7 +929,9 @@ pub mod client {
                 .unwrap_or_default();
             if cfg.bank_url.is_empty() {
                 if let Ok(env_url) = std::env::var("BEICHEN_SEED_BANK_URL") {
-                    cfg.bank_url = env_url.trim().trim_end_matches('/').to_string();
+                    if let Ok(valid) = validate_bank_url(&env_url) {
+                        cfg.bank_url = valid;
+                    }
                 }
             }
             // Optional portable sidecar next to the executable (e.g. `beichenbiomes-bank.json`
@@ -888,22 +961,40 @@ pub mod client {
             let path = parent.join("beichenbiomes-bank.json");
             let text = std::fs::read_to_string(&path).ok()?;
             let parsed: Sidecar = serde_json::from_str(&text).ok()?;
-            let trimmed = parsed.bank_url.trim().trim_end_matches('/').to_string();
-            if trimmed.is_empty() {
-                None
-            } else {
-                Some(trimmed)
-            }
+            validate_bank_url(&parsed.bank_url).ok()
         }
 
         pub fn save(&self) -> Result<(), String> {
             let p = Self::config_path();
             if let Some(dir) = p.parent() {
                 std::fs::create_dir_all(dir).map_err(|e| format!("create config dir: {e}"))?;
+                #[cfg(unix)]
+                {
+                    use std::os::unix::fs::PermissionsExt;
+                    let _ = std::fs::set_permissions(dir, std::fs::Permissions::from_mode(0o700));
+                }
             }
             let body =
                 serde_json::to_string_pretty(self).map_err(|e| format!("encode config: {e}"))?;
-            std::fs::write(&p, body).map_err(|e| format!("write {}: {e}", p.display()))
+            #[cfg(unix)]
+            {
+                use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
+                let mut f = std::fs::OpenOptions::new()
+                    .create(true)
+                    .write(true)
+                    .truncate(true)
+                    .mode(0o600)
+                    .open(&p)
+                    .map_err(|e| format!("open {}: {e}", p.display()))?;
+                f.write_all(body.as_bytes())
+                    .map_err(|e| format!("write {}: {e}", p.display()))?;
+                let _ = std::fs::set_permissions(&p, std::fs::Permissions::from_mode(0o600));
+                Ok(())
+            }
+            #[cfg(not(unix))]
+            {
+                std::fs::write(&p, body).map_err(|e| format!("write {}: {e}", p.display()))
+            }
         }
 
         pub fn is_signed_in(&self) -> bool {
@@ -982,13 +1073,17 @@ pub mod client {
             let agent = ureq::AgentBuilder::new()
                 .timeout_connect(Duration::from_secs(10))
                 .timeout(Duration::from_secs(30))
-                .user_agent("BeichenBiomes/0.2")
+                .user_agent(concat!("BeichenBiomes/", env!("CARGO_PKG_VERSION")))
                 .build();
             Self {
                 base_url: base_url.into().trim().trim_end_matches('/').to_string(),
                 token: token.into().trim().to_string(),
                 agent,
             }
+        }
+
+        fn checked_base(&self) -> Result<String, String> {
+            validate_bank_url(&self.base_url)
         }
 
         fn apply_auth(&self, req: ureq::Request) -> ureq::Request {
@@ -1011,7 +1106,8 @@ pub mod client {
         }
 
         pub fn whoami(&self) -> Result<BankWhoami, String> {
-            let url = format!("{}/whoami", self.base_url);
+            let base = self.checked_base()?;
+            let url = format!("{base}/whoami");
             let resp = self
                 .apply_auth(self.agent.get(&url))
                 .call()
@@ -1021,7 +1117,8 @@ pub mod client {
         }
 
         pub fn stats(&self) -> Result<BankStatsResponse, String> {
-            let url = format!("{}/stats", self.base_url);
+            let base = self.checked_base()?;
+            let url = format!("{base}/stats");
             let resp = self
                 .apply_auth(self.agent.get(&url))
                 .call()
@@ -1031,7 +1128,8 @@ pub mod client {
         }
 
         pub fn query_seeds(&self, q: &BankQuery) -> Result<BankListResponse, String> {
-            let url = format!("{}/seeds", self.base_url);
+            let base = self.checked_base()?;
+            let url = format!("{base}/seeds");
             let mut req = self.apply_auth(self.agent.get(&url));
             if let Some(bs) = q.border_size {
                 req = req.query("border_size", &bs.to_string());
@@ -1067,7 +1165,8 @@ pub mod client {
         }
 
         pub fn push_batch(&self, records: &[SeedBankRecord]) -> Result<BankPushResponse, String> {
-            let url = format!("{}/seeds/batch", self.base_url);
+            let base = self.checked_base()?;
+            let url = format!("{base}/seeds/batch");
             let payload = serde_json::json!({ "seeds": records });
             let resp = self
                 .apply_auth(self.agent.post(&url))
@@ -1078,11 +1177,25 @@ pub mod client {
         }
 
         pub fn claim_seed(&self, seed: &str, border_size: i32, note: &str) -> Result<(), String> {
-            let url = format!("{}/seeds/{}/claim", self.base_url, seed.trim());
+            let base = self.checked_base()?;
+            let url = format!("{base}/seeds/{}/claim", seed.trim());
             let payload = serde_json::json!({ "border_size": border_size, "note": note });
             self.apply_auth(self.agent.post(&url))
                 .send_json(payload)
                 .map_err(|e| Self::map_err("claim_seed", e))?;
+            Ok(())
+        }
+
+        /// Best-effort server-side Bearer token revocation on Sign out.
+        pub fn logout(&self) -> Result<(), String> {
+            if self.token.is_empty() {
+                return Ok(());
+            }
+            let base = self.checked_base()?;
+            let url = format!("{base}/auth/logout");
+            self.apply_auth(self.agent.post(&url))
+                .call()
+                .map_err(|e| Self::map_err("logout", e))?;
             Ok(())
         }
     }
@@ -1095,18 +1208,60 @@ pub mod client {
         pub role_label: String,
     }
 
+    #[derive(Deserialize)]
+    struct DesktopExchangeResponse {
+        token: String,
+        #[serde(default)]
+        username: String,
+        #[serde(default)]
+        role_label: String,
+    }
+
+    fn exchange_desktop_code(
+        base_url: &str,
+        code: &str,
+        state: &str,
+    ) -> Result<DesktopOAuthResult, String> {
+        let agent = ureq::AgentBuilder::new()
+            .timeout_connect(Duration::from_secs(10))
+            .timeout(Duration::from_secs(20))
+            .user_agent(concat!("BeichenBiomes/", env!("CARGO_PKG_VERSION")))
+            .build();
+        let url = format!("{base_url}/auth/desktop-exchange");
+        let resp = agent
+            .post(&url)
+            .send_json(serde_json::json!({ "code": code, "state": state }))
+            .map_err(|e| BankClient::map_err("desktop_exchange", e))?;
+        let body: DesktopExchangeResponse = resp
+            .into_json()
+            .map_err(|e| format!("desktop_exchange json: {e}"))?;
+        if body.token.trim().is_empty() {
+            return Err("Seed Bank server returned an empty token".to_string());
+        }
+        Ok(DesktopOAuthResult {
+            token: body.token.trim().to_string(),
+            username: body.username,
+            role_label: body.role_label,
+        })
+    }
+
     /// Start a localhost loopback listener (`127.0.0.1:0`) for desktop Discord OAuth login.
     /// Returns `(browser_login_url, receiver)` so the caller can open `browser_login_url` in
     /// the system browser and poll/recv without blocking the UI thread.
+    ///
+    /// Security properties:
+    /// - Enforces HTTPS (or loopback for local dev) via [`validate_bank_url`].
+    /// - Uses 32 CSPRNG bytes for the OAuth `state` parameter.
+    /// - Receives only a 60-second single-use `code` on the loopback callback and exchanges it
+    ///   for the real Bearer token over HTTPS `POST /auth/desktop-exchange` (never exposing
+    ///   the token in browser URL history).
+    /// - HTML-escapes all callback output and emits a restrictive `Content-Security-Policy`.
     pub fn start_desktop_oauth(
         bank_url: &str,
         timeout: Duration,
     ) -> Result<(String, std::sync::mpsc::Receiver<Result<DesktopOAuthResult, String>>), String>
     {
-        let base = bank_url.trim().trim_end_matches('/').to_string();
-        if base.is_empty() {
-            return Err("enter a Seed Bank server URL first".to_string());
-        }
+        let base = validate_bank_url(bank_url)?;
         let listener =
             TcpListener::bind("127.0.0.1:0").map_err(|e| format!("bind loopback OAuth: {e}"))?;
         let port = listener
@@ -1117,11 +1272,9 @@ pub mod client {
             .set_nonblocking(true)
             .map_err(|e| format!("set_nonblocking: {e}"))?;
 
-        let nanos = std::time::SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH)
-            .unwrap_or_default()
-            .as_nanos();
-        let state = format!("{:016x}{:016x}", nanos as u64, (nanos >> 64) as u64 ^ (port as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15));
+        let mut state_bytes = [0u8; 32];
+        rand::rng().fill_bytes(&mut state_bytes);
+        let state: String = state_bytes.iter().map(|b| format!("{b:02x}")).collect();
         let login_url = format!("{base}/auth/desktop-start?port={port}&state={state}");
 
         let (tx, rx) = std::sync::mpsc::channel();
@@ -1140,37 +1293,53 @@ pub mod client {
                         let params = parse_query_params(query);
                         let got_state = params.get("state").cloned().unwrap_or_default();
                         let got_err = params.get("error").cloned().unwrap_or_default();
-                        let got_tok = params.get("token").cloned().unwrap_or_default();
-                        let got_user = params.get("user").cloned().unwrap_or_default();
-                        let got_role = params.get("role").cloned().unwrap_or_default();
+                        let got_code = params.get("code").cloned().unwrap_or_default();
 
                         let (ok, html) = if !got_err.is_empty() {
+                            let safe_err = html_escape(&got_err);
                             (
                                 Err(format!("Discord OAuth rejected: {got_err}")),
                                 format!(
-                                    "<!doctype html><html><body style='font-family:sans-serif;background:#111;color:#eee;padding:40px'><h2>Access Denied</h2><p>{got_err}</p><p>You can close this tab.</p></body></html>"
+                                    "<!doctype html><html><body style='font-family:sans-serif;background:#111;color:#eee;padding:40px'><h2>Access Denied</h2><p>{safe_err}</p><p>You can close this tab.</p></body></html>"
                                 ),
                             )
-                        } else if got_state != state || got_tok.is_empty() {
+                        } else if !constant_time_eq(&got_state, &state) || got_code.is_empty() {
                             (
-                                Err("OAuth state mismatch or missing token".to_string()),
-                                "<!doctype html><html><body style='font-family:sans-serif;background:#111;color:#eee;padding:40px'><h2>Login Error</h2><p>State mismatch or missing token. Please try again from BeichenBiomes.</p></body></html>".to_string(),
+                                Err("OAuth state mismatch or missing authorization code".to_string()),
+                                "<!doctype html><html><body style='font-family:sans-serif;background:#111;color:#eee;padding:40px'><h2>Login Error</h2><p>State mismatch or missing authorization code. Please try again from BeichenBiomes.</p></body></html>".to_string(),
                             )
                         } else {
-                            (
-                                Ok(DesktopOAuthResult {
-                                    token: got_tok,
-                                    username: got_user.clone(),
-                                    role_label: got_role.clone(),
-                                }),
-                                format!(
-                                    "<!doctype html><html><body style='font-family:sans-serif;background:#0e141b;color:#e6edf3;padding:40px'><h2 style='color:#3fb950'>Signed in to BeichenBiomes Seed Bank!</h2><p>Authenticated as <b>{}</b> ({}).</p><p>You can close this tab and return to BeichenBiomes.</p></body></html>",
-                                    got_user, got_role
-                                ),
-                            )
+                            match exchange_desktop_code(&base, &got_code, &state) {
+                                Ok(auth_res) => {
+                                    let safe_user = html_escape(&auth_res.username);
+                                    let safe_role = html_escape(&auth_res.role_label);
+                                    (
+                                        Ok(auth_res),
+                                        format!(
+                                            "<!doctype html><html><body style='font-family:sans-serif;background:#0e141b;color:#e6edf3;padding:40px'><h2 style='color:#3fb950'>Signed in to BeichenBiomes Seed Bank!</h2><p>Authenticated as <b>{safe_user}</b> ({safe_role}).</p><p>You can close this tab and return to BeichenBiomes.</p></body></html>"
+                                        ),
+                                    )
+                                }
+                                Err(e) => {
+                                    let safe_err = html_escape(&e);
+                                    (
+                                        Err(e),
+                                        format!(
+                                            "<!doctype html><html><body style='font-family:sans-serif;background:#111;color:#eee;padding:40px'><h2>Login Exchange Failed</h2><p>{safe_err}</p><p>Please try again from BeichenBiomes.</p></body></html>"
+                                        ),
+                                    )
+                                }
+                            }
                         };
                         let resp = format!(
-                            "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}",
+                            "HTTP/1.1 200 OK\r\n\
+                             Content-Type: text/html; charset=utf-8\r\n\
+                             Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'\r\n\
+                             X-Content-Type-Options: nosniff\r\n\
+                             Referrer-Policy: no-referrer\r\n\
+                             Cache-Control: no-store\r\n\
+                             Content-Length: {}\r\n\
+                             Connection: close\r\n\r\n{}",
                             html.len(),
                             html
                         );
@@ -1231,5 +1400,119 @@ pub mod client {
             }
         }
         String::from_utf8_lossy(&out).into_owned()
+    }
+
+    #[cfg(test)]
+    mod security_tests {
+        use super::*;
+
+        #[test]
+        fn validate_bank_url_enforces_https_and_allows_loopback() {
+            assert_eq!(
+                validate_bank_url("https://example.com/api/seedbank/").unwrap(),
+                "https://example.com/api/seedbank"
+            );
+            assert_eq!(
+                validate_bank_url("http://127.0.0.1:8077/api/seedbank").unwrap(),
+                "http://127.0.0.1:8077/api/seedbank"
+            );
+            assert_eq!(
+                validate_bank_url("http://localhost:8077/api").unwrap(),
+                "http://localhost:8077/api"
+            );
+            assert!(validate_bank_url("http://example.com/api/seedbank").is_err());
+            assert!(validate_bank_url("file:///etc/passwd").is_err());
+            assert!(validate_bank_url("javascript:alert(1)").is_err());
+            assert!(validate_bank_url("https://user:pass@example.com/api").is_err());
+            assert!(validate_bank_url("https://example.com/api?x=1").is_err());
+            assert!(validate_bank_url("https://example.com/api\r\nX-Inject: 1").is_err());
+            assert!(validate_bank_url("").is_err());
+        }
+
+        #[test]
+        fn html_escape_neutralizes_xss_payloads() {
+            assert_eq!(
+                html_escape("<script>alert(\"x\" & 'y')</script>"),
+                "&lt;script&gt;alert(&quot;x&quot; &amp; &#39;y&#39;)&lt;/script&gt;"
+            );
+        }
+
+        #[test]
+        fn desktop_oauth_exchanges_code_and_escapes_callback_html() {
+            // Mock local Seed Bank server supporting POST /auth/desktop-exchange
+            let server = TcpListener::bind("127.0.0.1:0").unwrap();
+            let srv_port = server.local_addr().unwrap().port();
+            let srv_handle = std::thread::spawn(move || {
+                let (mut s, _) = server.accept().unwrap();
+                let _ = s.set_read_timeout(Some(Duration::from_secs(2)));
+                let mut raw = Vec::new();
+                let mut buf = [0u8; 4096];
+                let mut header_end = None;
+                let mut content_len = 0usize;
+                loop {
+                    let n = s.read(&mut buf).unwrap_or(0);
+                    if n == 0 {
+                        break;
+                    }
+                    raw.extend_from_slice(&buf[..n]);
+                    if header_end.is_none() {
+                        if let Some(pos) = raw.windows(4).position(|w| w == b"\r\n\r\n") {
+                            header_end = Some(pos + 4);
+                            let hdrs = String::from_utf8_lossy(&raw[..pos]);
+                            for line in hdrs.lines() {
+                                if let Some((k, v)) = line.split_once(':') {
+                                    if k.trim().eq_ignore_ascii_case("content-length") {
+                                        content_len = v.trim().parse().unwrap_or(0);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    if let Some(he) = header_end {
+                        if raw.len() >= he + content_len {
+                            break;
+                        }
+                    }
+                }
+                let req = String::from_utf8_lossy(&raw);
+                assert!(req.starts_with("POST /auth/desktop-exchange "));
+                assert!(req.contains("bsbc_test_single_use_code_123456"));
+                let body = r#"{"token":"bsb_real_secret_token","username":"<Host>","role_label":"Admin & Dev"}"#;
+                let resp = format!(
+                    "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}",
+                    body.len(),
+                    body
+                );
+                let _ = s.write_all(resp.as_bytes());
+            });
+
+            let base = format!("http://127.0.0.1:{srv_port}");
+            let (login_url, rx) = start_desktop_oauth(&base, Duration::from_secs(5)).unwrap();
+            let query = login_url.split_once('?').unwrap().1;
+            let params = parse_query_params(query);
+            let cb_port: u16 = params["port"].parse().unwrap();
+            let state = params["state"].clone();
+            assert_eq!(state.len(), 64);
+
+            // Simulate browser redirected to loopback callback with ?state=...&code=...
+            let mut cb = std::net::TcpStream::connect(("127.0.0.1", cb_port)).unwrap();
+            let req = format!(
+                "GET /callback?state={state}&code=bsbc_test_single_use_code_123456 HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n"
+            );
+            cb.write_all(req.as_bytes()).unwrap();
+            let mut resp_buf = String::new();
+            let _ = cb.read_to_string(&mut resp_buf);
+            assert!(resp_buf.contains("Content-Security-Policy: default-src 'none'"));
+            assert!(resp_buf.contains("&lt;Host&gt;"));
+            assert!(resp_buf.contains("Admin &amp; Dev"));
+            assert!(!resp_buf.contains("<Host>"));
+            assert!(!resp_buf.contains("bsb_real_secret_token"));
+
+            let res = rx.recv_timeout(Duration::from_secs(5)).unwrap().unwrap();
+            assert_eq!(res.token, "bsb_real_secret_token");
+            assert_eq!(res.username, "<Host>");
+            assert_eq!(res.role_label, "Admin & Dev");
+            srv_handle.join().unwrap();
+        }
     }
 }
